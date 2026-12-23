@@ -17,7 +17,7 @@ function StapBeeld({ ui, zet, tags }) {
   const wie = { kind: 'het kind', klas: 'de kinderen', school: 'het team' }[n], B = betekenissen(n), school = n === 'school';
   const sit = vindSituaties(n, tags, ui.tekst, { ...ui, ...doelgroepVelden(ui) }, b.waar)[0], naam0 = o => Object.entries(o).map(([k, v]) => [k, Array.isArray(v) ? v[0] : v.zeg || v]);
   const verder = e => { e.preventDefault(); if (stand.mist.length && !vraag) { setVraag(true); requestAnimationFrame(() => melding.current?.focus()); } else zet({ beeld: b, stap: 4 }); };
-  const proef = Object.entries(b.geprobeerd), kaart = (kop, icoon, inhoud) => html`<section className=${K.kaart + ' p-5 sm:p-7 space-y-7'}><h2 className=${K.h2 + ' flex items-center gap-3'}><${Tegel} n=${icoon} m=${22} maat="w-11 h-11"/>${kop}</h2>${inhoud}</section>`;
+  const proef = Object.entries(b.geprobeerd), kaart = (kop, icoon, inhoud) => html`<section className=${K.kaart + ' p-4 sm:p-6 space-y-8'}><h2 className=${K.h2 + ' flex items-center gap-3'}><${Tegel} n=${icoon} m=${22} maat="w-11 h-11"/>${kop}</h2>${inhoud}</section>`;
   return html`<form onSubmit=${verder} className="space-y-6">
     <div className="max-w-xl"><p className="font-bold" aria-live="polite">${stand.klaar} van ${VAKJES.length} vakjes ingevuld</p><div aria-hidden="true" className="mt-2 h-2 rounded-full bg-lijn overflow-hidden"><div className="h-full bg-hoofd" style=${{ width: stand.klaar / VAKJES.length * 100 + '%' }}></div></div></div>
     <div className="grid lg:grid-cols-2 gap-6 items-start">
@@ -48,29 +48,29 @@ function StapBeeld({ ui, zet, tags }) {
 function BeeldKaart({ beeld: b, niveau, zet }) {
   const t = beeldTekst(b, niveau), { mist, klaar } = beeldStand(b), [eerst, rest] = [t.doe.slice(0, 3), t.doe.slice(3)];
   const terug = html`<button type="button" className=${K.stil + ' -ml-2 text-left'} onClick=${() => zet({ stap: 3 })}><${Ico} n="pencil-line" m=${18}/>${klaar ? 'Vul je beeld aan' : 'Vul de vakjes in'}</button>`;
-  if (!klaar) return html`<section className="mb-6 rounded-kaart bg-letopzacht text-letop px-5 py-4"><p><strong>Dit advies steunt enkel op je observatie.</strong> Met een ingevuld beeld wordt het gerichter.</p>${terug}</section>`;
+  if (!klaar) return html`<section className="mb-6 rounded-kaart bg-letopzacht text-letop px-4 py-4"><p><strong>Dit advies steunt enkel op je observatie.</strong> Met een ingevuld beeld wordt het gerichter.</p>${terug}</section>`;
   const blok = (kop, icoon, regels) => regels.length > 0 && html`<div><h3 className="font-bold flex items-center gap-2 mb-1"><${Ico} n=${icoon} m=${18} c="text-hoofd"/>${kop}</h3>${regels.map((r, n) => html`<p key=${n} className="mt-1 break-words">${r}</p>`)}</div>`;
   const plan = l => html`<ul className="mt-3 space-y-3">${l.map(([k, v]) => html`<li key=${k + v}><span className="block text-sm text-zacht">${k}</span>${v}</li>`)}</ul>`;
   const extra = [...rest, ...t.anders, ...t.steun.map(([k, v]) => ['Jouw vraag: ' + klein(k), v])];
-  return html`<section className=${K.kaart + ' p-5 sm:p-8 mb-6'} aria-labelledby="beeld-kop"><h2 id="beeld-kop" className=${K.h2}>Jouw beeld</h2>
+  return html`<section className=${K.kaart + ' p-4 sm:p-6 mb-6'} aria-labelledby="beeld-kop"><h2 id="beeld-kop" className=${K.h2}>Jouw beeld</h2>
     <div className="mt-4 grid md:grid-cols-3 gap-6">${blok('Wat je ziet', 'search', t.zien)}${blok('Wat er wellicht achter zit', 'brain', [...t.dus, ...t.nodig])}${blok('Waar je op bouwt', 'sparkles', t.sterk)}</div>
-    ${eerst.length > 0 && html`<div className="mt-6 pt-5 border-t border-lijn"><h3 className="font-bold">Daarom begin je hier</h3>${plan(eerst)}</div>`}
+    ${eerst.length > 0 && html`<div className="mt-6 pt-4 border-t border-lijn"><h3 className="font-bold">Daarom begin je hier</h3>${plan(eerst)}</div>`}
     ${extra.length > 0 && html`<details className="mt-4"><summary className="min-h-11 flex items-center cursor-pointer text-hoofd font-bold underline underline-offset-4">Meer uit jouw beeld (${extra.length})</summary>${plan(extra)}</details>`}
-    ${mist.length > 0 && html`<p className="mt-5 text-sm text-zacht">Nog leeg: ${opsomming(mist)}.</p>`}<div className="mt-1">${terug}</div></section>`;
+    ${mist.length > 0 && html`<p className="mt-6 text-sm text-zacht">Nog leeg: ${opsomming(mist)}.</p>`}<div className="mt-1">${terug}</div></section>`;
 }
 
-const Fasen = ({ stappen }) => html`<ol className="grid sm:grid-cols-2 gap-x-8 gap-y-5">${stappen.map((s, n) => html`<li key=${n} className="flex gap-3"><span aria-hidden="true" className="shrink-0 w-8 h-8 rounded-full bg-hoofd text-ophoofd font-bold text-sm grid place-items-center">${n + 1}</span><span><strong className="block">${FASEN[n]}</strong>${s}</span></li>`)}</ol>`;
+const Fasen = ({ stappen }) => html`<ol className="grid sm:grid-cols-2 gap-x-8 gap-y-6">${stappen.map((s, n) => html`<li key=${n} className="flex gap-3"><span aria-hidden="true" className="shrink-0 w-8 h-8 rounded-full bg-hoofd text-ophoofd font-bold text-sm grid place-items-center">${n + 1}</span><span><strong className="block">${FASEN[n]}</strong>${s}</span></li>`)}</ol>`;
 const Puntjes = ({ l }) => html`<ul className="list-disc pl-5 space-y-1.5 marker:text-hoofd">${l.map(r => html`<li key=${r}>${r}</li>`)}</ul>`;
 const KaderKnop = ({ id, naarKader }) => html`<button type="button" className=${K.stil + ' text-sm text-left -ml-2 mt-1'} onClick=${() => naarKader(id)}><${Ico} n="graduation-cap" m=${16}/>${KADER[id].naam}</button>`;
 
 /* Ernstig signaal: gaat voor op elke aanpak */
-const Ernstig = () => html`<div role="alert" className="my-6 rounded-kaart bg-foutzacht text-fout px-5 py-4"><p className="font-bold text-lg">Dit gaat eerst</p><p className="max-w-[70ch]">Je beschrijft een ernstig signaal. Laat het kind niet alleen en bespreek dit vandaag nog met de zorgcoördinator of directie en het CLB. Bel 112 bij direct gevaar.</p></div>`;
+const Ernstig = () => html`<div role="alert" className="my-6 rounded-kaart bg-foutzacht text-fout px-4 py-4"><p className="font-bold text-lg">Dit gaat eerst</p><p className="max-w-[70ch]">Je beschrijft een ernstig signaal. Laat het kind niet alleen en bespreek dit vandaag nog met de zorgcoördinator of directie en het CLB. Bel 112 bij direct gevaar.</p></div>`;
 /* Concreet voorstel, met vragen, theorie en mogelijkheden */
 function Voorstel({ plan: { s, stappen }, tags, eerste, naarKader }) {
   const kop = (n, t) => html`<h3 className="font-bold flex items-center gap-2 mb-2"><${Ico} n=${n} m=${18} c="text-hoofd"/>${t}</h3>`;
-  return html`<section className=${K.kaart + ' p-5 sm:p-8 mb-6'} aria-labelledby="voorstel-kop"><h2 id="voorstel-kop" className=${K.h2}>Uitgewerkt voorstel${s ? ': ' + klein(s.naam) : ''}</h2>
-    ${s && html`<p className="mt-2 text-lg max-w-[70ch]">${s.advies}</p>`}<div className="mt-5"><${Fasen} stappen=${stappen}/></div>
-    <div className=${'mt-7 pt-6 border-t border-lijn grid gap-7 ' + (s ? 'md:grid-cols-3' : 'md:grid-cols-2')}><div>${kop('message-circle', 'Vragen om bij stil te staan')}<${Puntjes} l=${s ? s.vragen : vragenBij(tags)}/></div>
+  return html`<section className=${K.kaart + ' p-4 sm:p-6 mb-6'} aria-labelledby="voorstel-kop"><h2 id="voorstel-kop" className=${K.h2}>Uitgewerkt voorstel${s ? ': ' + klein(s.naam) : ''}</h2>
+    ${s && html`<p className="mt-2 text-lg max-w-[70ch]">${s.advies}</p>`}<div className="mt-6"><${Fasen} stappen=${stappen}/></div>
+    <div className=${'mt-8 pt-6 border-t border-lijn grid gap-8 ' + (s ? 'md:grid-cols-3' : 'md:grid-cols-2')}><div>${kop('message-circle', 'Vragen om bij stil te staan')}<${Puntjes} l=${s ? s.vragen : vragenBij(tags)}/></div>
       <div>${kop('graduation-cap', 'Nuttige theorie')}<p>${s ? s.theorie : eerste.waarom}</p><${KaderKnop} id=${s ? s.kader : eerste.k[0]} naarKader=${naarKader}/></div>
       ${s && html`<div>${kop('hand', 'Praktische mogelijkheden')}<${Puntjes} l=${s.mogelijk}/></div>`}</div></section>`;
 }
@@ -80,9 +80,9 @@ const LinkLijst = ({ links }) => html`<ul className="space-y-4">${links.map(l =>
 const LINKNOOT = 'We vonden deze pagina’s via een zoekopdracht, maar konden ze niet zelf openen. Kijk inhoud, niveau en voorwaarden na. Soms moet je je aanmelden.';
 function KantEnKlaar({ tags, x }) {
   const links = linksVoor(tags, x), zoek = [...new Map(tags.map(t => [ZOEKTERM[t], t])).values()].slice(0, 3);
-  return html`<section className=${K.kaart + ' p-5 sm:px-8 sm:py-7'} aria-labelledby="link-kop"><h2 id="link-kop" className=${K.h2}>Kant-en-klaar van anderen</h2>
+  return html`<section className=${K.kaart + ' p-4 sm:px-6 sm:py-6'} aria-labelledby="link-kop"><h2 id="link-kop" className=${K.h2}>Kant-en-klaar van anderen</h2>
     ${links.length > 0 && html`<div className="mt-3"><${LinkLijst} links=${links}/></div>`}
-    <h3 className="font-bold mt-5">Zoek verder op KlasCement</h3><div className="flex flex-wrap gap-x-4">${zoek.map(t => html`<a key=${t} href=${zoekLink(t, x)} target="_blank" rel="noopener noreferrer" className=${K.stil + ' -ml-2'}><${Ico} n="search" m=${18}/>${ZOEKTERM[t]}</a>`)}</div>
+    <h3 className="font-bold mt-6">Zoek verder op KlasCement</h3><div className="flex flex-wrap gap-x-4">${zoek.map(t => html`<a key=${t} href=${zoekLink(t, x)} target="_blank" rel="noopener noreferrer" className=${K.stil + ' -ml-2'}><${Ico} n="search" m=${18}/>${ZOEKTERM[t]}</a>`)}</div>
     <p className="mt-3 text-sm text-zacht">${LINKNOOT}</p></section>`;
 }
 
@@ -96,10 +96,10 @@ function Situaties({ gebruik, naarKader }) {
     <p className="text-sm text-zacht mt-3 mb-4" aria-live="polite">${l.length} van ${SITUATIES_LIJST.length} situaties</p>
     ${!l.length && html`<${Leeg} icoon="search" titel="Geen situatie gevonden" knop=${html`<button type="button" className=${K.tweede} onClick=${() => { setZoek(''); setNiv(''); }}>Toon alles</button>`}><p>Beschrijf ze zelf bij Observatie & advies, of probeer een korter woord.</p></${Leeg}>`}
     <div className="space-y-4">${l.map(s => html`<details key=${s.id} name="situatie" className=${K.kaart + ' voorstel'}>
-      <summary className="p-5 sm:p-6 cursor-pointer flex gap-4 items-start justify-between rounded-kaart"><span className="hidden sm:block"><${Tegel} n=${s.icoon} kl=${KLEURGROEP[groepVan(TAG[s.tags[0]].domein)]}/></span><span className="flex-1"><span className="kop text-lg block">${s.naam}</span><span className="block mt-1">${s.zin}</span><span className="flex flex-wrap gap-2 mt-2">${s.niv.map(n => html`<${Chip} key=${n} niveau=${n}/>`)}</span></span>
+      <summary className="p-4 sm:p-6 cursor-pointer flex gap-4 items-start justify-between rounded-kaart"><span className="hidden sm:block"><${Tegel} n=${s.icoon} kl=${KLEURGROEP[groepVan(TAG[s.tags[0]].domein)]}/></span><span className="flex-1"><span className="kop text-lg block">${s.naam}</span><span className="block mt-1">${s.zin}</span><span className="flex flex-wrap gap-2 mt-2">${s.niv.map(n => html`<${Chip} key=${n} niveau=${n}/>`)}</span></span>
         <span className="pijl shrink-0 mt-1 text-hoofd" aria-hidden="true"><${Ico} n="chevron-down" m=${24}/></span></summary>
-      <div className="px-5 pb-6 sm:px-6"><p className="text-lg border-t border-lijn pt-4 max-w-[70ch]">${s.advies}</p><div className="mt-5"><${Fasen} stappen=${s.stappen}/></div>
+      <div className="px-4 pb-6 sm:px-6"><p className="text-lg border-t border-lijn pt-4 max-w-[70ch]">${s.advies}</p><div className="mt-6"><${Fasen} stappen=${s.stappen}/></div>
         <div className="mt-6 grid md:grid-cols-3 gap-6"><div><h3 className="font-bold mb-2">Vragen om bij stil te staan</h3><${Puntjes} l=${s.vragen}/></div><div><h3 className="font-bold mb-2">Nuttige theorie</h3><p>${s.theorie}</p><${KaderKnop} id=${s.kader} naarKader=${naarKader}/></div><div><h3 className="font-bold mb-2">Praktische mogelijkheden</h3><${Puntjes} l=${s.mogelijk}/></div></div>
-        <p className="mt-5"><strong>Materiaal:</strong> ${s.mat.map(m => klein(MATERIAAL[m].naam)).join(', ')}.</p>
-        <button type="button" className=${K.hoofd + ' mt-5'} onClick=${() => gebruik(s)}><${Ico} n="arrow-right"/>Vertrek van deze situatie</button></div></details>`)}</div></div>`;
+        <p className="mt-6"><strong>Materiaal:</strong> ${s.mat.map(m => klein(MATERIAAL[m].naam)).join(', ')}.</p>
+        <button type="button" className=${K.hoofd + ' mt-6'} onClick=${() => gebruik(s)}><${Ico} n="arrow-right"/>Vertrek van deze situatie</button></div></details>`)}</div></div>`;
 }

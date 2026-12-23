@@ -47,7 +47,7 @@ function Beveiliging({ open, meld }) {
 function Slotscherm({ open, wis }) {
   const [zeker, setZeker] = useState(false);
   return html`<div className="min-h-full"><header className="bg-balk text-white"><div className="mx-auto max-w-6xl px-4 sm:px-6 flex items-center gap-3 min-h-[4.5rem]"><${Merk}/><span className="kop leading-tight"><span className="text-lg sm:text-xl">ZorgKompas</span> <span className="block text-sm font-normal">Lager Onderwijs</span></span></div></header>
-    <main className="mx-auto max-w-xl px-4 sm:px-6 py-8 sm:py-12"><div className=${K.kaart + ' p-5 sm:p-8'}><h1 className=${K.h1}>ZorgKompas is vergrendeld</h1><p className="mt-2 mb-6">Geef je wachtwoord om verder te werken.</p>
+    <main className="mx-auto max-w-xl px-4 sm:px-6 py-8 sm:py-12"><div className=${K.kaart + ' p-4 sm:p-6'}><h1 className=${K.h1}>ZorgKompas is vergrendeld</h1><p className="mt-2 mb-6">Geef je wachtwoord om verder te werken.</p>
       <${WachtwoordForm} velden=${[['nu', 'Wachtwoord']]} knop="Ontgrendelen" metBlijf doe=${({ nu }, blijf) => open(nu, blijf)}/></div>
       <details className="mt-6"><summary className="min-h-11 flex items-center cursor-pointer text-hoofd font-bold underline underline-offset-4">Wachtwoord vergeten?</summary>
         <p>Niemand kan je wachtwoord herstellen, ook de maker van de app niet. Je kan enkel opnieuw beginnen. Heb je een back-up waarvan je het wachtwoord kent, dan zet je die daarna terug.</p>

@@ -3,15 +3,15 @@
 @tailwind utilities;
 /* Kleuren: enkel hier aanpassen. Kind = blauw, klas = groen, school = paars. */
 :root{color-scheme:light dark;
---balk:light-dark(#2E6F65,#1D4A43);--hoofd:light-dark(#2E6F65,#86CCBE);--hoofdsterk:light-dark(#235950,#A3DBD0);--hoofdzacht:light-dark(#E3F0ED,#203A36);--ophoofd:light-dark(#FFFFFF,#0D2521);
---grond:light-dark(#F8FAFC,#121819);--kaart:light-dark(#FFFFFF,#1B2425);--inkt:light-dark(#1B2A28,#E7EEEC);--zacht:light-dark(#50615E,#A6B6B2);--lijn:light-dark(#DDE5E4,#304041);--rand:light-dark(#82938F,#72857F);
---kind:light-dark(#1F5FA8,#92BFF4);--kindzacht:light-dark(#E4EEFA,#1D3049);--opkind:light-dark(#FFFFFF,#0C1F36);
---klas:light-dark(#3A7328,#9FD28D);--klaszacht:light-dark(#E6F2E0,#22371D);--opklas:light-dark(#FFFFFF,#12240C);
---school:light-dark(#6A45A6,#C6ADF2);--schoolzacht:light-dark(#EFE9F9,#33284A);--opschool:light-dark(#FFFFFF,#221238);
---letop:light-dark(#7D4B00,#F2C47C);--letopzacht:light-dark(#FCF0DA,#3A2D16);--fout:light-dark(#A5312A,#F4A59E);--foutzacht:light-dark(#FBE9E7,#44221F);
---leren:light-dark(#8A5200,#F0C27E);--lerenzacht:light-dark(#FBEBCF,#3D2E15);--werken:light-dark(#1F6A78,#8FD0DD);--werkenzacht:light-dark(#DDF0F3,#183A41);
---voelen:light-dark(#A63A54,#F2A9B9);--voelenzacht:light-dark(#FBE5EA,#45222C);--lichaam:light-dark(#4F6B1A,#C2D98A);--lichaamzacht:light-dark(#EBF2D5,#2C381A)}
-:root{--v1:light-dark(#EEF5F3,#22332F);--v2:light-dark(#CFE2DE,#2C4842);--v3:light-dark(#A3C6C0,#3A6259);--v4:light-dark(#3B7D71,#6FB3A5);--v5:light-dark(#1D4A43,#B5E6DC)}
+--balk:light-dark(#215148,#1B3C35);--hoofd:light-dark(#22584D,#94CBBE);--hoofdsterk:light-dark(#16433A,#AFDCD1);--hoofdzacht:light-dark(#E5F2EE,#233430);--ophoofd:light-dark(#FFFFFF,#091F1B);
+--grond:light-dark(#F5F9F8,#121716);--kaart:light-dark(#FFFFFF,#1A211F);--inkt:light-dark(#1D2926,#E3EAE8);--zacht:light-dark(#505E5B,#9FABA8);--lijn:light-dark(#D8E0DE,#303A38);--rand:light-dark(#7C8986,#6D7B77);
+--kind:light-dark(#305676,#A4C9E9);--kindzacht:light-dark(#E8F0F7,#222D36);--opkind:light-dark(#FFFFFF,#0E1C28);
+--klas:light-dark(#425B34,#B4CDA7);--klaszacht:light-dark(#EBF1E8,#272E23);--opklas:light-dark(#FFFFFF,#141E0F);
+--school:light-dark(#624768,#D4B9DA);--schoolzacht:light-dark(#F2ECF3,#302832);--opschool:light-dark(#FFFFFF,#211623);
+--letop:light-dark(#6C4C19,#DFBE92);--letopzacht:light-dark(#F5EDE4,#332A1D);--fout:light-dark(#87342C,#FEABA0);--foutzacht:light-dark(#FDE9E6,#3C2421);
+--leren:light-dark(#684D24,#DBBF99);--lerenzacht:light-dark(#F4EDE5,#322A1F);--werken:light-dark(#235B68,#9DCEDA);--werkenzacht:light-dark(#E6F1F3,#202E31);
+--voelen:light-dark(#734248,#E8B5BA);--voelenzacht:light-dark(#F7EBEC,#352728);--lichaam:light-dark(#515729,#C2C99D);--lichaamzacht:light-dark(#EEF0E6,#2B2D20)}
+:root{--v1:light-dark(#E8F3F0,#22322E);--v2:light-dark(#C7E2DB,#304842);--v3:light-dark(#9DC8BE,#40635B);--v4:light-dark(#387266,#77AFA1);--v5:light-dark(#184940,#B5E3D7)}
 .v1,.v2,.v3{color:var(--inkt)}.v4,.v5{color:var(--ophoofd)}.v1{background:var(--v1)}.v2{background:var(--v2)}.v3{background:var(--v3)}.v4{background:var(--v4)}.v5{background:var(--v5)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 html{scroll-padding-top:9rem}
@@ -29,7 +29,25 @@ html{scroll-padding-top:9rem}
 .laad-hulp{visibility:hidden;animation:toon 0s 8s forwards}
 body{margin:0;background:var(--grond);color:var(--inkt);font:16px/1.6 "Atkinson Hyperlegible","Segoe UI",Verdana,sans-serif;overflow-x:clip}
 *{min-width:0}
-.kop{font-family:Andika,"Trebuchet MS",Verdana,sans-serif;font-weight:700;line-height:1.25;text-wrap:balance}
+.kop{font-family:Andika,"Trebuchet MS",Verdana,sans-serif;font-weight:700;line-height:1.3;letter-spacing:-.005em;text-wrap:balance}
+h1.kop{line-height:1.2;letter-spacing:-.015em}
+p,li,dd{text-wrap:pretty}
+:is(h2,h3).kop+p:not([class*=mt-]){margin-top:.25rem}
+/* Hover: kort en klein, enkel met een muis of touchpad. Tikken geeft een korte indruk. */
+button,a,summary,select,input,textarea,label{transition:background-color .16s ease-out,border-color .16s ease-out,color .16s ease-out,box-shadow .16s ease-out,text-decoration-color .16s ease-out,transform .16s ease-out}
+[aria-pressed],[aria-current],label:has(:is([type=radio],[type=checkbox])){transition:border-color .16s ease-out} /* kiezen wisselt meteen, anders is de tekst even slecht leesbaar */
+.k-stil,summary.underline{text-decoration-thickness:1.5px;text-decoration-color:color-mix(in oklab,currentColor 45%,transparent)}
+svg.schuif-r,svg.schuif-l,.pijl svg{transition:transform .16s ease-out}
+.k-hoofd:active,.k-tweede:active,.k-lift:active{transform:scale(.985)}
+@media(hover:hover){
+.k-hoofd:hover{box-shadow:0 2px 8px color-mix(in oklab,var(--hoofd) 28%,transparent)}
+.k-tweede:hover{border-color:var(--hoofd)}
+.k-veld:hover{border-color:var(--zacht)}
+.k-lift:hover{border-color:var(--hoofd);box-shadow:0 2px 4px rgb(20 50 45/.05),0 10px 24px rgb(20 50 45/.09);transform:translateY(-2px)}
+.k-stil:hover,summary.underline:hover{text-decoration-color:currentColor}
+:is(button,a):hover>svg.schuif-r{transform:translateX(3px)}:is(button,a):hover>svg.schuif-l{transform:translateX(-3px)}
+summary:hover .pijl svg{transform:translateY(2px)}
+.keuze:hover{border-color:var(--hoofd)}}
 :focus-visible{outline:3px solid var(--hoofd);outline-offset:2px}
 .band{background:var(--band);box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax);transition:background-color .2s,box-shadow .2s}
 main>.mb-6~div>.band,main>.mb-6~div>div>.band{margin-top:0} /* onder een melding: niet eroverheen schuiven */
@@ -45,5 +63,5 @@ textarea{resize:vertical}input::placeholder,textarea::placeholder{color:var(--za
 .melding{position:fixed;inset:auto 0 calc(1rem + env(safe-area-inset-bottom)) 0;margin:0 auto;border:0;width:max-content;max-width:min(calc(100vw - 2rem),36rem)}
 @media(max-width:639px) and (min-height:481px){body:has(.stapbalk) .melding{bottom:7rem}} /* niet over de knoppen */
 .mdo section+section{margin-top:2rem;padding-top:1.5rem;border-top:2px solid var(--lijn)}.mdo h2{font-weight:700;font-size:1.25rem}.mdo dt{font-weight:700;margin-top:.75rem}.mdo dd{white-space:pre-line;overflow-wrap:anywhere}.mdo ul{list-style:disc;padding-left:1.25rem}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}.draai{animation:klop 1.6s ease-in-out infinite}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}.k-hoofd,.k-tweede,.k-lift,svg{transform:none!important}.draai{animation:klop 1.6s ease-in-out infinite}}
 @media print{:root{color-scheme:light!important}body:has(#mdo-blad)>#app>div>*:not(dialog){display:none}.venster{position:static;max-height:none;width:auto;max-width:none;box-shadow:none;overflow:visible}.venster>div>*:not(#mdo-blad){display:none}#mdo-blad{border:0}.mdo section+section{break-before:page;border:0}}

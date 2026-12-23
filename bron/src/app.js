@@ -3,11 +3,11 @@ const html = htm.bind(React.createElement);
 const { useState, useEffect, useLayoutEffect, useRef, useMemo, useSyncExternalStore } = React;
 
 const K = { // vaste klassen, zodat knoppen en velden overal gelijk zijn
-  hoofd: 'inline-flex items-center justify-center gap-2 min-h-11 px-5 py-2 rounded-knop bg-hoofd text-ophoofd font-bold hover:bg-hoofdsterk disabled:opacity-50',
-  tweede: 'inline-flex items-center justify-center gap-2 min-h-11 px-4 py-2 rounded-knop border border-rand bg-kaart text-inkt font-bold hover:bg-hoofdzacht',
-  stil: 'inline-flex items-center gap-2 min-h-11 px-2 rounded-knop text-hoofd font-bold underline underline-offset-4 hover:bg-hoofdzacht',
+  hoofd: 'k-hoofd inline-flex items-center justify-center gap-2 min-h-11 px-4 py-2 rounded-knop bg-hoofd text-ophoofd font-bold hover:bg-hoofdsterk disabled:opacity-50',
+  tweede: 'k-tweede inline-flex items-center justify-center gap-2 min-h-11 px-4 py-2 rounded-knop border border-rand bg-kaart text-inkt font-bold hover:bg-hoofdzacht',
+  stil: 'k-stil inline-flex items-center gap-2 min-h-11 px-2 rounded-knop text-hoofd font-bold underline underline-offset-4 hover:bg-hoofdzacht',
   kaart: 'bg-kaart rounded-kaart shadow-kaart border border-lijn',
-  veld: 'block w-full min-h-11 rounded-knop border border-rand bg-kaart text-inkt px-3 py-2 text-base',
+  veld: 'k-veld block w-full min-h-11 rounded-knop border border-rand bg-kaart text-inkt px-3 py-2 text-base',
   label: 'block font-bold mb-1',
   h1: 'kop text-2xl sm:text-3xl',
   h2: 'kop text-xl',
@@ -65,13 +65,13 @@ const NIVICOON = { kind: 'user', klas: 'users', school: 'school' };
 const TABICOON = { observatie: 'clipboard-list', trajecten: 'route', kennisbank: 'library' };
 const ADVICOON = { behouden: 'shield-check', aanpassen: 'sliders-horizontal', vervangen: 'repeat' };
 function Ico({ n, m = 20, c = '' }) {
-  return html`<svg viewBox="0 0 24 24" width=${m} height=${m} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className=${'shrink-0 ' + c}>
+  return html`<svg viewBox="0 0 24 24" width=${m} height=${m} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className=${'shrink-0 ' + (n === 'arrow-right' ? 'schuif-r ' : n === 'arrow-left' ? 'schuif-l ' : '') + c}>
     ${ICONEN[n].map(([tag, { key, ...p }]) => React.createElement(tag, { key, ...p }))}</svg>`;
 }
 function Badges({ id, niveau }) {
   const [v, h] = INSCHATTING[id];
   const kl = { hoog: 'bg-klaszacht text-klas', middel: 'bg-letopzacht text-letop', laag: 'bg-foutzacht text-fout' }[h];
-  const b = 'inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 text-sm font-bold ';
+  const b = 'inline-flex items-center gap-2 rounded-full px-3 py-0.5 text-sm font-bold ';
   return html`<span className="flex flex-wrap gap-2 mt-3"><span className=${b + 'bg-hoofdzacht text-inkt'}><${Ico} n="clock" m=${16}/>Voorbereidingstijd: ${VOORBEREIDING[v].toLowerCase()}</span>
     <span className=${b + kl}><${Ico} n="gauge" m=${16}/>${niveau === 'school' ? 'Haalbaarheid op school' : 'Haalbaarheid in de klas'}: ${HAALBAARHEID[h].toLowerCase()}</span></span>`;
 }
@@ -79,7 +79,7 @@ function Badges({ id, niveau }) {
 function Schaal({ naam, legende, waarde, kies, kleuren }) {
   const rij = SCHAAL[naam];
   return html`<fieldset><legend className="font-bold mb-2">${legende}</legend>
-    <div className="grid grid-cols-5 gap-1.5 sm:gap-2">${rij.map(([icoon, tekst], x) => { const n = x + 1, aan = waarde === n; return html`
+    <div className="grid grid-cols-5 gap-2 sm:gap-2">${rij.map(([icoon, tekst], x) => { const n = x + 1, aan = waarde === n; return html`
       <label key=${n} title=${tekst} className=${'schaal relative grid justify-items-center gap-0.5 rounded-knop border py-2 cursor-pointer ' + (aan ? 'border-current font-bold ' + kleuren[x] : 'border-rand text-zacht hover:bg-hoofdzacht')}>
         <input type="radio" id=${naam + '-' + n} name=${naam} checked=${aan} onChange=${() => kies(n)} aria-label=${n + ' van 5: ' + tekst} className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"/>
         <span className="relative pointer-events-none">${naam === 'haalbaar' && html`<${Ico} n="signal" m=${28} c="absolute inset-0 opacity-25"/>`}<${Ico} n=${icoon} m=${28}/></span><span aria-hidden="true">${n}</span></label>`; })}</div>
@@ -94,23 +94,23 @@ function Merk() {
     <circle cx="20" cy="20" r="11.5" fill="none" stroke="currentColor" strokeWidth="2" opacity=".65"/>
     <path d="M26.5 10.5 22.6 22.6 13.5 29.5 17.4 17.4Z" fill="currentColor"/></svg>`;
 }
-const Chip = ({ niveau }) => html`<span className=${'inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 text-sm font-bold ' + KLEUR[niveau].chip}><${Ico} n=${NIVICOON[niveau]} m=${16}/>${NIVEAUS[niveau].naam}</span>`;
+const Chip = ({ niveau }) => html`<span className=${'inline-flex items-center gap-2 rounded-full px-3 py-0.5 text-sm font-bold ' + KLEUR[niveau].chip}><${Ico} n=${NIVICOON[niveau]} m=${16}/>${NIVEAUS[niveau].naam}</span>`;
 
 function Keuze({ naam, legende, opties, waarde, kies, hulp }) {
   return html`<fieldset><legend className="font-bold mb-1">${legende}</legend>${hulp && html`<p className="text-zacht text-sm mb-2">${hulp}</p>`}
     <div className="grid gap-2 sm:grid-flow-col sm:auto-cols-fr">${Object.entries(opties).map(([id, o]) => html`
-      <label key=${id} className="keuze flex gap-3 items-start rounded-knop border border-rand bg-kaart px-3 py-2.5 min-h-11 cursor-pointer hover:border-hoofd">
+      <label key=${id} className="keuze flex gap-3 items-start rounded-knop border border-rand bg-kaart px-3 py-3 min-h-11 cursor-pointer hover:border-hoofd">
         <input type="radio" id=${naam + '-' + (id || 'geen')} name=${naam} checked=${waarde === id} onChange=${() => kies(id)} className="mt-1 h-4 w-4 shrink-0 accent-hoofd"/>
         <span><span className="font-bold">${o.naam || o}</span>${o.uitleg && html`<span className="block text-sm text-zacht">${o.uitleg}</span>`}</span>
       </label>`)}</div></fieldset>`;
 }
 
 /* Gekleurde band over de volle breedte, bovenaan een scherm */
-const Band = ({ kleur = 'var(--hoofdzacht)', children }) => html`<div className="band -mt-8 sm:-mt-10 pt-6 sm:pt-8 pb-7 sm:pb-9 mb-7 sm:mb-9" style=${{ '--band': kleur }}>${children}</div>`;
+const Band = ({ kleur = 'var(--hoofdzacht)', children }) => html`<div className="band -mt-8 sm:-mt-10 pt-6 sm:pt-8 pb-8 sm:pb-10 mb-6 sm:mb-8" style=${{ '--band': kleur }}>${children}</div>`;
 /* Icoon in een gekleurd vakje */
-const Tegel = ({ n, m = 24, maat = 'w-12 h-12', kl = 'bg-hoofdzacht text-hoofd' }) => html`<span className=${`${maat} ${kl} shrink-0 rounded-[14px] grid place-items-center`}><${Ico} n=${n} m=${m}/></span>`;
+const Tegel = ({ n, m = 24, maat = 'w-12 h-12', kl = 'bg-hoofdzacht text-hoofd' }) => html`<span className=${`${maat} ${kl} shrink-0 rounded-knop grid place-items-center`}><${Ico} n=${n} m=${m}/></span>`;
 /* Leeg scherm: zegt wat hier komt en wat je kan doen */
-const Leeg = ({ icoon, titel, children, knop }) => html`<div className=${K.kaart + ' p-6 sm:p-8 max-w-2xl'}><${Tegel} n=${icoon} m=${28} maat="w-14 h-14"/><p className="kop text-xl mt-4">${titel}</p><div className="mt-1">${children}</div>${knop && html`<div className="knoppen flex flex-wrap gap-2 mt-5">${knop}</div>`}</div>`;
+const Leeg = ({ icoon, titel, children, knop }) => html`<div className=${K.kaart + ' p-4 sm:p-6 max-w-2xl'}><${Tegel} n=${icoon} m=${28} maat="w-14 h-14"/><p className="kop text-xl mt-4">${titel}</p><div className="mt-1">${children}</div>${knop && html`<div className="knoppen flex flex-wrap gap-2 mt-6">${knop}</div>`}</div>`;
 /* Knop voor iets dat even kan duren: dubbel tikken telt één keer en na een ogenblik zie je dat hij bezig is */
 function DoeKnop({ doe, icoon, kl = K.tweede, children }) {
   const [bezig, setBezig] = useState(false), slot = useRef(false), leeft = useRef(true);
@@ -123,7 +123,7 @@ function DoeKnop({ doe, icoon, kl = K.tweede, children }) {
   return html`<button type="button" className=${kl} aria-disabled=${bezig} onClick=${tik}>${bezig ? html`<span className="draai" aria-hidden="true"></span>Even geduld` : html`<${Ico} n=${icoon}/>${children}`}</button>`;
 }
 /* Keuze tussen weergaven. Op een telefoon even brede vakken onder of naast elkaar. */
-const Weergave = ({ opties, nu, kies, naast }) => html`<div className=${'mt-5 bg-kaart grid sm:inline-flex sm:flex-wrap rounded-knop border border-rand p-1 gap-1 ' + (naast ? 'grid-cols-2' : '')} role="group" aria-label="Weergave">${opties.map(([id, icoon, naam]) => html`
+const Weergave = ({ opties, nu, kies, naast }) => html`<div className=${'mt-6 bg-kaart grid sm:inline-flex sm:flex-wrap rounded-knop border border-rand p-1 gap-1 ' + (naast ? 'grid-cols-2' : '')} role="group" aria-label="Weergave">${opties.map(([id, icoon, naam]) => html`
   <button type="button" key=${id} aria-pressed=${nu === id} onClick=${() => kies(id)} className=${'min-h-11 px-3 sm:px-4 rounded-lg inline-flex items-center text-left gap-2 ' + (nu === id ? 'bg-hoofdzacht font-bold' : 'hover:bg-hoofdzacht')}><${Ico} n=${icoon} m=${18} c=${'text-hoofd' + (naast ? ' max-[379px]:hidden' : '')}/>${naam}</button>`)}</div>`;
 const SELECTEER = matchMedia('(pointer: coarse)').matches ? 'Hou de tekst ingedrukt en kies Kopiëren.' : 'Druk op Ctrl+C.';
 
@@ -153,7 +153,7 @@ function Venster({ titel, sluit, children, breed }) {
   }, []);
   return html`<dialog ref=${ref} aria-label=${titel} onCancel=${e => { e.preventDefault(); sluit(); }}
       className=${'venster bg-kaart text-inkt rounded-kaart shadow-venster p-0 w-[calc(100%-2rem)] ' + (breed ? 'max-w-3xl' : 'max-w-xl')}>
-    <div className="p-5 pt-0 sm:p-7 sm:pt-0"><div className="sticky top-0 z-10 bg-kaart -mx-5 px-5 sm:-mx-7 sm:px-7 pt-5 sm:pt-7 pb-3 mb-1 flex items-start justify-between gap-4"><h2 className=${K.h2}>${titel}</h2>
+    <div className="p-4 pt-0 sm:p-6 sm:pt-0"><div className="sticky top-0 z-10 bg-kaart -mx-4 px-4 sm:-mx-6 sm:px-6 pt-4 sm:pt-6 pb-3 mb-1 flex items-start justify-between gap-4"><h2 className=${K.h2}>${titel}</h2>
       <button type="button" className=${K.stil + ' -mt-2 shrink-0'} onClick=${sluit}><${Ico} n="x"/>Sluiten</button></div>${children}</div></dialog>`;
 }
 
@@ -186,7 +186,7 @@ function Observatie({ ui, zet, naarKader, naarBron, naarSituaties, noteer }) {
       <button type="button" disabled=${!magNaar(n + 1)} aria-current=${nu ? 'step' : undefined} onClick=${() => zet({ stap: n + 1 })}
         className=${'relative z-[1] w-full min-h-11 grid justify-items-center gap-1 pt-1.5 text-sm sm:text-base rounded-knop disabled:cursor-not-allowed ' + (nu ? 'font-bold' : '')}>
         <span className=${'w-8 h-8 rounded-full grid place-items-center font-bold text-sm border-2 ' + (nu || klaar ? 'bg-hoofd border-hoofd text-ophoofd' : 'bg-kaart border-rand text-inkt')}>${klaar ? html`<${Ico} n="check" m=${18}/>` : n + 1}</span>${s}</button></li>`; })}</ol></nav>
-    <h1 ref=${kop} tabIndex="-1" className="kop text-[28px] sm:text-[40px] outline-none">${ui.stap === 1 ? 'Voor wie zoek je hulp?' : ui.stap === 2 ? NIVEAUS[ui.niveau].vraag : ui.stap === 3 ? 'Maak het beeld volledig' : 'Dit kan je doen'}</h1>
+    <h1 ref=${kop} tabIndex="-1" className="kop text-2xl sm:text-3xl outline-none">${ui.stap === 1 ? 'Voor wie zoek je hulp?' : ui.stap === 2 ? NIVEAUS[ui.niveau].vraag : ui.stap === 3 ? 'Maak het beeld volledig' : 'Dit kan je doen'}</h1>
     ${ui.stap === 1 && html`<p className="mt-2 text-lg max-w-[55ch]">Beschrijf wat je ziet en krijg in vier stappen een aanpak, met materiaal en onderbouwing.</p>`}
     ${ui.voorNaam && html`<p className="mt-2 flex flex-wrap items-center gap-x-3"><strong className="break-words">Voor ${ui.voorNaam}</strong><button type="button" className=${K.stil} onClick=${() => zet({ voorNaam: '' })}><${Ico} n="x" m=${16}/>Loskoppelen</button></p>`}
     ${ui.stap === 1 ? html`<${Stap1} ...${{ ui, zet }}/>` : ui.stap === 2 ? html`<p className="mt-2 text-lg max-w-[60ch]">Kies wat je herkent, of schrijf het in je eigen woorden.</p>` : ui.stap === 3 ? html`<p className="mt-2 text-lg max-w-[60ch]">Tik aan wat klopt. Hoe voller het beeld, hoe beter het advies past.</p>` : html`<${Samenvatting} ...${{ ui, tags: effectief }}/>`}</${Band}>
@@ -208,20 +208,20 @@ function Stap1({ ui, zet }) {
   const leeftijd = (v, naam, hulp) => html`<div><label className=${K.label} htmlFor=${v}>${naam}</label>
     <div className="flex items-center gap-2"><input id=${v} type="text" inputMode="decimal" autoComplete="off" maxLength="5" className=${K.veld + ' !w-24' + (fout[v] ? ' !border-fout' : '')} value=${ui[v]} aria-invalid=${!!fout[v]} aria-describedby=${v + '-hulp'} onChange=${e => { setFout({ ...fout, [v]: '' }); zet({ [v]: e.target.value }); }}/><span>jaar</span></div>
     <p id=${v + '-hulp'} aria-live="polite" className=${'text-sm mt-1 ' + (fout[v] ? 'text-fout font-bold' : 'text-zacht')}>${fout[v] || hulp}</p></div>`;
-  return html`<div className="grid lg:grid-cols-[1fr_1.15fr] gap-8 lg:gap-14 mt-6 items-start">
+  return html`<div className="grid lg:grid-cols-[1fr_1.15fr] gap-8 lg:gap-12 mt-6 items-start">
     <div className="space-y-4"><${Ringen} niveau=${ui.niveau} kies=${niveau => zet({ niveau })}/>
       <fieldset><legend className="sr-only">Niveau</legend><div className="grid grid-cols-3 gap-2">${niveaus.map(([id, n]) => html`
         <label key=${id} className=${'keuze-niveau relative grid place-items-center text-center rounded-knop min-h-11 px-1 font-bold cursor-pointer border-2 ' + KLEUR[id].chip}
             style=${{ borderColor: ui.niveau === id ? KLEUR[id].vol : 'transparent' }}>
           <input type="radio" id=${'niveau-' + id} name="niveau" checked=${ui.niveau === id} onChange=${() => zet({ niveau: id })} className="absolute inset-0 opacity-0 cursor-pointer w-full h-full"/>
-          <span className="inline-flex items-center gap-1.5"><${Ico} n=${NIVICOON[id]} m=${18}/><span>${n.kort}<span className="hidden sm:inline">niveau</span></span></span></label>`)}</div></fieldset>
+          <span className="inline-flex items-center gap-2"><${Ico} n=${NIVICOON[id]} m=${18}/><span>${n.kort}<span className="hidden sm:inline">niveau</span></span></span></label>`)}</div></fieldset>
       <p className="text-center" aria-live="polite">${NIVEAUS[ui.niveau].uitleg}</p></div>
-    <form className=${K.kaart + ' p-5 sm:p-8 space-y-7'} noValidate onSubmit=${verder}>
+    <form className=${K.kaart + ' p-4 sm:p-6 space-y-8'} noValidate onSubmit=${verder}>
       <${Keuze} naam="type" legende="Onderwijstype" opties=${TYPES} waarde=${ui.type} kies=${type => zet({ type })}/>
       ${ui.type === 'buitengewoon' && html`<div><label className=${K.label} htmlFor="butype">Type</label>
         <select id="butype" aria-describedby="butype-uitleg" className=${K.veld} value=${ui.bt} onChange=${e => zet({ bt: e.target.value })}><option value="">Meerdere types of nog niet bepaald</option>${Object.entries(BUTYPES).map(([id, t]) => html`<option key=${id} value=${id}>${t.naam}</option>`)}</select>
         <p id="butype-uitleg" className="text-sm text-zacht mt-1" aria-live="polite">${ui.bt ? BUTYPES[ui.bt].wie : 'Kies een type voor advies op maat van die leerlingen.'}</p></div>`}
-      ${t2 && html`<div className="rounded-kaart bg-hoofdzacht p-4 sm:p-5 space-y-5"><${Keuze} naam="ass" legende="Diagnose autisme" opties=${{ met: 'Met', zonder: 'Zonder', '': 'Onbekend' }} waarde=${ui.ass} kies=${ass => zet({ ass })}/>
+      ${t2 && html`<div className="rounded-kaart bg-hoofdzacht p-4 space-y-6"><${Keuze} naam="ass" legende="Diagnose autisme" opties=${{ met: 'Met', zonder: 'Zonder', '': 'Onbekend' }} waarde=${ui.ass} kies=${ass => zet({ ass })}/>
         <fieldset><legend className="font-bold">${gem ? 'Gemiddelde van de groep' : 'Leeftijd van het kind'} <span className="font-normal text-zacht">Mag leeg blijven.</span></legend><div className="grid min-[420px]:grid-cols-2 gap-4 mt-2">${leeftijd('lft', 'Leeftijd', 'Bijvoorbeeld: 9')}${leeftijd('ontw', 'Ontwikkelingsleeftijd', 'Bijvoorbeeld: 3,5')}</div></fieldset></div>`}
       <div><label className=${K.label} htmlFor="rol">Jouw rol</label>
         <select id="rol" className=${K.veld} value=${ui.rol} onChange=${e => zet({ rol: e.target.value })}>${Object.entries(ROLLEN).map(([id, r]) => html`<option key=${id} value=${id}>${r.naam}</option>`)}</select></div>
@@ -243,8 +243,8 @@ function Stap2({ ui, zet, noteer, naarSituaties }) {
   };
   const wis = () => zet({ tags: [], tekst: '', uitTekst: [], sit: '', beeld: LEEGBEELD });
   return html`<form onSubmit=${genereer} className="space-y-6">
-    <div className="grid lg:grid-cols-[1.6fr_1fr] gap-6 items-start"><section className=${K.kaart + ' p-5 sm:p-8'}><${TagKiezer} tags=${ui.tags} kies=${id => { setFout(''); zet({ tags: wissel(ui.tags, id) }); }} domein=${ui.domein} zetDomein=${domein => zet({ domein })}/></section>
-    <section className=${K.kaart + ' p-5 sm:p-7'}>
+    <div className="grid lg:grid-cols-[1.6fr_1fr] gap-6 items-start"><section className=${K.kaart + ' p-4 sm:p-6'}><${TagKiezer} tags=${ui.tags} kies=${id => { setFout(''); zet({ tags: wissel(ui.tags, id) }); }} domein=${ui.domein} zetDomein=${domein => zet({ domein })}/></section>
+    <section className=${K.kaart + ' p-4 sm:p-6'}>
       ${ui.tags.length > 0 && html`<div className="mb-6"><p className="font-bold mb-2">Gekozen</p><ul className="space-y-2">${ui.tags.map(t => html`<li key=${t} className=${'flex items-center gap-3 rounded-knop pl-3 ' + KLEURGROEP[groepVan(TAG[t].domein)]}><${Ico} n=${DOMEINEN[TAG[t].domein].icoon} m=${18}/><span className="flex-1 py-2 text-inkt">${TAG[t].naam}</span>
         <button type="button" className="min-h-11 min-w-11 grid place-items-center rounded-knop hover:bg-kaart" aria-label=${TAG[t].naam + ' weghalen'} onClick=${() => zet({ tags: wissel(ui.tags, t) })}><${Ico} n="x" m=${18}/></button></li>`)}</ul></div>`}
       <label className=${K.label} htmlFor="observatie">Beschrijf wat je concreet ziet</label>
@@ -271,7 +271,7 @@ function Stap2({ ui, zet, noteer, naarSituaties }) {
 
 /* Bovenaan het advies: voor wie en waarover */
 function Samenvatting({ ui, tags }) {
-  return html`<div className="mt-3 flex flex-wrap items-center gap-2"><span className=${'inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 text-sm font-bold bg-kaart ' + KLEUR[ui.niveau].chip.split(' ')[1]}><${Ico} n=${NIVICOON[ui.niveau]} m=${16}/>${NIVEAUS[ui.niveau].naam}</span>
+  return html`<div className="mt-3 flex flex-wrap items-center gap-2"><span className=${'inline-flex items-center gap-2 rounded-full px-3 py-0.5 text-sm font-bold bg-kaart ' + KLEUR[ui.niveau].chip.split(' ')[1]}><${Ico} n=${NIVICOON[ui.niveau]} m=${16}/>${NIVEAUS[ui.niveau].naam}</span>
       <span>${TYPES[ui.type].naam}${typeContext(ui) && ', ' + typeContext(ui)}</span></div>
     <p className="mt-4 max-w-[75ch]"><strong>Jouw rol als ${ROLLEN[ui.rol].naam.toLowerCase()}:</strong> ${ROLLEN[ui.rol][ui.niveau]}</p>
     ${!ui.tags.length && html`<p className="mt-2 text-sm">De observaties zijn afgeleid uit je tekst: ${tags.map(t => klein(TAG[t].naam)).join(', ')}.</p>`}`;
@@ -281,16 +281,16 @@ function OpMaat({ tags, x, zet }) {
   const tips = maatwerk(tags, x), g = doelgroep(x), extra = leeftijdTips(x);
   if (!tips.length) return null;
   const mist = g.t2 && (!x.ass || g.ontw === null);
-  return html`<section className="rounded-kaart bg-balk text-white p-5 sm:p-8 mb-6" aria-labelledby="maat-kop"><h2 id="maat-kop" className="kop text-xl sm:text-2xl">Op maat van ${typeNaam(x)}</h2>
-    <div className=${'mt-5 grid gap-6 ' + (tips.length > 1 ? 'md:grid-cols-2' : '')}>${tips.map(t => html`<div key=${t.kop} className="flex gap-4"><${Tegel} n=${t.icoon} kl="bg-white/15 text-white"/><div><h3 className="font-bold text-lg">${t.kop}</h3><p className="mt-1 max-w-[70ch]">${t.tekst}</p>${t.ass && html`<p className="mt-2 max-w-[70ch]"><strong>Bij autisme:</strong> ${t.ass}</p>`}</div></div>`)}</div>
-    ${extra.length > 0 && html`<dl className="mt-6 pt-5 border-t border-white/30 grid md:grid-cols-2 gap-5">${extra.map(([k, v]) => html`<div key=${k}><dt className="font-bold">${k}</dt><dd>${v}</dd></div>`)}</dl>`}
-    ${mist && html`<button type="button" className="balkknop mt-5 -ml-2 inline-flex items-center gap-2 min-h-11 px-2 rounded-knop font-bold underline underline-offset-4 text-left hover:bg-white/15" onClick=${() => zet({ stap: 1 })}><${Ico} n="pencil-line" m=${18}/>${!x.ass ? 'Duid autisme of leeftijd aan voor fijner advies' : 'Vul de ontwikkelingsleeftijd in voor fijner advies'}</button>`}</section>`;
+  return html`<section className="rounded-kaart bg-balk text-white p-4 sm:p-6 mb-6" aria-labelledby="maat-kop"><h2 id="maat-kop" className="kop text-xl sm:text-2xl">Op maat van ${typeNaam(x)}</h2>
+    <div className=${'mt-6 grid gap-6 ' + (tips.length > 1 ? 'md:grid-cols-2' : '')}>${tips.map(t => html`<div key=${t.kop} className="flex gap-4"><${Tegel} n=${t.icoon} kl="bg-white/15 text-white"/><div><h3 className="font-bold text-lg">${t.kop}</h3><p className="mt-1 max-w-[70ch]">${t.tekst}</p>${t.ass && html`<p className="mt-2 max-w-[70ch]"><strong>Bij autisme:</strong> ${t.ass}</p>`}</div></div>`)}</div>
+    ${extra.length > 0 && html`<dl className="mt-6 pt-4 border-t border-white/30 grid md:grid-cols-2 gap-6">${extra.map(([k, v]) => html`<div key=${k}><dt className="font-bold">${k}</dt><dd>${v}</dd></div>`)}</dl>`}
+    ${mist && html`<button type="button" className="balkknop mt-6 -ml-2 inline-flex items-center gap-2 min-h-11 px-2 rounded-knop font-bold underline underline-offset-4 text-left hover:bg-white/15" onClick=${() => zet({ stap: 1 })}><${Ico} n="pencil-line" m=${18}/>${!x.ass ? 'Duid autisme of leeftijd aan voor fijner advies' : 'Vul de ontwikkelingsleeftijd in voor fijner advies'}</button>`}</section>`;
 }
 /* Per observatie: wat herken je, en wat doe je dan eerst? */
 function Gericht({ niveau, tags, herkend, kies }) {
-  return html`<section className=${K.kaart + ' p-5 sm:px-8 sm:py-7'} aria-labelledby="gericht-kop">
+  return html`<section className=${K.kaart + ' p-4 sm:px-6 sm:py-6'} aria-labelledby="gericht-kop">
     <h2 id="gericht-kop" className=${K.h2}>Wat herken je precies?</h2><p className="mt-1 text-zacht">Duid aan wat klopt. Het advies past zich aan.</p>
-    <div className="divide-y divide-lijn">${tags.map(t => { const gekozen = tekens(t, herkend, niveau); return html`<div key=${t} className="py-5 last:pb-0" role="group" aria-label=${TAG[t].naam}>
+    <div className="divide-y divide-lijn">${tags.map(t => { const gekozen = tekens(t, herkend, niveau); return html`<div key=${t} className="py-4 last:pb-0" role="group" aria-label=${TAG[t].naam}>
       <h3 className="font-bold flex items-center gap-2"><${Ico} n=${DOMEINEN[TAG[t].domein].icoon} m=${18} c="text-hoofd shrink-0"/>${TAG[t].naam}</h3>
       <div className="mt-3 space-y-2">${punten(niveau, t).map((h, n) => { const aan = gekozen.includes(h); return html`<div key=${niveau + n} className=${'rounded-knop border ' + (aan ? 'bg-hoofdzacht border-hoofd' : 'border-lijn hover:bg-hoofdzacht')}>
         <label className=${'flex gap-3 items-center min-h-11 px-4 py-2 cursor-pointer ' + (aan ? 'font-bold' : '')}>
@@ -301,8 +301,8 @@ function Gericht({ niveau, tags, herkend, kies }) {
 }
 function Materiaal({ tags, x }) {
   const lijst = materiaalVoor(tags, x);
-  return html`<section aria-labelledby="mat-kop" className=${K.kaart + ' p-5 sm:p-7'}><h2 id="mat-kop" className=${K.h2}>Materiaal dat kan helpen</h2>
-    <ul className="mt-4 space-y-5">${lijst.map(m => html`<li key=${m.id} className="flex gap-4"><${Tegel} n=${m.icoon} m=${26} maat="w-14 h-14" kl=${KLEURGROEP[groepVan(TAG[m.tag].domein)]}/>
+  return html`<section aria-labelledby="mat-kop" className=${K.kaart + ' p-4 sm:p-6'}><h2 id="mat-kop" className=${K.h2}>Materiaal dat kan helpen</h2>
+    <ul className="mt-4 space-y-6">${lijst.map(m => html`<li key=${m.id} className="flex gap-4"><${Tegel} n=${m.icoon} m=${26} maat="w-14 h-14" kl=${KLEURGROEP[groepVan(TAG[m.tag].domein)]}/>
       <div><h3 className="font-bold">${m.naam}</h3><p>${zin(m.hoe)}</p><p className="mt-1 text-sm text-zacht">${m.maak}</p></div></li>`)}</ul></section>`;
 }
 function Stap3({ ui, zet, naarKader, naarBron, tags }) {
@@ -318,15 +318,15 @@ function Stap3({ ui, zet, naarKader, naarBron, tags }) {
     <h2 className=${K.h2 + ' mt-10'} aria-live="polite">${meervoud(lijst.length, 'passende interventie', 'passende interventies')}</h2><p className="mt-1 mb-4 text-zacht">${lijst.length > 1 ? 'Het best passende staat bovenaan.' : 'Enkel wat bij je observatie past.'}</p>
     <div className="space-y-4">${lijst.map(({ i, match, hoog, tekens: tk }, n) => html`
       <details key=${i.id} name="voorstel" open=${n === 0} className=${K.kaart + ' voorstel'}>
-        <summary className="p-5 sm:px-8 sm:py-6 cursor-pointer flex gap-4 items-start justify-between rounded-kaart">
+        <summary className="p-4 sm:px-6 sm:py-6 cursor-pointer flex gap-4 items-start justify-between rounded-kaart">
           <span className="hidden sm:block"><${Tegel} n=${DOMEINEN[TAG[match[0]].domein].icoon} kl=${KLEURGROEP[groepVan(TAG[match[0]].domein)]}/></span>
           <span className="flex-1"><span className="kop text-xl block">${i.titel}</span><span className="block mt-1">${i.kort}</span>
             <span className="block mt-1 text-sm text-zacht">${'Past bij: ' + match.map(t => TAG[t].naam.toLowerCase()).join(', ')}</span>
-            ${tk.length > 0 && html`<span className="mt-1 text-sm font-bold text-hoofd flex gap-1.5 items-start"><${Ico} n="check" m=${16} c="shrink-0 mt-0.5"/>Je herkent: ${tk.map(h => klein(h.zie)).join('; ')}</span>`}
-            ${redenen(i.id, beeld).length > 0 && html`<span className="mt-1 text-sm font-bold text-hoofd flex gap-1.5 items-start"><${Ico} n="check" m=${16} c="shrink-0 mt-0.5"/>Past in jouw beeld: ${redenen(i.id, beeld).join('; ')}</span>`}<${Badges} id=${i.id} niveau=${i.n}/></span>
+            ${tk.length > 0 && html`<span className="mt-1 text-sm font-bold text-hoofd flex gap-2 items-start"><${Ico} n="check" m=${16} c="shrink-0 mt-0.5"/>Je herkent: ${tk.map(h => klein(h.zie)).join('; ')}</span>`}
+            ${redenen(i.id, beeld).length > 0 && html`<span className="mt-1 text-sm font-bold text-hoofd flex gap-2 items-start"><${Ico} n="check" m=${16} c="shrink-0 mt-0.5"/>Past in jouw beeld: ${redenen(i.id, beeld).join('; ')}</span>`}<${Badges} id=${i.id} niveau=${i.n}/></span>
           <span className="pijl shrink-0 mt-1 text-hoofd" aria-hidden="true"><${Ico} n="chevron-down" m=${24}/></span></summary>
-        <div className="px-5 pb-6 sm:px-8 sm:pb-8">
-          <div className="grid md:grid-cols-2 gap-7 md:gap-10 pt-5 border-t border-lijn">
+        <div className="px-4 pb-6 sm:px-6 sm:pb-8">
+          <div className="grid md:grid-cols-2 gap-8 md:gap-10 pt-4 border-t border-lijn">
             <section><h3 className="font-bold text-lg mb-3 flex items-center gap-2"><${Ico} n="list-checks" c="text-hoofd"/>Wat te doen</h3><${Stappen} i=${i}/>
               ${hoog && html`<p className="mt-4 rounded-knop bg-letopzacht text-letop px-4 py-3">Dit vraagt vaak meer dan een ontwikkelingsleeftijd van ${jaarTekst(doelgroep(x).ontw)}. Neem enkel de eerste stap en doe ze samen.</p>`}
               ${!opMaat(i.id, x) && html`<p className="mt-4"><strong>${ui.type === 'gewoon' ? 'In het gewoon onderwijs:' : 'In het buitengewoon onderwijs:'}</strong> ${i[ui.type === 'gewoon' ? 'go' : 'bo']}</p>`}
@@ -335,7 +335,7 @@ function Stap3({ ui, zet, naarKader, naarBron, tags }) {
           <button type="button" className=${K.hoofd + ' mt-6'} onClick=${() => zet({ start: { interventie: i.id, niveau: ui.niveau, type: ui.type, bt, ...doelgroepVelden(ui), rol: ui.rol, tags, herkend: Object.fromEntries(tags.map(t => [t, tekens(t, herkend, ui.niveau).map(h => h.zie)]).filter(([, l]) => l.length)), notitie: ui.tekst.trim(), naam: ui.voorNaam, doel: beeld.doel.trim().slice(0, 300), beeld, sit: ernstig ? '' : plan.s?.id || '', reflectie: plusDagen(28) } })}><${Ico} n="play"/>Start interventie & plan reflectie</button>
         </div></details>`)}</div>
     <p className="mt-4 text-sm text-zacht max-w-[75ch]">Voorbereidingstijd, haalbaarheid en de leeftijd waarop materiaal past, zijn inschattingen. Kijk altijd wat het kind zelf begrijpt.</p>
-    <div className="flex flex-wrap gap-2 mt-5"><button type="button" className=${K.tweede} onClick=${() => zet({ stap: 3 })}><${Ico} n="arrow-left"/>Vorige stap</button>
+    <div className="flex flex-wrap gap-2 mt-6"><button type="button" className=${K.tweede} onClick=${() => zet({ stap: 3 })}><${Ico} n="arrow-left"/>Vorige stap</button>
     <button type="button" className=${K.tweede} onClick=${() => zet(behoud(ui))}><${Ico} n="plus"/>Nieuwe hulpvraag</button></div></div>`;
 }
 
@@ -351,7 +351,7 @@ function StartVenster({ s, zet, klaar, dossiers }) {
     klaar(s);
   };
   return html`<${Venster} titel="Start interventie & plan reflectie" sluit=${() => zet({ start: null })}>
-    <form onSubmit=${start} noValidate className="space-y-5">
+    <form onSubmit=${start} noValidate className="space-y-6">
       <p className="flex flex-wrap items-center gap-2"><${Chip} niveau=${s.niveau}/> <strong>${INT[s.interventie].titel}</strong></p>
       <div><label className=${K.label} htmlFor="start-naam">Voor wie</label>
         <input id="start-naam" list="namen" className=${K.veld} value=${s.naam} maxLength="80" autoComplete="off" onChange=${e => w({ naam: e.target.value })} placeholder=${s.niveau === 'kind' ? 'M., derde leerjaar' : s.niveau === 'klas' ? 'Bijvoorbeeld: klas 3B' : 'Bijvoorbeeld: tweede en derde graad'}/>
@@ -389,7 +389,7 @@ function Trajecten({ lijst, dossiers, ui, zet, reflecteer, setReflecteer, toonMd
       ${lijst.length ? html`<p>Begin met een observatie en start een van de voorstellen.</p>` : html`<ol className="list-decimal pl-5 mt-2 space-y-1 marker:text-hoofd marker:font-bold"><li>Beschrijf wat je ziet.</li><li>Start een voorstel dat past.</li><li>Kijk na een paar weken of het werkt.</li></ol>${!dossiers.length && html`<p className="mt-3 text-sm text-zacht">Had je al notities op een ander toestel? Zet hieronder je back-up terug.</p>`}`}</${Leeg}>`
       : filter === 'geborgd' ? html`<${Leeg} icoon="shield-check" titel="Nog niets geborgd"><p>Een traject komt hier na een reflectie met goed resultaat.</p></${Leeg}>`
       : html`<${Leeg} icoon="arrow-right-left" titel="Nog niets vervangen"><p>Een traject komt hier als je voor een alternatief kiest.</p></${Leeg}>`)}
-    <div className="grid lg:grid-cols-2 gap-5 items-start">${getoond.slice(0, aantal).map(kaart)}</div><${Meer} aantal=${aantal} van=${getoond.length} zet=${setAantal}/>`}
+    <div className="grid lg:grid-cols-2 gap-6 items-start">${getoond.slice(0, aantal).map(kaart)}</div><${Meer} aantal=${aantal} van=${getoond.length} zet=${setAantal}/>`}
     ${backup}</div>`;
 }
 
@@ -400,12 +400,12 @@ function TrajectKaart({ t, reflecteer, toonMdo, exporteer, verwijder, bewaar, na
   const i = INT[t.interventie], aan = dagenTot(t.reflectie) <= 0;
   const [ooit, setOoit] = useState(false), toon = () => setOoit(true); // de uitleg pas maken als je ze opent
   return html`<article className=${K.kaart + ' overflow-hidden'}>
-    <div className="px-5 sm:px-7 py-5 flex gap-4 items-start" style=${{ background: KLEUR[t.niveau].zacht }}><${Tegel} n=${NIVICOON[t.niveau]} kl=${'bg-kaart ' + KLEUR[t.niveau].chip.split(' ')[1]}/><div>
+    <div className="px-4 sm:px-6 py-4 flex gap-4 items-start" style=${{ background: KLEUR[t.niveau].zacht }}><${Tegel} n=${NIVICOON[t.niveau]} kl=${'bg-kaart ' + KLEUR[t.niveau].chip.split(' ')[1]}/><div>
       <p className="text-sm">${[NIVEAUS[t.niveau].naam, typeNaam(t), t.voorbeeld && 'voorbeeld'].filter(Boolean).join(', ')}</p><h2 className=${K.h2 + ' break-words'}>${t.naam}</h2><p>${i.titel}</p></div></div>
-    <div className="px-5 sm:px-7 pb-5 sm:pb-6 pt-1">
+    <div className="px-4 sm:px-6 pb-4 sm:pb-6 pt-1">
     <p className="mt-3 break-words"><strong>Doel:</strong> ${t.doel}</p>
     <p className=${'mt-3 ' + (aan && t.status === 'actief' ? 'rounded-knop bg-letopzacht text-letop font-bold px-3 py-2' : 'text-zacht') + ' flex items-center gap-2'}><${Ico} n="calendar-days" m=${18}/>${t.status === 'actief' ? wanneer(t) : `${STATUS[t.status]}. Gestart op ${datum(t.start)}.`}</p>
-    <div className="knoppen flex flex-wrap gap-2 mt-5">${t.status === 'actief'
+    <div className="knoppen flex flex-wrap gap-2 mt-6">${t.status === 'actief'
       ? html`<button type="button" className=${K.hoofd} onClick=${reflecteer}><${Ico} n="refresh-cw"/>Reflecteer & stuur bij</button>`
       : html`<button type="button" className=${K.tweede} onClick=${() => bewaar({ ...t, status: 'actief', reflectie: plusDagen(28) }, `${t.naam} is weer actief`)}><${Ico} n="rotate-ccw"/>Weer actief maken</button>`}
       <button type="button" className=${K.tweede} onClick=${() => exporteer(t)}><${Ico} n="clipboard-copy"/>Exporteer MDO-samenvatting</button>
@@ -414,7 +414,7 @@ function TrajectKaart({ t, reflecteer, toonMdo, exporteer, verwijder, bewaar, na
 }
 function TrajectUitleg({ t, i, toonMdo, verwijder }) {
   const links = linksVoor(t.tags, t, 3), mat = materiaalVoor(t.tags, t, 4), maat = doelgroep(t).t2 || doelgroep(t).ass ? maatwerk(t.tags, t) : [];
-  return html`      <div className="space-y-5 pt-2 pb-1">${beeldVan(t).length > 0 && html`<div><h3 className="font-bold mb-1">Beeld bij de start</h3><ul className="space-y-1">${beeldVan(t).map((r, n) => html`<li key=${n} className="break-words">${r}</li>`)}</ul></div>`}${SITUATIE[t.sit] && html`<div><h3 className="font-bold mb-2">Voorstel: ${klein(SITUATIE[t.sit].naam)}</h3><${Fasen} stappen=${SITUATIE[t.sit].stappen}/></div>`}${eersteStappen(t.niveau, t.tags, t.herkend).length > 0 && html`<div><h3 className="font-bold mb-1">Doe dit eerst</h3><ul className="space-y-2">${eersteStappen(t.niveau, t.tags, t.herkend).map((e, n) => html`<li key=${n}><span className="block text-sm text-zacht">${TAG[e.tag].naam}${e.zie && ': ' + klein(e.zie)}</span>${e.doe}</li>`)}</ul></div>`}<${Stappen} i=${i}/>${(opMaat(i.id, t) || maat.length > 0) && html`<div><h3 className="font-bold mb-1">Voor ${typeNaam(t)}</h3><ul className="space-y-2">${maat.map(m => html`<li key=${m.kop}>${m.tekst} ${m.ass}</li>`)}${opMaat(i.id, t) && html`<li>${opMaat(i.id, t)}</li>`}</ul></div>`}
+  return html`      <div className="space-y-6 pt-2 pb-1">${beeldVan(t).length > 0 && html`<div><h3 className="font-bold mb-1">Beeld bij de start</h3><ul className="space-y-1">${beeldVan(t).map((r, n) => html`<li key=${n} className="break-words">${r}</li>`)}</ul></div>`}${SITUATIE[t.sit] && html`<div><h3 className="font-bold mb-2">Voorstel: ${klein(SITUATIE[t.sit].naam)}</h3><${Fasen} stappen=${SITUATIE[t.sit].stappen}/></div>`}${eersteStappen(t.niveau, t.tags, t.herkend).length > 0 && html`<div><h3 className="font-bold mb-1">Doe dit eerst</h3><ul className="space-y-2">${eersteStappen(t.niveau, t.tags, t.herkend).map((e, n) => html`<li key=${n}><span className="block text-sm text-zacht">${TAG[e.tag].naam}${e.zie && ': ' + klein(e.zie)}</span>${e.doe}</li>`)}</ul></div>`}<${Stappen} i=${i}/>${(opMaat(i.id, t) || maat.length > 0) && html`<div><h3 className="font-bold mb-1">Voor ${typeNaam(t)}</h3><ul className="space-y-2">${maat.map(m => html`<li key=${m.kop}>${m.tekst} ${m.ass}</li>`)}${opMaat(i.id, t) && html`<li>${opMaat(i.id, t)}</li>`}</ul></div>`}
         ${mat.length > 0 && html`<div><h3 className="font-bold mb-2">Materiaal</h3><ul className="space-y-2">${mat.map(m => html`<li key=${m.id} className="flex gap-3"><${Ico} n=${m.icoon} c="text-hoofd mt-0.5"/><span>${materiaalRegel(m)}</span></li>`)}</ul>${links.length > 0 && html`<h3 className="font-bold mt-4 mb-1">Kant-en-klaar</h3><${LinkLijst} links=${links}/>`}</div>`}<${Verloop} t=${t}/>
         <div className="flex flex-wrap gap-2"><button type="button" className=${K.stil} onClick=${() => toonMdo([t.id])}><${Ico} n="file-text"/>Overzicht voor MDO</button>
         <button type="button" className=${K.stil + ' !text-fout'} onClick=${() => verwijder(t)}><${Ico} n="trash-2"/>Traject verwijderen</button></div></div>`;
@@ -455,13 +455,13 @@ function Reflectie({ t, ui, zet, bewaar, zetStart, resultaat, setReflecteer, naa
     return html`<div className="max-w-3xl">${terug}
       <h1 ref=${kop} tabIndex="-1" className=${K.h1 + ' outline-none flex items-center gap-3'}><${Ico} n=${ADVICOON[a.soort]} m=${32} c="text-hoofd"/>${ADVIES[a.soort].naam}</h1>
       <p className="mt-1 text-lg text-zacht break-words">${INT[t.interventie].titel}, ${t.naam}</p>
-      <p className=${'mt-6 rounded-kaart px-5 py-4 text-lg ' + ADVIES[a.soort].kleur}>${a.reden}</p>
-      ${a.tips.length > 0 && html`<section className=${K.kaart + ' p-5 sm:p-8 mt-5'}><h2 className=${K.h2 + ' mb-4'}>${a.soort === 'aanpassen' ? 'Zo schaaf je bij' : a.soort === 'behouden' ? 'Zo hou je het vast' : 'Volgende stap'}</h2>
+      <p className=${'mt-6 rounded-kaart px-4 py-4 text-lg ' + ADVIES[a.soort].kleur}>${a.reden}</p>
+      ${a.tips.length > 0 && html`<section className=${K.kaart + ' p-4 sm:p-6 mt-6'}><h2 className=${K.h2 + ' mb-4'}>${a.soort === 'aanpassen' ? 'Zo schaaf je bij' : a.soort === 'behouden' ? 'Zo hou je het vast' : 'Volgende stap'}</h2>
         ${a.uitTekst && html`<p className="text-sm text-zacht mb-3">De drempels zijn afgeleid uit je tekst.</p>`}
         <dl className="space-y-4">${a.tips.map(x => html`<div key=${x.titel}><dt className="font-bold">${x.titel}</dt><dd>${x.tekst}</dd></div>`)}</dl></section>`}
-      ${alt && html`<section className=${K.kaart + ' p-5 sm:p-8 mt-5'}><h2 className=${K.h2}>Alternatief: ${alt.titel}</h2><p className="mt-1">${alt.kort}</p><div className="mb-5"><${Badges} id=${alt.id} niveau=${alt.n}/></div>
-        ${opMaat(alt.id, t) && html`<p className="mb-5 rounded-knop bg-hoofdzacht px-4 py-3"><strong>Voor ${typeNaam(t)}:</strong> ${opMaat(alt.id, t)}</p>`}
-        <div className="grid md:grid-cols-2 gap-7"><div><h3 className="font-bold mb-3">Wat te doen</h3><${Stappen} i=${alt}/></div><div><h3 className="font-bold mb-3">Waarom dit werkt</h3><${Onderbouwing} i=${alt} naarKader=${naarKader} naarBron=${naarBron}/></div></div></section>`}
+      ${alt && html`<section className=${K.kaart + ' p-4 sm:p-6 mt-6'}><h2 className=${K.h2}>Alternatief: ${alt.titel}</h2><p className="mt-1">${alt.kort}</p><div className="mb-6"><${Badges} id=${alt.id} niveau=${alt.n}/></div>
+        ${opMaat(alt.id, t) && html`<p className="mb-6 rounded-knop bg-hoofdzacht px-4 py-3"><strong>Voor ${typeNaam(t)}:</strong> ${opMaat(alt.id, t)}</p>`}
+        <div className="grid md:grid-cols-2 gap-8"><div><h3 className="font-bold mb-3">Wat te doen</h3><${Stappen} i=${alt}/></div><div><h3 className="font-bold mb-3">Waarom dit werkt</h3><${Onderbouwing} i=${alt} naarKader=${naarKader} naarBron=${naarBron}/></div></div></section>`}
       <div className="mt-6"><label className=${K.label} htmlFor="volgende">Volgende reflectie</label>
         <input id="volgende" type="date" min=${vandaag()} className=${K.veld + ' !w-auto'} value=${t.reflectie} onChange=${e => isDatum(e.target.value) && bewaar({ ...t, reflectie: e.target.value })}/></div>
       <div className="flex flex-wrap gap-2 mt-6">
@@ -474,14 +474,14 @@ function Reflectie({ t, ui, zet, bewaar, zetStart, resultaat, setReflecteer, naa
     <h1 ref=${kop} tabIndex="-1" className=${K.h1 + ' outline-none'}>Reflecteer & stuur bij</h1>
     <p className="mt-1 text-lg text-zacht break-words">${INT[t.interventie].titel}, ${t.naam}</p>
     <p className="mt-3 break-words"><strong>Doel:</strong> ${t.doel}</p>
-    <form onSubmit=${verstuur} className="mt-6 space-y-5">
-      <section className=${K.kaart + ' p-5 sm:p-8 space-y-7'}><${Keuze} naam="uitvoering" legende="Hoe is de interventie uitgevoerd?" opties=${UITVOERING} waarde=${f.uitvoering} kies=${uitvoering => w({ uitvoering })}/>
-        <div className="grid md:grid-cols-2 gap-7 md:gap-10">
+    <form onSubmit=${verstuur} className="mt-6 space-y-6">
+      <section className=${K.kaart + ' p-4 sm:p-6 space-y-8'}><${Keuze} naam="uitvoering" legende="Hoe is de interventie uitgevoerd?" opties=${UITVOERING} waarde=${f.uitvoering} kies=${uitvoering => w({ uitvoering })}/>
+        <div className="grid md:grid-cols-2 gap-8 md:gap-10">
           <${Schaal} naam="effect" legende=${`Effect op ${wie}`} waarde=${f.effectScore} kies=${effectScore => w({ effectScore })} kleuren=${KLEUR_EFFECT}/>
           <${Schaal} naam="haalbaar" legende="Haalbaarheid voor het team" waarde=${f.haalbaar} kies=${haalbaar => w({ haalbaar })} kleuren=${KLEUR_EFFECT}/></div>
         <div><label className=${K.label} htmlFor="toelichting">Waaraan zie je het effect? <span className="font-normal text-zacht">Mag leeg blijven.</span></label>
           <textarea id="toelichting" maxLength="2000" rows="1" className=${K.veld} value=${f.toelichting} onChange=${e => w({ toelichting: e.target.value })}/></div></section>
-      <section className=${K.kaart + ' p-5 sm:p-8'}><label className=${K.label} htmlFor="drempels">Welke drempels of successen zag je in de praktijk? <span className="font-normal text-zacht">Mag leeg blijven.</span></label>
+      <section className=${K.kaart + ' p-4 sm:p-6'}><label className=${K.label} htmlFor="drempels">Welke drempels of successen zag je in de praktijk? <span className="font-normal text-zacht">Mag leeg blijven.</span></label>
         <textarea id="drempels" maxLength="2000" rows="2" className=${K.veld} value=${f.tekst} onChange=${e => w({ tekst: e.target.value })} placeholder="Bijvoorbeeld: op dagen met een vervanger viel het weg."/>
         <p className="mt-4 mb-2" id="drempel-label">Was dit een drempel? <span className="text-zacht">Kies er hooguit twee.</span></p>
         <div className="flex flex-wrap gap-2" role="group" aria-labelledby="drempel-label">${Object.entries(DREMPELS).map(([id, d]) => { const aan = f.drempels.includes(id); return html`
@@ -543,7 +543,7 @@ function Mdo({ bladen, tekst, sluit, meld }) {
     <div className="flex flex-wrap gap-2 mb-3"><button type="button" className=${K.hoofd} onClick=${kopieer}><${Ico} n="clipboard-copy"/>Kopieer overzicht</button>
       ${inArtifact ? dl && html`<${DoeKnop} doe=${printversie} icoon="printer">Printversie opslaan</${DoeKnop}>`
         : html`<button type="button" className=${K.tweede} onClick=${() => print()}><${Ico} n="printer"/>Afdrukken</button>`}</div>
-    <p className="text-sm text-zacht mb-5">${inArtifact ? (dl ? 'Open de opgeslagen printversie in je browser om ze af te drukken.' : 'Plak de tekst in Word of een mail om af te drukken.') : ''} Kijk na of er geen volledige namen in staan.</p>
+    <p className="text-sm text-zacht mb-6">${inArtifact ? (dl ? 'Open de opgeslagen printversie in je browser om ze af te drukken.' : 'Plak de tekst in Word of een mail om af te drukken.') : ''} Kijk na of er geen volledige namen in staan.</p>
     <div ref=${blad} id="mdo-blad" className="mdo border border-lijn rounded-knop p-4 sm:p-6">${bladen.map(t => html`<section key=${t.id}><h2>${t.naam}</h2><dl>${t.velden.map(([k, v]) => html`<div key=${k}><dt>${k}</dt>
       <dd>${Array.isArray(v) ? html`<ul>${v.map((r, n) => html`<li key=${n}>${r}</li>`)}</ul>` : v}</dd></div>`)}</dl></section>`)}</div></${Venster}>`;
 }
@@ -579,7 +579,7 @@ function Backup({ meld }) {
       <label className=${K.tweede + ' cursor-pointer bestand'}>${leest ? html`<span className="draai" aria-hidden="true"></span>` : html`<${Ico} n="upload"/>`}<span>${leest ? 'Bestand wordt gelezen' : 'Back-up terugzetten'}</span><input id="backup-bestand" type="file" accept=".json,application/json" className="sr-only" onChange=${kies}/></label></div>
     <div role="alert" id="backup-fout">${fout && html`<p className="mt-3 rounded-knop bg-foutzacht text-fout px-4 py-3">${fout}</p>`}</div>
     ${dicht && html`<${Venster} titel="Beveiligde back-up" sluit=${() => setDicht(null)}><${WachtwoordForm} velden=${[['nu', 'Wachtwoord van deze back-up']]} knop="Openen" doe=${async ({ nu }) => { const l = await Opslag.leesBackup(dicht, nu); setDicht(null); setItems(l); }}/></${Venster}>`}
-    ${items && html`<${Venster} titel="Back-up terugzetten" sluit=${() => setItems(null)}><p className="mb-5">Deze back-up bevat ${meervoud(items.filter(i => !i.verwijderd && i.data.soort !== 'observatie').length, 'traject', 'trajecten')} en ${meervoud(items.filter(i => !i.verwijderd && i.data.soort === 'observatie').length, 'observatie', 'observaties')}. Samenvoegen behoudt wat hier al staat en neemt telkens de laatste wijziging. Vervangen verwijdert wat niet in de back-up zit.</p>${!veilig && Slot.kan() && html`<p className="mb-5 rounded-knop bg-letopzacht text-letop px-4 py-3">Op dit toestel is nog geen wachtwoord ingesteld. Wat je terugzet, staat hier dus leesbaar.</p>`}
+    ${items && html`<${Venster} titel="Back-up terugzetten" sluit=${() => setItems(null)}><p className="mb-6">Deze back-up bevat ${meervoud(items.filter(i => !i.verwijderd && i.data.soort !== 'observatie').length, 'traject', 'trajecten')} en ${meervoud(items.filter(i => !i.verwijderd && i.data.soort === 'observatie').length, 'observatie', 'observaties')}. Samenvoegen behoudt wat hier al staat en neemt telkens de laatste wijziging. Vervangen verwijdert wat niet in de back-up zit.</p>${!veilig && Slot.kan() && html`<p className="mb-6 rounded-knop bg-letopzacht text-letop px-4 py-3">Op dit toestel is nog geen wachtwoord ingesteld. Wat je terugzet, staat hier dus leesbaar.</p>`}
       <div className="knoppen flex flex-wrap gap-2"><${DoeKnop} doe=${() => zetTerug(false)} kl=${K.hoofd} icoon="check">Samenvoegen</${DoeKnop}><${DoeKnop} doe=${() => zetTerug(true)} icoon="arrow-right-left">Alles vervangen</${DoeKnop}></div></${Venster}>`}</section>`;
 }
 
@@ -682,7 +682,7 @@ function App({ begin, vergrendel }) {
       <div className="flex items-center gap-3 h-14"><${Merk}/><span className="kop leading-tight"><span className="text-lg sm:text-xl">ZorgKompas</span> <span className="block text-sm font-normal">Lager Onderwijs</span></span></div>
       ${Opslag.beveiligd() && html`<button type="button" className="ml-auto md:order-last md:-ml-4 min-h-11 px-3 rounded-knop inline-flex items-center gap-2 hover:bg-white/15" onClick=${sluitAf}><${Ico} n="lock" m=${18}/><span className="max-[400px]:sr-only">Vergrendel</span></button>`}<nav aria-label="Hoofdnavigatie" className="w-full md:w-auto md:ml-auto"><ul className="grid grid-cols-[1fr_auto_1fr] md:flex gap-1 pb-2 md:pb-0">${Object.entries(TABS).map(([id, [lang, kort]]) => html`<li key=${id}>
         <a href=${'#' + id} aria-current=${tab === id ? 'page' : undefined} onClick=${e => { e.preventDefault(); if (id === 'trajecten') { setReflecteer(null); setDossier(null); } id === 'kennisbank' && setDoel(null); ga(id); }}
-          className=${'flex items-center justify-center gap-1.5 min-h-11 px-2 sm:px-4 rounded-knop text-center ' + (tab === id ? 'bg-white text-balk font-bold' : 'text-white hover:bg-white/15')}>
+          className=${'flex items-center justify-center gap-2 min-h-11 px-2 sm:px-4 rounded-knop text-center ' + (tab === id ? 'bg-white text-balk font-bold' : 'text-white hover:bg-white/15')}>
           <${Ico} n=${TABICOON[id]} m=${18} c="hidden sm:block"/><span className="hidden sm:inline">${lang}</span><span className="sm:hidden">${kort}</span>${id === 'trajecten' && aanDeBeurt > 0 && html`<span className="rounded-full bg-letopvol text-black text-sm font-bold min-w-6 h-6 px-1.5 grid place-items-center" aria-label=${meervoud(aanDeBeurt, 'reflectie', 'reflecties') + ' aan de beurt'}>${aanDeBeurt}</span>`}</a></li>`)}</ul></nav></div></header>
     <main className="mx-auto max-w-6xl px-4 sm:px-6 py-8 sm:py-10">
       ${offline && html`<p role="status" className="mb-6 rounded-knop bg-hoofdzacht px-4 py-3">Je bent offline. ZorgKompas werkt gewoon verder, enkel links naar andere websites openen niet.</p>`}
@@ -694,7 +694,7 @@ function App({ begin, vergrendel }) {
       ${tab === 'trajecten' && html`<${Trajecten} ...${{ lijst, dossiers, ui, zet, reflecteer, setReflecteer, bewaar, verwijder, naarKader, naarBron, exporteer, weergave, setWeergave, dossier, setDossier, noteer, verwijderObs, verwijderDossier, hernoem, zoekAanpak, exporteerDossier }} toonDossier=${d => setMdo({ dossier: d.sleutel })} toonMdo=${setMdo} backup=${html`<div><${Beveiliging} open=${setSlotVenster} meld=${meld}/><${Backup} meld=${meld}/></div>`} naarNieuw=${() => { zet({ ...LEEG, formulieren: ui.formulieren }); ga('observatie'); }}/>`}
       ${tab === 'kennisbank' && html`<${Kennisbank} ...${{ doel, zoek, setZoek, kennis, setKennis, naarBron, naarKader, gebruik }}/>`}
     </main>
-    <footer className="mx-auto max-w-6xl px-4 sm:px-6 pb-28 text-sm text-zacht"><${Installeren}/><p className="border-t border-lijn pt-5 max-w-[80ch]">De voorstellen komen uit een vaste, ingebouwde kennisbank. Ze ondersteunen je overleg en vervangen geen diagnostiek of advies van het CLB.</p></footer>
+    <footer className="mx-auto max-w-6xl px-4 sm:px-6 pb-28 text-sm text-zacht"><${Installeren}/><p className="border-t border-lijn pt-4 max-w-[80ch]">De voorstellen komen uit een vaste, ingebouwde kennisbank. Ze ondersteunen je overleg en vervangen geen diagnostiek of advies van het CLB.</p></footer>
     ${ui.start && html`<${StartVenster} s=${ui.start} zet=${zet} klaar=${start} dossiers=${dossiers}/>`}
     ${ui.obs && html`<${ObsVenster} o=${ui.obs} zet=${zet} klaar=${bewaarObs} dossiers=${dossiers}/>`}
     <datalist id="namen">${dossiers.filter(d => d.niveau === (ui.start || ui.obs || ui).niveau).map(d => html`<option key=${d.sleutel} value=${d.naam}/>`)}</datalist>
@@ -725,6 +725,6 @@ function Melding({ melding, sluit }) {
   useLayoutEffect(() => { const e = ref.current; try { e.hidePopover(); } catch {} if (melding) try { e.showPopover(); } catch {} }, [melding]);
   return html`<div ref=${ref} popover="manual" role="status" className="melding rounded-knop bg-inkt text-kaart shadow-venster px-4 py-2">
     ${melding && html`<div className="flex flex-wrap items-center gap-x-3 min-h-11"><span className="flex-auto max-w-full break-words">${melding.tekst}</span>
-      ${melding.terug && html`<button type="button" className="min-h-11 px-2 font-bold underline underline-offset-4 shrink-0" onClick=${() => { melding.terug(); sluit(); }}><span className="inline-flex items-center gap-1.5"><${Ico} n="undo-2" m=${18}/>Ongedaan maken</span></button>`}</div>`}</div>`;
+      ${melding.terug && html`<button type="button" className="min-h-11 px-2 font-bold underline underline-offset-4 shrink-0" onClick=${() => { melding.terug(); sluit(); }}><span className="inline-flex items-center gap-2"><${Ico} n="undo-2" m=${18}/>Ongedaan maken</span></button>`}</div>`}</div>`;
 }
 

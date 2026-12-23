@@ -17,14 +17,14 @@ const maak = site => {
   h = h.replace(/<style>([\s\S]*?)<\/style>/, (_, c) => `<style>${pers(c, 'css')}</style>`).replace(/<script>\n(\{[\s\S]*?\})\n<\/script>/, (_, c) => `<script>${pers(c, 'js')}</script>`);
   const scripts = [...h.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => `'sha256-${hash(m[1])}'`);
   const csp = `default-src 'none'; script-src ${scripts.join(' ')}; style-src 'unsafe-inline'; font-src ${site ? "'self'" : 'data:'}; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'`;
-  const kop = `<meta http-equiv="Content-Security-Policy" content="${csp}">\n<meta name="referrer" content="no-referrer">\n<meta name="robots" content="noindex">\n<meta name="theme-color" content="#2E6F65">\n`
+  const kop = `<meta http-equiv="Content-Security-Policy" content="${csp}">\n<meta name="referrer" content="no-referrer">\n<meta name="robots" content="noindex">\n<meta name="theme-color" content="#215148">\n`
     + (site ? '<link rel="manifest" href="manifest.webmanifest">\n<link rel="icon" href="icoon-192.png">\n<link rel="apple-touch-icon" href="icoon-180.png">\n<meta name="apple-mobile-web-app-title" content="ZorgKompas">\n' : `<link rel="icon" href="data:image/png;base64,${b64('site/icoon-192.png')}">\n`);
   h = h.replace('<meta charset="utf-8">\n', m => m + kop);
   if (/<(script|link)[^>]+(src|href)="https?:/.test(h)) throw Error('verwijst nog naar een andere site');
   return h;
 };
 const h = maak(true); fs.writeFileSync('site/index.html', h); fs.writeFileSync('ZorgKompas.html', maak(false));
-fs.writeFileSync('site/manifest.webmanifest', JSON.stringify({ name: 'ZorgKompas Lager Onderwijs', short_name: 'ZorgKompas', lang: 'nl-BE', id: './', start_url: './', scope: './', display: 'standalone', background_color: '#F8FAFC', theme_color: '#2E6F65',
+fs.writeFileSync('site/manifest.webmanifest', JSON.stringify({ name: 'ZorgKompas Lager Onderwijs', short_name: 'ZorgKompas', lang: 'nl-BE', id: './', start_url: './', scope: './', display: 'standalone', background_color: '#F5F9F8', theme_color: '#215148',
   icons: [192, 512].flatMap(n => ['any', 'maskable'].map(purpose => ({ src: `icoon-${n}.png`, sizes: `${n}x${n}`, type: 'image/png', purpose }))) }, null, 1));
 fs.writeFileSync('site/sw.js', `// Bewaart de app op het toestel, zodat ze zonder internet werkt. Gemaakt door maak-los.js.
 const CACHE = 'zorgkompas-${hash(h, 'sha1').replace(/\W/g, '').slice(0, 10)}', DELEN = ['./', 'manifest.webmanifest', 'icoon-192.png', 'icoon-512.png', 'icoon-180.png'${LETTERS.map(l => `, 'letters/${l[2]}'`).join('')}];
