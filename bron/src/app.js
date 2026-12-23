@@ -3,11 +3,11 @@ const html = htm.bind(React.createElement);
 const { useState, useEffect, useLayoutEffect, useRef, useMemo, useSyncExternalStore } = React;
 
 const K = { // vaste klassen, zodat knoppen en velden overal gelijk zijn
-  hoofd: 'k-hoofd inline-flex items-center justify-center gap-2 min-h-11 px-4 py-2 rounded-knop bg-hoofd text-ophoofd font-bold hover:bg-hoofdsterk disabled:opacity-50',
-  tweede: 'k-tweede inline-flex items-center justify-center gap-2 min-h-11 px-4 py-2 rounded-knop border border-rand bg-kaart text-inkt font-bold hover:bg-hoofdzacht',
+  hoofd: 'k-hoofd inline-flex items-center justify-center gap-2 min-h-12 px-4 py-2 rounded-knop bg-hoofd text-ophoofd font-bold hover:bg-hoofdsterk disabled:opacity-50',
+  tweede: 'k-tweede inline-flex items-center justify-center gap-2 min-h-12 px-4 py-2 rounded-knop border border-rand bg-kaart text-inkt font-bold hover:bg-hoofdzacht',
   stil: 'k-stil inline-flex items-center gap-2 min-h-11 px-2 rounded-knop text-hoofd font-bold underline underline-offset-4 hover:bg-hoofdzacht',
   kaart: 'bg-kaart rounded-kaart shadow-kaart border border-lijn',
-  veld: 'k-veld block w-full min-h-11 rounded-knop border border-rand bg-kaart text-inkt px-3 py-2 text-base',
+  veld: 'k-veld block w-full min-h-12 rounded-knop border border-rand bg-kaart text-inkt px-3 py-2 text-base',
   label: 'block font-bold mb-1',
   h1: 'kop text-2xl sm:text-3xl',
   h2: 'kop text-xl',
@@ -382,7 +382,7 @@ function Trajecten({ lijst, dossiers, ui, zet, reflecteer, setReflecteer, toonMd
     <h1 className=${K.h1}>Trajecten & opvolging</h1>
     <${Weergave} nu=${weergave} kies=${setWeergave} opties=${[['trajecten', 'route', `Interventies (${lijst.length})`], ['dossiers', 'folder-open', `Per kind, klas of school (${dossiers.length})`]]}/></${Band}>
     ${weergave === 'dossiers' ? html`<${Dossiers} ...${{ dossiers, setDossier, noteer }}/>` : html`
-    ${lijst.length > 0 && html`<div className="flex flex-wrap items-center justify-between gap-3 mb-6"><div className="flex flex-wrap gap-2" role="group" aria-label="Filter op status">${Object.entries(STATUS).map(([id, naam]) => html`
+    ${lijst.length > 0 && html`<div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-6 mb-6"><div className="flex flex-wrap gap-2" role="group" aria-label="Filter op status">${Object.entries(STATUS).map(([id, naam]) => html`
       <button type="button" key=${id} aria-pressed=${filter === id} onClick=${() => { setFilter(id); setAantal(12); }} className=${'min-h-11 px-4 rounded-tag border ' + (filter === id ? 'bg-hoofdzacht border-hoofd font-bold' : 'border-lijn hover:bg-hoofdzacht')}>${naam} (${lijst.filter(t => t.status === id).length})</button>`)}</div>
       <button type="button" className=${K.tweede} onClick=${() => toonMdo(getoond.length ? getoond.map(t => t.id) : lijst.map(t => t.id))}><${Ico} n="file-text"/>Overzicht voor MDO</button></div>`}
     ${!getoond.length && (filter === 'actief' ? html`<${Leeg} icoon="route" titel=${lijst.length ? 'Er loopt nu geen interventie' : 'Hier volg je je interventies op'} knop=${html`<button type="button" className=${K.hoofd} onClick=${naarNieuw}><${Ico} n="plus"/>Nieuwe hulpvraag</button>`}>
