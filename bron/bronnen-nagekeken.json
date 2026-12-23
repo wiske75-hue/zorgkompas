@@ -1,0 +1,3376 @@
+[
+ {
+  "r": [
+   "overzicht",
+   "Diamond, A.",
+   "2013",
+   "Executive functions",
+   "Annual Review of Psychology",
+   "ef,aa",
+   "Legt uit wat werkgeheugen, inhibitie en flexibiliteit zijn en waarom ze belangrijk zijn voor leren."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2013
+   ],
+   "titel": "Executive Functions",
+   "tijd": "Annual Review of Psychology",
+   "doi": "10.1146/annurev-psych-113011-143750",
+   "aut": [
+    "Diamond"
+   ],
+   "vol": "64",
+   "nr": "1",
+   "pag": "135-168",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "meta",
+   "Melby-Lervåg, M., & Hulme, C.",
+   "2013",
+   "Is working memory training effective? A meta-analytic review",
+   "Developmental Psychology",
+   "ef",
+   "Werkgeheugentraining geeft kortdurende winst op de training zelf, maar nauwelijks op schoolse vaardigheden."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2013
+   ],
+   "titel": "Is working memory training effective? A meta-analytic review.",
+   "tijd": "Developmental Psychology",
+   "doi": "10.1037/a0028228",
+   "aut": [
+    "Melby-Lervåg",
+    "Hulme"
+   ],
+   "vol": "49",
+   "nr": "2",
+   "pag": "270-291",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "boek",
+   "Gathercole, S. E., & Alloway, T. P.",
+   "2008",
+   "Working memory and learning: A practical guide for teachers",
+   "Sage",
+   "ef",
+   "Praktische gids om de belasting van het werkgeheugen in de klas te verlagen."
+  ],
+  "score": 0.7888888888888889,
+  "c": {
+   "sc": 0.39,
+   "a_ok": true,
+   "jr": [
+    2008
+   ],
+   "titel": "Working Memory",
+   "tijd": "Learning and Memory: A Comprehensive Reference",
+   "doi": "10.1016/b978-012370509-9.00179-0",
+   "aut": [
+    "Gathercole"
+   ],
+   "vol": null,
+   "nr": null,
+   "pag": "33-51",
+   "type": "book-chapter"
+  },
+  "na": "web",
+  "url": "https://www.sagepub.com/shop/buy-a-book/working-memory-and-learning-1-230942"
+ },
+ {
+  "r": [
+   "studie",
+   "Gawrilow, C., & Gollwitzer, P. M.",
+   "2008",
+   "Implementation intentions facilitate response inhibition in children with ADHD",
+   "Cognitive Therapy and Research",
+   "aa,ef",
+   "Als-dan-plannen hielpen kinderen met ADHD om een automatische reactie tegen te houden."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2007,
+    2008
+   ],
+   "titel": "Implementation Intentions Facilitate Response Inhibition in Children with ADHD",
+   "tijd": "Cognitive Therapy and Research",
+   "doi": "10.1007/s10608-007-9150-1",
+   "aut": [
+    "Gawrilow",
+    "Gollwitzer"
+   ],
+   "vol": "32",
+   "nr": "2",
+   "pag": "261-280",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "overzicht",
+   "Bruhn, A., McDaniel, S., & Kreigh, C.",
+   "2015",
+   "Self-monitoring interventions for students with behavior problems: A systematic review of current research",
+   "Behavioral Disorders",
+   "aa,ge",
+   "Zelf je gedrag bijhouden helpt leerlingen met gedragsproblemen, vooral in combinatie met feedback."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2015
+   ],
+   "titel": "Self-Monitoring Interventions for Students with Behavior Problems: A Systematic Review of Current Research",
+   "tijd": "Behavioral Disorders",
+   "doi": "10.17988/bd-13-45.1",
+   "aut": [
+    "Bruhn",
+    "Mcdaniel",
+    "Kreigh"
+   ],
+   "vol": "40",
+   "nr": "2",
+   "pag": "102-121",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "meta",
+   "DuPaul, G. J., Eckert, T. L., & Vilardo, B.",
+   "2012",
+   "The effects of school-based interventions for attention deficit hyperactivity disorder: A meta-analysis 1996-2010",
+   "School Psychology Review",
+   "aa,wh",
+   "Schoolaanpakken bij ADHD verbeteren vooral gedrag en in mindere mate schoolprestaties."
+  ],
+  "score": 1.4455156950672647,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2012,
+    2019
+   ],
+   "titel": "The Effects of School-Based Interventions for Attention Deficit Hyperactivity Disorder: A Meta-Analysis 1996–2010",
+   "tijd": "School Psychology Review",
+   "doi": "10.1080/02796015.2012.12087496",
+   "aut": [
+    "DuPaul",
+    "Eckert",
+    "Vilardo"
+   ],
+   "vol": "41",
+   "nr": "4",
+   "pag": "387-412",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "meta",
+   "Gaastra, G. F., Groen, Y., Tucha, L., & Tucha, O.",
+   "2016",
+   "The effects of classroom interventions on off-task and disruptive classroom behavior in children with symptoms of attention-deficit/hyperactivity disorder: A meta-analytic review",
+   "PLOS ONE",
+   "aa,ge",
+   "Klasinterventies verminderen afgeleid en storend gedrag bij kinderen met kenmerken van ADHD."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2016
+   ],
+   "titel": "The Effects of Classroom Interventions on Off-Task and Disruptive Classroom Behavior in Children with Symptoms of Attention-Deficit/Hyperactivity Disorder: A Meta-Analytic Review",
+   "tijd": "PLOS ONE",
+   "doi": "10.1371/journal.pone.0148841",
+   "aut": [
+    "Gaastra",
+    "Groen",
+    "Tucha",
+    "Tucha"
+   ],
+   "vol": "11",
+   "nr": "2",
+   "pag": "e0148841",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "meta",
+   "Takacs, Z. K., & Kassai, R.",
+   "2019",
+   "The efficacy of different interventions to foster children's executive function skills: A series of meta-analyses",
+   "Psychological Bulletin",
+   "ef",
+   "Vergelijkt trainingen voor executieve functies. Strategieën aanleren doet het beter dan enkel oefenen op de computer."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2019
+   ],
+   "titel": "The efficacy of different interventions to foster children’s executive function skills: A series of meta-analyses.",
+   "tijd": "Psychological Bulletin",
+   "doi": "10.1037/bul0000195",
+   "aut": [
+    "Takacs",
+    "Kassai"
+   ],
+   "vol": "145",
+   "nr": "7",
+   "pag": "653-697",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "meta",
+   "Dignath, C., & Büttner, G.",
+   "2008",
+   "Components of fostering self-regulated learning among students. A meta-analysis on intervention studies at primary and secondary school level",
+   "Metacognition and Learning",
+   "ef,wh",
+   "Zelfregulerend leren kan je aanleren, ook in de lagere school."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2008
+   ],
+   "titel": "Components of fostering self-regulated learning among students. A meta-analysis on intervention studies at primary and secondary school level",
+   "tijd": "Metacognition and Learning",
+   "doi": "10.1007/s11409-008-9029-x",
+   "aut": [
+    "Dignath",
+    "Büttner"
+   ],
+   "vol": "3",
+   "nr": "3",
+   "pag": "231-264",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "overzicht",
+   "Rosenshine, B.",
+   "2012",
+   "Principles of instruction: Research-based strategies that all teachers should know",
+   "American Educator",
+   "ef,re,le",
+   "Tien principes van goede instructie, met voorbeelden uit de klas."
+  ],
+  "score": 0.56,
+  "c": {
+   "sc": 0.56,
+   "a_ok": false,
+   "jr": [
+    2019
+   ],
+   "titel": "The Elements of Education for Teachers: 50 Research-Based Principles Every Educator Should Know",
+   "tijd": "",
+   "doi": "10.4324/9781315101002",
+   "aut": [
+    "Volz",
+    "Higdon",
+    "Lidwell"
+   ],
+   "vol": null,
+   "nr": null,
+   "pag": null,
+   "type": "book"
+  },
+  "na": "web",
+  "url": "https://www.aft.org/sites/default/files/periodicals/Rosenshine.pdf"
+ },
+ {
+  "r": [
+   "overzicht",
+   "Sweller, J., van Merriënboer, J. J. G., & Paas, F.",
+   "2019",
+   "Cognitive architecture and instructional design: 20 years later",
+   "Educational Psychology Review",
+   "ef,re",
+   "Stand van zaken van de cognitieve belastingstheorie na twintig jaar onderzoek."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2019
+   ],
+   "titel": "Cognitive Architecture and Instructional Design: 20 Years Later",
+   "tijd": "Educational Psychology Review",
+   "doi": "10.1007/s10648-019-09465-5",
+   "aut": [
+    "Sweller",
+    "van Merriënboer",
+    "Paas"
+   ],
+   "vol": "31",
+   "nr": "2",
+   "pag": "261-292",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "overzicht",
+   "Kirschner, P. A., Sweller, J., & Clark, R. E.",
+   "2006",
+   "Why minimal guidance during instruction does not work: An analysis of the failure of constructivist, discovery, problem-based, experiential, and inquiry-based teaching",
+   "Educational Psychologist",
+   "ef,re",
+   "Betoogt waarom beginners meer leren met duidelijke begeleiding dan met zelf ontdekken."
+  ],
+  "score": 0.9430232558139535,
+  "c": {
+   "sc": 0.49,
+   "a_ok": true,
+   "jr": [
+    2006
+   ],
+   "titel": "Why Minimal Guidance During Instruction Does Not Work: An Analysis of the Failure of Constructivist, Discovery, Problem-Based, Experiential, and Inquiry-Based Teaching",
+   "tijd": "Educational Psychologist",
+   "doi": "10.1207/s15326985ep4102_1",
+   "aut": [
+    "Kirschner",
+    "Sweller",
+    "Clark"
+   ],
+   "vol": "41",
+   "nr": "2",
+   "pag": "75-86",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "overzicht",
+   "Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., & Willingham, D. T.",
+   "2013",
+   "Improving students' learning with effective learning techniques",
+   "Psychological Science in the Public Interest",
+   "ef,re,sp",
+   "Beoordeelt tien leertechnieken. Jezelf testen en gespreid oefenen scoren het best."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2013
+   ],
+   "titel": "Improving Students’ Learning With Effective Learning Techniques: Promising Directions From Cognitive and Educational Psychology",
+   "tijd": "Psychological Science in the Public Interest",
+   "doi": "10.1177/1529100612453266",
+   "aut": [
+    "Dunlosky",
+    "Rawson",
+    "Marsh",
+    "Nathan",
+    "Willingham"
+   ],
+   "vol": "14",
+   "nr": "1",
+   "pag": "4-58",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "studie",
+   "Roediger, H. L., & Karpicke, J. D.",
+   "2006",
+   "Test-enhanced learning: Taking memory tests improves long-term retention",
+   "Psychological Science",
+   "re,sp",
+   "Iets ophalen uit het geheugen geeft op lange termijn meer onthouden dan herlezen."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2006
+   ],
+   "titel": "Test-Enhanced Learning: Taking Memory Tests Improves Long-Term Retention",
+   "tijd": "Psychological Science",
+   "doi": "10.1111/j.1467-9280.2006.01693.x",
+   "aut": [
+    "Roediger",
+    "Karpicke"
+   ],
+   "vol": "17",
+   "nr": "3",
+   "pag": "249-255",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "overzicht",
+   "Hattie, J., & Timperley, H.",
+   "2007",
+   "The power of feedback",
+   "Review of Educational Research",
+   "wh,em",
+   "Feedback werkt vooral als ze gaat over de taak en de aanpak, niet over de persoon."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2007
+   ],
+   "titel": "The Power of Feedback",
+   "tijd": "Review of Educational Research",
+   "doi": "10.3102/003465430298487",
+   "aut": [
+    "Hattie",
+    "Timperley"
+   ],
+   "vol": "77",
+   "nr": "1",
+   "pag": "81-112",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "meta",
+   "Stockard, J., Wood, T. W., Coughlin, C., & Rasplica Khoury, C.",
+   "2018",
+   "The effectiveness of direct instruction curricula: A meta-analysis of a half century of research",
+   "Review of Educational Research",
+   "le,re,sp",
+   "Een halve eeuw onderzoek naar Direct Instruction toont positieve effecten in lezen, rekenen en taal."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2018
+   ],
+   "titel": "The Effectiveness of Direct Instruction Curricula: A Meta-Analysis of a Half Century of Research",
+   "tijd": "Review of Educational Research",
+   "doi": "10.3102/0034654317751919",
+   "aut": [
+    "Stockard",
+    "Wood",
+    "Coughlin",
+    "Rasplica Khoury"
+   ],
+   "vol": "88",
+   "nr": "4",
+   "pag": "479-507",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "meta",
+   "Deunk, M. I., Smale-Jacobse, A. E., de Boer, H., Doolaard, S., & Bosker, R. J.",
+   "2018",
+   "Effective differentiation practices: A systematic review and meta-analysis of studies on the cognitive effects of differentiation practices in primary education",
+   "Educational Research Review",
+   "wh,le,re",
+   "Differentiatie heeft kleine positieve effecten. Vaste niveaugroepen kunnen zwakkere leerlingen benadelen."
+  ],
+  "score": 1.446845425867508,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2018
+   ],
+   "titel": "Effective differentiation Practices:A systematic review and meta-analysis of studies on the cognitive effects of differentiation practices in primary education",
+   "tijd": "Educational Research Review",
+   "doi": "10.1016/j.edurev.2018.02.002",
+   "aut": [
+    "Deunk",
+    "Smale-Jacobse",
+    "de Boer",
+    "Doolaard",
+    "Bosker"
+   ],
+   "vol": "24",
+   "nr": null,
+   "pag": "31-54",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "boek",
+   "Surma, T., Vanhoyweghen, K., Sluijsmans, D., Camp, G., Muijs, D., & Kirschner, P. A.",
+   "2019",
+   "Wijze lessen: Twaalf bouwstenen voor effectieve didactiek",
+   "Ten Brink",
+   "ef,re,le",
+   "Toegankelijk Nederlandstalig boek dat leeronderzoek vertaalt naar de klas."
+  ],
+  "score": 0.6109489051094891,
+  "c": {
+   "sc": 0.51,
+   "a_ok": false,
+   "jr": [
+    2019
+   ],
+   "titel": "Hulp bij armoede: Bouwstenen voor effectieve hulpverlening bij armoede en schulden",
+   "tijd": "",
+   "doi": "10.1007/978-90-368-2200-8",
+   "aut": [],
+   "vol": null,
+   "nr": null,
+   "pag": null,
+   "type": "book"
+  },
+  "na": "web",
+  "url": "https://research.ou.nl/en/publications/wijze-lessen-twaalf-bouwstenen-voor-effectieve-didactiek/"
+ },
+ {
+  "r": [
+   "overzicht",
+   "Case-Smith, J., Weaver, L. L., & Fristad, M. A.",
+   "2015",
+   "A systematic review of sensory processing interventions for children with autism spectrum disorders",
+   "Autism",
+   "pr",
+   "Maakt onderscheid tussen sensorische integratietherapie en losse hulpmiddelen. Voor die laatste is weinig bewijs."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2014,
+    2015
+   ],
+   "titel": "A systematic review of sensory processing interventions for children with autism spectrum disorders",
+   "tijd": "Autism",
+   "doi": "10.1177/1362361313517762",
+   "aut": [
+    "Case-Smith",
+    "Weaver",
+    "Fristad"
+   ],
+   "vol": "19",
+   "nr": "2",
+   "pag": "133-148",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "overzicht",
+   "Stephenson, J., & Carter, M.",
+   "2009",
+   "The use of weighted vests with children with autism spectrum disorders and other disabilities",
+   "Journal of Autism and Developmental Disorders",
+   "pr",
+   "Vindt onvoldoende bewijs om verzwaringsvesten aan te raden."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2008,
+    2009
+   ],
+   "titel": "The Use of Weighted Vests with Children with Autism Spectrum Disorders and Other Disabilities",
+   "tijd": "Journal of Autism and Developmental Disorders",
+   "doi": "10.1007/s10803-008-0605-3",
+   "aut": [
+    "Stephenson",
+    "Carter"
+   ],
+   "vol": "39",
+   "nr": "1",
+   "pag": "105-114",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "meta",
+   "Watson, A., Timperio, A., Brown, H., Best, K., & Hesketh, K. D.",
+   "2017",
+   "Effect of classroom-based physical activity interventions on academic and physical activity outcomes: A systematic review and meta-analysis",
+   "International Journal of Behavioral Nutrition and Physical Activity",
+   "pr,mo,aa",
+   "Bewegen in de klas verbetert taakgericht gedrag. Voor schoolresultaten is het beeld minder duidelijk."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2017
+   ],
+   "titel": "Effect of classroom-based physical activity interventions on academic and physical activity outcomes: a systematic review and meta-analysis",
+   "tijd": "International Journal of Behavioral Nutrition and Physical Activity",
+   "doi": "10.1186/s12966-017-0569-9",
+   "aut": [
+    "Watson",
+    "Timperio",
+    "Brown",
+    "Best",
+    "Hesketh"
+   ],
+   "vol": "14",
+   "nr": "1",
+   "pag": "114",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "studie",
+   "Shield, B. M., & Dockrell, J. E.",
+   "2008",
+   "The effects of environmental and classroom noise on the academic attainments of primary school children",
+   "The Journal of the Acoustical Society of America",
+   "pr",
+   "Lawaai buiten en in de klas hangt samen met zwakkere resultaten in de lagere school."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2008
+   ],
+   "titel": "The effects of environmental and classroom noise on the academic attainments of primary school children",
+   "tijd": "The Journal of the Acoustical Society of America",
+   "doi": "10.1121/1.2812596",
+   "aut": [
+    "Shield",
+    "Dockrell"
+   ],
+   "vol": "123",
+   "nr": "1",
+   "pag": "133-144",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "studie",
+   "Fisher, A. V., Godwin, K. E., & Seltman, H.",
+   "2014",
+   "Visual environment, attention allocation, and learning in young children: When too much of a good thing may be bad",
+   "Psychological Science",
+   "pr,aa",
+   "Kleuters waren in een druk versierd lokaal vaker afgeleid en leerden minder."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2014
+   ],
+   "titel": "Visual Environment, Attention Allocation, and Learning in Young Children: When Too Much of a Good Thing May Be Bad",
+   "tijd": "Psychological Science",
+   "doi": "10.1177/0956797614533801",
+   "aut": [
+    "Fisher",
+    "Godwin",
+    "Seltman"
+   ],
+   "vol": "25",
+   "nr": "7",
+   "pag": "1362-1370",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "studie",
+   "Barrett, P., Davies, F., Zhang, Y., & Barrett, L.",
+   "2015",
+   "The impact of classroom design on pupils' learning: Final results of a holistic, multi-level analysis",
+   "Building and Environment",
+   "pr",
+   "Licht, lucht, temperatuur en inrichting verklaren samen een deel van de leerwinst."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2015
+   ],
+   "titel": "The impact of classroom design on pupils' learning: Final results of a holistic, multi-level analysis",
+   "tijd": "Building and Environment",
+   "doi": "10.1016/j.buildenv.2015.02.013",
+   "aut": [
+    "Barrett",
+    "Davies",
+    "Zhang",
+    "Barrett"
+   ],
+   "vol": "89",
+   "nr": null,
+   "pag": "118-133",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "overzicht",
+   "Knight, V., Sartini, E., & Spriggs, A. D.",
+   "2015",
+   "Evaluating visual activity schedules as evidence-based practice for individuals with autism spectrum disorders",
+   "Journal of Autism and Developmental Disorders",
+   "pr,ze",
+   "Visuele activiteitenschema's gelden als onderbouwde aanpak bij autisme."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2014,
+    2015
+   ],
+   "titel": "Evaluating Visual Activity Schedules as Evidence-Based Practice for Individuals with Autism Spectrum Disorders",
+   "tijd": "Journal of Autism and Developmental Disorders",
+   "doi": "10.1007/s10803-014-2201-z",
+   "aut": [
+    "Knight",
+    "Sartini",
+    "Spriggs"
+   ],
+   "vol": "45",
+   "nr": "1",
+   "pag": "157-178",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "overzicht",
+   "Hume, K., Steinbrenner, J. R., Odom, S. L., Morin, K. L., Nowell, S. W., Tomaszewski, B., Szendrey, S., McIntyre, N. S., Yücesoy-Özkan, S., & Savage, M. N.",
+   "2021",
+   "Evidence-based practices for children, youth, and young adults with autism: Third generation review",
+   "Journal of Autism and Developmental Disorders",
+   "pr,so,ze",
+   "Overzicht van 28 onderbouwde aanpakken bij autisme."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2021
+   ],
+   "titel": "Evidence-Based Practices for Children, Youth, and Young Adults with Autism: Third Generation Review",
+   "tijd": "Journal of Autism and Developmental Disorders",
+   "doi": "10.1007/s10803-020-04844-2",
+   "aut": [
+    "Hume",
+    "Steinbrenner",
+    "Odom",
+    "Morin",
+    "Nowell",
+    "Tomaszewski",
+    "Szendrey",
+    "McIntyre",
+    "Yücesoy-Özkan",
+    "Savage"
+   ],
+   "vol": "51",
+   "nr": "11",
+   "pag": "4013-4032",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "meta",
+   "Marulis, L. M., & Neuman, S. B.",
+   "2010",
+   "The effects of vocabulary intervention on young children's word learning: A meta-analysis",
+   "Review of Educational Research",
+   "ta",
+   "Woordenschatonderwijs heeft bij kleuters een groot effect, vooral met expliciete uitleg."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2010
+   ],
+   "titel": "The Effects of Vocabulary Intervention on Young Children’s Word Learning: A Meta-Analysis",
+   "tijd": "Review of Educational Research",
+   "doi": "10.3102/0034654310377087",
+   "aut": [
+    "Marulis",
+    "Neuman"
+   ],
+   "vol": "80",
+   "nr": "3",
+   "pag": "300-335",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "meta",
+   "Law, J., Garrett, Z., & Nye, C.",
+   "2004",
+   "The efficacy of treatment for children with developmental speech and language delay/disorder: A meta-analysis",
+   "Journal of Speech, Language, and Hearing Research",
+   "ta",
+   "Logopedische behandeling helpt bij uitspraak en woordenschat. Voor taalbegrip is het bewijs zwakker."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2004
+   ],
+   "titel": "The Efficacy of Treatment for Children With Developmental Speech and Language Delay/Disorder: A Meta-Analysis",
+   "tijd": "Journal of Speech, Language, and Hearing Research",
+   "doi": "10.1044/1092-4388(2004/069)",
+   "aut": [
+    "Law",
+    "Garrett",
+    "Nye"
+   ],
+   "vol": "47",
+   "nr": "4",
+   "pag": "924-943",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "richtlijn",
+   "Bishop, D. V. M., Snowling, M. J., Thompson, P. A., Greenhalgh, T., & the CATALISE-2 consortium",
+   "2017",
+   "Phase 2 of CATALISE: A multinational and multidisciplinary Delphi consensus study of problems with language development: Terminology",
+   "Journal of Child Psychology and Psychiatry",
+   "ta",
+   "Internationale consensus over de term taalontwikkelingsstoornis (TOS)."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2017
+   ],
+   "titel": "Phase 2 of CATALISE: a multinational and multidisciplinary Delphi consensus study of problems with language development: Terminology",
+   "tijd": "Journal of Child Psychology and Psychiatry",
+   "doi": "10.1111/jcpp.12721",
+   "aut": [
+    "Bishop",
+    "Snowling",
+    "Thompson",
+    "Greenhalgh",
+    "and the CATALISE‐2 consortium"
+   ],
+   "vol": "58",
+   "nr": "10",
+   "pag": "1068-1080",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "meta",
+   "Rogde, K., Hagen, Å. M., Melby-Lervåg, M., & Lervåg, A.",
+   "2019",
+   "The effect of linguistic comprehension instruction on generalized language and reading comprehension skills: A systematic review",
+   "Campbell Systematic Reviews",
+   "ta,le",
+   "Onderwijs in taalbegrip heeft kleine effecten op algemene taalvaardigheid."
+  ],
+  "score": 1.4000000000000001,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2019
+   ],
+   "titel": "The effect of linguistic comprehension instruction on generalized language and reading comprehension skills: A systematic review",
+   "tijd": "Campbell Systematic Reviews: Better Evidence for a Better World",
+   "doi": "10.1002/cl2.1059",
+   "aut": [
+    "Rogde",
+    "Hagen",
+    "Melby-Lervåg",
+    "Lervåg"
+   ],
+   "vol": "15",
+   "nr": "4",
+   "pag": "cl2.1059",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "boek",
+   "Beck, I. L., McKeown, M. G., & Kucan, L.",
+   "2013",
+   "Bringing words to life: Robust vocabulary instruction",
+   "Guilford Press",
+   "ta",
+   "Hoe kies je woorden en hoe leer je ze grondig aan."
+  ],
+  "score": 0.896551724137931,
+  "c": {
+   "sc": 0.9,
+   "a_ok": false,
+   "jr": [
+    2015,
+    2016
+   ],
+   "titel": "Book Review: Bringing Words to Life: Robust Vocabulary Instruction",
+   "tijd": "Gifted Education International",
+   "doi": "10.1177/0261429415596306",
+   "aut": [
+    "McLaughlin",
+    "Goldstein"
+   ],
+   "vol": "32",
+   "nr": "1",
+   "pag": "78-80",
+   "type": "journal-article"
+  },
+  "na": "web",
+  "url": ""
+ },
+ {
+  "r": [
+   "studie",
+   "Oerbeck, B., Stein, M. B., Wentzel-Larsen, T., Langsrud, Ø., & Kristensen, H.",
+   "2014",
+   "A randomized controlled trial of a home and school-based intervention for selective mutism: Defocused communication and behavioural techniques",
+   "Child and Adolescent Mental Health",
+   "ta,em",
+   "Stapsgewijze aanpak thuis en op school deed kinderen met selectief mutisme meer spreken."
+  ],
+  "score": 1.4429078014184398,
+  "c": {
+   "sc": 0.99,
+   "a_ok": true,
+   "jr": [
+    2013,
+    2014
+   ],
+   "titel": "A randomized controlled trial of a home and school‐based intervention for selective mutism – defocused communication and behavioural techniques",
+   "tijd": "Child and Adolescent Mental Health",
+   "doi": "10.1111/camh.12045",
+   "aut": [
+    "Oerbeck",
+    "Stein",
+    "Wentzel‐Larsen",
+    "Langsrud",
+    "Kristensen"
+   ],
+   "vol": "19",
+   "nr": "3",
+   "pag": "192-198",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "meta",
+   "Therrien, W. J.",
+   "2004",
+   "Fluency and comprehension gains as a result of repeated reading: A meta-analysis",
+   "Remedial and Special Education",
+   "le",
+   "Herhaald lezen verbetert vlotheid en begrip, vooral met begeleiding van een volwassene."
+  ],
+  "score": 0,
+  "fout": "HTTP Error 429: Too Many Requests",
+  "c": {
+   "doi": "10.1177/07419325040250040801",
+   "vol": "25",
+   "nr": "4",
+   "pag": "252-261"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "meta",
+   "Ehri, L. C., Nunes, S. R., Stahl, S. A., & Willows, D. M.",
+   "2001",
+   "Systematic phonics instruction helps students learn to read: Evidence from the National Reading Panel's meta-analysis",
+   "Review of Educational Research",
+   "le,sp",
+   "Systematisch klank-letteronderwijs helpt, het meest bij een vroege start. Bij zwakke lezers met een lagere intelligentie was er geen effect."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2001
+   ],
+   "titel": "Systematic Phonics Instruction Helps Students Learn to Read: Evidence from the National Reading Panel’s Meta-Analysis",
+   "tijd": "Review of Educational Research",
+   "doi": "10.3102/00346543071003393",
+   "aut": [
+    "Ehri",
+    "Nunes",
+    "Stahl",
+    "Willows"
+   ],
+   "vol": "71",
+   "nr": "3",
+   "pag": "393-447",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "meta",
+   "Wood, S. G., Moxley, J. H., Tighe, E. L., & Wagner, R. K.",
+   "2018",
+   "Does use of text-to-speech and related read-aloud tools improve reading comprehension for students with reading disabilities? A meta-analysis",
+   "Journal of Learning Disabilities",
+   "le",
+   "Voorleessoftware verbetert het tekstbegrip van leerlingen met leesproblemen."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2017,
+    2018
+   ],
+   "titel": "Does Use of Text-to-Speech and Related Read-Aloud Tools Improve Reading Comprehension for Students With Reading Disabilities? A Meta-Analysis",
+   "tijd": "Journal of Learning Disabilities",
+   "doi": "10.1177/0022219416688170",
+   "aut": [
+    "Wood",
+    "Moxley",
+    "Tighe",
+    "Wagner"
+   ],
+   "vol": "51",
+   "nr": "1",
+   "pag": "73-84",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "studie",
+   "Fuchs, D., Fuchs, L. S., Mathes, P. G., & Simmons, D. C.",
+   "1997",
+   "Peer-assisted learning strategies: Making classrooms more responsive to diversity",
+   "American Educational Research Journal",
+   "le,so",
+   "Gestructureerd duolezen gaf leeswinst bij zwakke, gemiddelde en sterke lezers."
+  ],
+  "score": 1.3695402298850576,
+  "c": {
+   "sc": 0.92,
+   "a_ok": true,
+   "jr": [
+    1997
+   ],
+   "titel": "Peer-Assisted Learning Strategies: Making Classrooms More Responsive to               Diversity",
+   "tijd": "American Educational Research Journal",
+   "doi": "10.3102/00028312034001174",
+   "aut": [
+    "Fuchs",
+    "Fuchs",
+    "Mathes",
+    "Simmons"
+   ],
+   "vol": "34",
+   "nr": "1",
+   "pag": "174-206",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "meta",
+   "Galuschka, K., Ise, E., Krick, K., & Schulte-Körne, G.",
+   "2014",
+   "Effectiveness of treatment approaches for children and adolescents with reading disabilities: A meta-analysis of randomized controlled trials",
+   "PLOS ONE",
+   "le",
+   "Bij leesstoornissen is klank-letterinstructie de best onderbouwde aanpak."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2014
+   ],
+   "titel": "Effectiveness of Treatment Approaches for Children and Adolescents with Reading Disabilities: A Meta-Analysis of Randomized Controlled Trials",
+   "tijd": "PLoS ONE",
+   "doi": "10.1371/journal.pone.0089900",
+   "aut": [
+    "Galuschka",
+    "Ise",
+    "Krick",
+    "Schulte-Körne"
+   ],
+   "vol": "9",
+   "nr": "2",
+   "pag": "e89900",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "meta",
+   "Scammacca, N. K., Roberts, G., Vaughn, S., & Stuebing, K. K.",
+   "2015",
+   "A meta-analysis of interventions for struggling readers in grades 4-12: 1980-2011",
+   "Journal of Learning Disabilities",
+   "le",
+   "Ook na het derde leerjaar heeft extra leeshulp zin, al zijn de effecten kleiner."
+  ],
+  "score": 1.4373417721518988,
+  "c": {
+   "sc": 0.99,
+   "a_ok": true,
+   "jr": [
+    2013,
+    2015
+   ],
+   "titel": "A Meta-Analysis of Interventions for Struggling Readers in Grades 4–12: 1980–2011",
+   "tijd": "Journal of Learning Disabilities",
+   "doi": "10.1177/0022219413504995",
+   "aut": [
+    "Scammacca",
+    "Roberts",
+    "Vaughn",
+    "Stuebing"
+   ],
+   "vol": "48",
+   "nr": "4",
+   "pag": "369-390",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "overzicht",
+   "Castles, A., Rastle, K., & Nation, K.",
+   "2018",
+   "Ending the reading wars: Reading acquisition from novice to expert",
+   "Psychological Science in the Public Interest",
+   "le",
+   "Helder overzicht van hoe kinderen leren lezen, van klanken tot begrip."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2018
+   ],
+   "titel": "Ending the Reading Wars: Reading Acquisition From Novice to Expert",
+   "tijd": "Psychological Science in the Public Interest",
+   "doi": "10.1177/1529100618772271",
+   "aut": [
+    "Castles",
+    "Rastle",
+    "Nation"
+   ],
+   "vol": "19",
+   "nr": "1",
+   "pag": "5-51",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "overzicht",
+   "Snowling, M. J., & Hulme, C.",
+   "2012",
+   "Interventions for children's language and literacy difficulties",
+   "International Journal of Language & Communication Disorders",
+   "le,ta",
+   "Bespreekt welke hulp werkt bij leesproblemen en bij taalproblemen."
+  ],
+  "score": 1.4000000000000001,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2011,
+    2012
+   ],
+   "titel": "Interventions for children's language and literacy difficulties",
+   "tijd": "International Journal of Language &amp; Communication Disorders",
+   "doi": "10.1111/j.1460-6984.2011.00081.x",
+   "aut": [
+    "Snowling",
+    "Hulme"
+   ],
+   "vol": "47",
+   "nr": "1",
+   "pag": "27-34",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "meta",
+   "Okkinga, M., van Steensel, R., van Gelderen, A. J. S., van Schooten, E., Sleegers, P. J. C., & Arends, L. R.",
+   "2018",
+   "Effectiveness of reading-strategy interventions in whole classrooms: A meta-analysis",
+   "Educational Psychology Review",
+   "le",
+   "Leesstrategieën in de hele klas hebben een klein effect op algemeen tekstbegrip."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2018
+   ],
+   "titel": "Effectiveness of Reading-Strategy Interventions in Whole Classrooms: a Meta-Analysis",
+   "tijd": "Educational Psychology Review",
+   "doi": "10.1007/s10648-018-9445-7",
+   "aut": [
+    "Okkinga",
+    "van Steensel",
+    "van Gelderen",
+    "van Schooten",
+    "Sleegers",
+    "Arends"
+   ],
+   "vol": "30",
+   "nr": "4",
+   "pag": "1215-1239",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "studie",
+   "Houtveen, T., & van de Grift, W.",
+   "2012",
+   "Improving reading achievements of struggling learners",
+   "School Effectiveness and School Improvement",
+   "le",
+   "Nederlandse studie naar betere leesinstructie voor zwakke lezers."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2011,
+    2012
+   ],
+   "titel": "Improving reading achievements of struggling learners",
+   "tijd": "School Effectiveness and School Improvement",
+   "doi": "10.1080/09243453.2011.600534",
+   "aut": [
+    "Houtveen",
+    "van de Grift"
+   ],
+   "vol": "23",
+   "nr": "1",
+   "pag": "71-93",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "meta",
+   "Graham, S., & Santangelo, T.",
+   "2014",
+   "Does spelling instruction make students better spellers, readers, and writers? A meta-analytic review",
+   "Reading and Writing",
+   "sp,le",
+   "Uitdrukkelijk spellingonderwijs verbetert spelling en ook lezen."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2014
+   ],
+   "titel": "Does spelling instruction make students better spellers, readers, and writers? A meta-analytic review",
+   "tijd": "Reading and Writing",
+   "doi": "10.1007/s11145-014-9517-0",
+   "aut": [
+    "Graham",
+    "Santangelo"
+   ],
+   "vol": "27",
+   "nr": "9",
+   "pag": "1703-1743",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "meta",
+   "Graham, S., McKeown, D., Kiuhara, S., & Harris, K. R.",
+   "2012",
+   "A meta-analysis of writing instruction for students in the elementary grades",
+   "Journal of Educational Psychology",
+   "sp",
+   "Strategieonderwijs is een van de sterkste manieren om schrijven te verbeteren."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2012
+   ],
+   "titel": "A meta-analysis of writing instruction for students in the elementary grades.",
+   "tijd": "Journal of Educational Psychology",
+   "doi": "10.1037/a0029185",
+   "aut": [
+    "Graham",
+    "McKeown",
+    "Kiuhara",
+    "Harris"
+   ],
+   "vol": "104",
+   "nr": "4",
+   "pag": "879-896",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "meta",
+   "Koster, M., Tribushinina, E., de Jong, P. F., & van den Bergh, H.",
+   "2015",
+   "Teaching children to write: A meta-analysis of writing intervention research",
+   "Journal of Writing Research",
+   "sp",
+   "Doelen stellen, strategieën, tekststructuur, feedback en samenwerken werken in de hogere leerjaren."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2015
+   ],
+   "titel": "Teaching children to write: A meta-analysis of writing intervention research",
+   "tijd": "Journal of Writing Research",
+   "doi": "10.17239/jowr-2015.07.02.2",
+   "aut": [
+    "Koster",
+    "Tribushinina",
+    "Jong",
+    "Bergh"
+   ],
+   "vol": "7",
+   "nr": "2",
+   "pag": "249-274",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "meta",
+   "Galuschka, K., Görgen, R., Kalmar, J., Haberstroh, S., Schmalz, X., & Schulte-Körne, G.",
+   "2020",
+   "Effectiveness of spelling interventions for learners with dyslexia: A meta-analysis and systematic review",
+   "Educational Psychologist",
+   "sp",
+   "Oefenen op klanken, woordbouw en spellingregels helpt leerlingen met dyslexie."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2020
+   ],
+   "titel": "Effectiveness of spelling interventions for learners with dyslexia: A meta-analysis and systematic review",
+   "tijd": "Educational Psychologist",
+   "doi": "10.1080/00461520.2019.1659794",
+   "aut": [
+    "Galuschka",
+    "Görgen",
+    "Kalmar",
+    "Haberstroh",
+    "Schmalz",
+    "Schulte-Körne"
+   ],
+   "vol": "55",
+   "nr": "1",
+   "pag": "1-20",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "meta",
+   "Joseph, L. M., Konrad, M., Cates, G., Vajcner, T., Eveleigh, E., & Fishley, K. M.",
+   "2012",
+   "A meta-analytic review of the cover-copy-compare and variations of this self-management procedure",
+   "Psychology in the Schools",
+   "sp,re",
+   "Kijken, bedekken, schrijven en vergelijken is een werkzame zelfstandige oefenvorm."
+  ],
+  "score": 1.4289473684210527,
+  "c": {
+   "sc": 0.98,
+   "a_ok": true,
+   "jr": [
+    2012
+   ],
+   "titel": "A meta‐analytic review of the cover‐copy‐compare and variations of this self‐management procedure",
+   "tijd": "Psychology in the Schools",
+   "doi": "10.1002/pits.20622",
+   "aut": [
+    "Joseph",
+    "Konrad",
+    "Cates",
+    "Vajcner",
+    "Eveleigh",
+    "Fishley"
+   ],
+   "vol": "49",
+   "nr": "2",
+   "pag": "122-136",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "meta",
+   "Carbonneau, K. J., Marley, S. C., & Selig, J. P.",
+   "2013",
+   "A meta-analysis of the efficacy of teaching mathematics with concrete manipulatives",
+   "Journal of Educational Psychology",
+   "re",
+   "Concreet materiaal helpt bij rekenen, sterker als de leerkracht veel begeleidt."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2013
+   ],
+   "titel": "A meta-analysis of the efficacy of teaching mathematics with concrete manipulatives.",
+   "tijd": "Journal of Educational Psychology",
+   "doi": "10.1037/a0031084",
+   "aut": [
+    "Carbonneau",
+    "Marley",
+    "Selig"
+   ],
+   "vol": "105",
+   "nr": "2",
+   "pag": "380-400",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "meta",
+   "Gersten, R., Chard, D. J., Jayanthi, M., Baker, S. K., Morphy, P., & Flojo, J.",
+   "2009",
+   "Mathematics instruction for students with learning disabilities: A meta-analysis of instructional components",
+   "Review of Educational Research",
+   "re",
+   "Expliciete instructie en oplossingsstrategieën helpen leerlingen met leerstoornissen bij rekenen."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2009
+   ],
+   "titel": "Mathematics Instruction for Students With Learning Disabilities: A Meta-Analysis of Instructional Components",
+   "tijd": "Review of Educational Research",
+   "doi": "10.3102/0034654309334431",
+   "aut": [
+    "Gersten",
+    "Chard",
+    "Jayanthi",
+    "Baker",
+    "Morphy",
+    "Flojo"
+   ],
+   "vol": "79",
+   "nr": "3",
+   "pag": "1202-1242",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "studie",
+   "Burns, M. K.",
+   "2005",
+   "Using incremental rehearsal to increase fluency of single-digit multiplication facts with children identified as learning disabled in mathematics computation",
+   "Education and Treatment of Children",
+   "re",
+   "Nieuwe tafels tussen veel gekende tafels oefenen verhoogde de vlotheid."
+  ],
+  "score": 0.894059405940594,
+  "c": {
+   "sc": 0.59,
+   "a_ok": true,
+   "jr": [
+    2004
+   ],
+   "titel": "Preteaching unknown key words with incremental rehearsal to improve reading fluency and comprehension with children identified as reading disabled",
+   "tijd": "Journal of School Psychology",
+   "doi": "10.1016/j.jsp.2004.04.003",
+   "aut": [
+    "Burns",
+    "Dean",
+    "Foley"
+   ],
+   "vol": "42",
+   "nr": "4",
+   "pag": "303-314",
+   "type": "journal-article"
+  },
+  "na": "web",
+  "url": ""
+ },
+ {
+  "r": [
+   "studie",
+   "Ramani, G. B., & Siegler, R. S.",
+   "2008",
+   "Promoting broad and stable improvements in low-income children's numerical knowledge through playing number board games",
+   "Child Development",
+   "re",
+   "Kort spelen met een getallenbord verbeterde blijvend het getalbegrip van kleuters."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2008
+   ],
+   "titel": "Promoting Broad and Stable Improvements in Low-Income Children’s Numerical Knowledge Through Playing Number Board Games",
+   "tijd": "Child Development",
+   "doi": "10.1111/j.1467-8624.2007.01131.x",
+   "aut": [
+    "Ramani",
+    "Siegler"
+   ],
+   "vol": "79",
+   "nr": "2",
+   "pag": "375-394",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "meta",
+   "Kroesbergen, E. H., & Van Luit, J. E. H.",
+   "2003",
+   "Mathematics interventions for children with special educational needs: A meta-analysis",
+   "Remedial and Special Education",
+   "re",
+   "Nederlandse meta-analyse over rekenhulp voor leerlingen met specifieke onderwijsbehoeften."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2003
+   ],
+   "titel": "Mathematics Interventions for Children with Special Educational Needs: A Meta-Analysis",
+   "tijd": "Remedial and Special Education",
+   "doi": "10.1177/07419325030240020501",
+   "aut": [
+    "Kroesbergen",
+    "Van Luit"
+   ],
+   "vol": "24",
+   "nr": "2",
+   "pag": "97-114",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "meta",
+   "Stevens, E. A., Rodgers, M. A., & Powell, S. R.",
+   "2018",
+   "Mathematics interventions for upper elementary and secondary students: A meta-analysis of research",
+   "Remedial and Special Education",
+   "re",
+   "Rekenhulp werkt ook bij oudere leerlingen."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2017,
+    2018
+   ],
+   "titel": "Mathematics Interventions for Upper Elementary and Secondary Students: A Meta-Analysis of Research",
+   "tijd": "Remedial and Special Education",
+   "doi": "10.1177/0741932517731887",
+   "aut": [
+    "Stevens",
+    "Rodgers",
+    "Powell"
+   ],
+   "vol": "39",
+   "nr": "6",
+   "pag": "327-340",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "overzicht",
+   "Dowker, A., Sarkar, A., & Looi, C. Y.",
+   "2016",
+   "Mathematics anxiety: What have we learned in 60 years?",
+   "Frontiers in Psychology",
+   "re,em",
+   "Overzicht van zestig jaar onderzoek naar rekenangst."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2016
+   ],
+   "titel": "Mathematics Anxiety: What Have We Learned in 60 Years?",
+   "tijd": "Frontiers in Psychology",
+   "doi": "10.3389/fpsyg.2016.00508",
+   "aut": [
+    "Dowker",
+    "Sarkar",
+    "Looi"
+   ],
+   "vol": "7",
+   "nr": null,
+   "pag": null,
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "boek",
+   "van Groenestijn, M., Borghouts, C., & Janssen, C.",
+   "2011",
+   "Protocol Ernstige RekenWiskunde-problemen en Dyscalculie",
+   "Van Gorcum",
+   "re",
+   "Nederlands protocol om rekenproblemen te signaleren en begeleiden."
+  ],
+  "score": 0.6529411764705882,
+  "c": {
+   "sc": 0.35,
+   "a_ok": true,
+   "jr": [
+    2022
+   ],
+   "titel": "Productie van vluchtige vetzuren uit actief slib en bermgrassap",
+   "tijd": "",
+   "doi": "10.18174/583097",
+   "aut": [
+    "van Groenestijn",
+    "Mubita",
+    "Bisselink"
+   ],
+   "vol": null,
+   "nr": null,
+   "pag": null,
+   "type": "report"
+  },
+  "na": "web",
+  "url": "https://www.fisme.science.uu.nl/publicaties/literatuur/2011_protocol_erwd_po.pdf"
+ },
+ {
+  "r": [
+   "meta",
+   "Durlak, J. A., Weissberg, R. P., Dymnicki, A. B., Taylor, R. D., & Schellinger, K. B.",
+   "2011",
+   "The impact of enhancing students' social and emotional learning: A meta-analysis of school-based universal interventions",
+   "Child Development",
+   "so,em,ge",
+   "Programma's voor sociaal-emotioneel leren verbeteren vaardigheden, gedrag en prestaties."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2011
+   ],
+   "titel": "The Impact of Enhancing Students’ Social and Emotional Learning: A Meta-Analysis of School-Based Universal Interventions",
+   "tijd": "Child Development",
+   "doi": "10.1111/j.1467-8624.2010.01564.x",
+   "aut": [
+    "Durlak",
+    "Weissberg",
+    "Dymnicki",
+    "Taylor",
+    "Schellinger"
+   ],
+   "vol": "82",
+   "nr": "1",
+   "pag": "405-432",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "overzicht",
+   "Chan, J. M., Lang, R., Rispoli, M., O'Reilly, M., Sigafoos, J., & Cole, H.",
+   "2009",
+   "Use of peer-mediated interventions in the treatment of autism spectrum disorders: A systematic review",
+   "Research in Autism Spectrum Disorders",
+   "so",
+   "Klasgenoten inschakelen bevordert contact bij kinderen met autisme."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2009
+   ],
+   "titel": "Use of peer-mediated interventions in the treatment of autism spectrum disorders: A systematic review",
+   "tijd": "Research in Autism Spectrum Disorders",
+   "doi": "10.1016/j.rasd.2009.04.003",
+   "aut": [
+    "Chan",
+    "Lang",
+    "Rispoli",
+    "O’Reilly",
+    "Sigafoos",
+    "Cole"
+   ],
+   "vol": "3",
+   "nr": "4",
+   "pag": "876-889",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "meta",
+   "Kokina, A., & Kern, L.",
+   "2010",
+   "Social Story interventions for students with autism spectrum disorders: A meta-analysis",
+   "Journal of Autism and Developmental Disorders",
+   "so",
+   "Sociale verhalen hebben wisselende en gemiddeld beperkte effecten."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2010
+   ],
+   "titel": "Social Story™ Interventions for Students with Autism Spectrum Disorders: A Meta-Analysis",
+   "tijd": "Journal of Autism and Developmental Disorders",
+   "doi": "10.1007/s10803-009-0931-0",
+   "aut": [
+    "Kokina",
+    "Kern"
+   ],
+   "vol": "40",
+   "nr": "7",
+   "pag": "812-826",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "meta",
+   "Gaffney, H., Ttofi, M. M., & Farrington, D. P.",
+   "2019",
+   "Evaluating the effectiveness of school-bullying prevention programs: An updated meta-analytical review",
+   "Aggression and Violent Behavior",
+   "so,ge",
+   "Antipestprogramma's verminderen pesten met ongeveer 19-20% en slachtofferschap met ongeveer 15-16%."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2019
+   ],
+   "titel": "Evaluating the effectiveness of school-bullying prevention programs: An updated meta-analytical review",
+   "tijd": "Aggression and Violent Behavior",
+   "doi": "10.1016/j.avb.2018.07.001",
+   "aut": [
+    "Gaffney",
+    "Ttofi",
+    "Farrington"
+   ],
+   "vol": "45",
+   "nr": null,
+   "pag": "111-133",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "studie",
+   "Kärnä, A., Voeten, M., Little, T. D., Poskiparta, E., Kaljonen, A., & Salmivalli, C.",
+   "2011",
+   "A large-scale evaluation of the KiVa antibullying program: Grades 4-6",
+   "Child Development",
+   "so",
+   "Grote Finse studie: KiVa verminderde pesten en gepest worden."
+  ],
+  "score": 1.4425925925925926,
+  "c": {
+   "sc": 0.99,
+   "a_ok": true,
+   "jr": [
+    2011
+   ],
+   "titel": "A Large-Scale Evaluation of the KiVa Antibullying Program: Grades 4–6",
+   "tijd": "Child Development",
+   "doi": "10.1111/j.1467-8624.2010.01557.x",
+   "aut": [
+    "Kärnä",
+    "Voeten",
+    "Little",
+    "Poskiparta",
+    "Kaljonen",
+    "Salmivalli"
+   ],
+   "vol": "82",
+   "nr": "1",
+   "pag": "311-330",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "meta",
+   "Kyndt, E., Raes, E., Lismont, B., Timmers, F., Cascallar, E., & Dochy, F.",
+   "2013",
+   "A meta-analysis of the effects of face-to-face cooperative learning. Do recent studies falsify or verify earlier findings?",
+   "Educational Research Review",
+   "so,wh",
+   "Leuvense meta-analyse: samenwerkend leren verbetert prestaties en houding."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2013
+   ],
+   "titel": "A meta-analysis of the effects of face-to-face cooperative learning. Do recent studies falsify or verify earlier findings?",
+   "tijd": "Educational Research Review",
+   "doi": "10.1016/j.edurev.2013.02.002",
+   "aut": [
+    "Kyndt",
+    "Raes",
+    "Lismont",
+    "Timmers",
+    "Cascallar",
+    "Dochy"
+   ],
+   "vol": "10",
+   "nr": null,
+   "pag": "133-149",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "meta",
+   "James, A. C., Reardon, T., Soler, A., James, G., & Creswell, C.",
+   "2020",
+   "Cognitive behavioural therapy for anxiety disorders in children and adolescents",
+   "Cochrane Database of Systematic Reviews",
+   "em",
+   "Cognitieve gedragstherapie vermindert angst bij kinderen, vergeleken met geen behandeling."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2020
+   ],
+   "titel": "Cognitive behavioural therapy for anxiety disorders in children and adolescents",
+   "tijd": "Cochrane Database of Systematic Reviews",
+   "doi": "10.1002/14651858.cd013162.pub2",
+   "aut": [
+    "James",
+    "Reardon",
+    "Soler",
+    "James",
+    "Creswell"
+   ],
+   "vol": "2020",
+   "nr": "11",
+   "pag": null,
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "meta",
+   "Werner-Seidler, A., Perry, Y., Calear, A. L., Newby, J. M., & Christensen, H.",
+   "2017",
+   "School-based depression and anxiety prevention programs for young people: A systematic review and meta-analysis",
+   "Clinical Psychology Review",
+   "em",
+   "Preventie van angst en somberheid op school heeft kleine positieve effecten."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2017
+   ],
+   "titel": "School-based depression and anxiety prevention programs for young people: A systematic review and meta-analysis",
+   "tijd": "Clinical Psychology Review",
+   "doi": "10.1016/j.cpr.2016.10.005",
+   "aut": [
+    "Werner-Seidler",
+    "Perry",
+    "Calear",
+    "Newby",
+    "Christensen"
+   ],
+   "vol": "51",
+   "nr": null,
+   "pag": "30-47",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "meta",
+   "O'Mara, A. J., Marsh, H. W., Craven, R. G., & Debus, R. L.",
+   "2006",
+   "Do self-concept interventions make a difference? A synergistic blend of construct validation and meta-analysis",
+   "Educational Psychologist",
+   "em",
+   "Zelfbeeld verbetert het meest als je aan een concreet domein werkt."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2006
+   ],
+   "titel": "Do Self-Concept Interventions Make a Difference? A Synergistic Blend of Construct Validation and Meta-Analysis",
+   "tijd": "Educational Psychologist",
+   "doi": "10.1207/s15326985ep4103_4",
+   "aut": [
+    "O'Mara",
+    "Marsh",
+    "Craven",
+    "Debus"
+   ],
+   "vol": "41",
+   "nr": "3",
+   "pag": "181-206",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "overzicht",
+   "Ryan, R. M., & Deci, E. L.",
+   "2000",
+   "Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being",
+   "American Psychologist",
+   "wh,em",
+   "Basisartikel over autonomie, verbondenheid en competentie."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2000
+   ],
+   "titel": "Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being.",
+   "tijd": "American Psychologist",
+   "doi": "10.1037/0003-066x.55.1.68",
+   "aut": [
+    "Ryan",
+    "Deci"
+   ],
+   "vol": "55",
+   "nr": "1",
+   "pag": "68-78",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "meta",
+   "Roorda, D. L., Koomen, H. M. Y., Spilt, J. L., & Oort, F. J.",
+   "2011",
+   "The influence of affective teacher-student relationships on students' school engagement and achievement: A meta-analytic approach",
+   "Review of Educational Research",
+   "em,ge,wh",
+   "Een goede band met de leerkracht hangt samen met betrokkenheid en prestaties."
+  ],
+  "score": 1.4460474308300397,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2011
+   ],
+   "titel": "The Influence of Affective Teacher–Student Relationships on Students’ School Engagement and Achievement: A Meta-Analytic Approach",
+   "tijd": "Review of Educational Research",
+   "doi": "10.3102/0034654311421793",
+   "aut": [
+    "Roorda",
+    "Koomen",
+    "Spilt",
+    "Oort"
+   ],
+   "vol": "81",
+   "nr": "4",
+   "pag": "493-529",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "overzicht",
+   "Kearney, C. A., & Graczyk, P.",
+   "2014",
+   "A response to intervention model to promote school attendance and decrease school absenteeism",
+   "Child & Youth Care Forum",
+   "ze,em",
+   "Gelaagd model om schoolverzuim te voorkomen en aan te pakken."
+  ],
+  "score": 1.4000000000000001,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2013,
+    2014
+   ],
+   "titel": "A Response to Intervention Model to Promote School Attendance and Decrease School Absenteeism",
+   "tijd": "Child &amp; Youth Care Forum",
+   "doi": "10.1007/s10566-013-9222-1",
+   "aut": [
+    "Kearney",
+    "Graczyk"
+   ],
+   "vol": "43",
+   "nr": "1",
+   "pag": "1-25",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "meta",
+   "Maynard, B. R., Heyne, D., Brendel, K. E., Bulanda, J. J., Thompson, A. M., & Pigott, T. D.",
+   "2018",
+   "Treatment for school refusal among children and adolescents: A systematic review and meta-analysis",
+   "Research on Social Work Practice",
+   "ze,em",
+   "Hulp bij schoolweigering verhoogt de aanwezigheid. Een effect op angst werd niet gevonden."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2015,
+    2018
+   ],
+   "titel": "Treatment for School Refusal Among Children and Adolescents: A Systematic Review and Meta-Analysis",
+   "tijd": "Research on Social Work Practice",
+   "doi": "10.1177/1049731515598619",
+   "aut": [
+    "Maynard",
+    "Heyne",
+    "Brendel",
+    "Bulanda",
+    "Thompson",
+    "Pigott"
+   ],
+   "vol": "28",
+   "nr": "1",
+   "pag": "56-67",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "overzicht",
+   "Horner, R. H., Sugai, G., & Anderson, C. M.",
+   "2010",
+   "Examining the evidence base for school-wide positive behavior support",
+   "Focus on Exceptional Children",
+   "ge",
+   "Bekijkt het bewijs voor een schoolbrede positieve gedragsaanpak."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2010
+   ],
+   "titel": "Examining the Evidence Base for School-Wide Positive Behavior Support",
+   "tijd": "Focus on Exceptional Children",
+   "doi": "10.17161/foec.v42i8.6906",
+   "aut": [
+    "Horner",
+    "Sugai",
+    "Anderson"
+   ],
+   "vol": "42",
+   "nr": "8",
+   "pag": null,
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "meta",
+   "Korpershoek, H., Harms, T., de Boer, H., van Kuijk, M., & Doolaard, S.",
+   "2016",
+   "A meta-analysis of the effects of classroom management strategies and classroom management programs on students' academic, behavioral, emotional, and motivational outcomes",
+   "Review of Educational Research",
+   "ge,wh",
+   "Groningse meta-analyse over klasmanagement: kleine maar betekenisvolle effecten."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2016
+   ],
+   "titel": "A Meta-Analysis of the Effects of Classroom Management Strategies and Classroom Management Programs on Students’ Academic, Behavioral, Emotional, and Motivational Outcomes",
+   "tijd": "Review of Educational Research",
+   "doi": "10.3102/0034654315626799",
+   "aut": [
+    "Korpershoek",
+    "Harms",
+    "de Boer",
+    "van Kuijk",
+    "Doolaard"
+   ],
+   "vol": "86",
+   "nr": "3",
+   "pag": "643-680",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "meta",
+   "Bowman-Perrott, L., Burke, M. D., Zaini, S., Zhang, N., & Vannest, K.",
+   "2016",
+   "Promoting positive behavior using the Good Behavior Game: A meta-analysis of single-case research",
+   "Journal of Positive Behavior Interventions",
+   "ge,aa",
+   "Het Good Behavior Game vermindert storend gedrag en verhoogt taakgericht gedrag."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2015,
+    2016
+   ],
+   "titel": "Promoting Positive Behavior Using the Good Behavior Game: A Meta-Analysis of Single-Case Research",
+   "tijd": "Journal of Positive Behavior Interventions",
+   "doi": "10.1177/1098300715592355",
+   "aut": [
+    "Bowman-Perrott",
+    "Burke",
+    "Zaini",
+    "Zhang",
+    "Vannest"
+   ],
+   "vol": "18",
+   "nr": "3",
+   "pag": "180-190",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "rapport",
+   "What Works Clearinghouse",
+   "2023",
+   "Good Behavior Game: Intervention report",
+   "Institute of Education Sciences",
+   "ge",
+   "Beoordeelt tien degelijke studies en ziet sterk bewijs voor beter gedrag."
+  ],
+  "score": 0.5658227848101265,
+  "c": {
+   "sc": 0.27,
+   "a_ok": true,
+   "jr": [
+    2003
+   ],
+   "titel": "Summary of Feedback on the What Works Clearinghouse Draft Standards for Scientific Evidence on Educational Effectiveness: (304782003-001)",
+   "tijd": "PsycEXTRA Dataset",
+   "doi": "10.1037/e304782003-001",
+   "aut": [
+    "What Works Clearinghouse"
+   ],
+   "vol": null,
+   "nr": null,
+   "pag": null,
+   "type": "dataset"
+  },
+  "na": "web",
+  "url": ""
+ },
+ {
+  "r": [
+   "overzicht",
+   "Royer, D. J., Lane, K. L., Dunlap, K. D., & Ennis, R. P.",
+   "2019",
+   "A systematic review of teacher-delivered behavior-specific praise on K-12 student performance",
+   "Remedial and Special Education",
+   "ge,wh",
+   "Concreet benoemen wat goed gaat lijkt taakgericht gedrag te verhogen. Er waren zes bruikbare studies."
+  ],
+  "score": 1.4445945945945948,
+  "c": {
+   "sc": 0.99,
+   "a_ok": true,
+   "jr": [
+    2018,
+    2019
+   ],
+   "titel": "A Systematic Review of Teacher-Delivered Behavior-Specific Praise on K–12 Student Performance",
+   "tijd": "Remedial and Special Education",
+   "doi": "10.1177/0741932517751054",
+   "aut": [
+    "Royer",
+    "Lane",
+    "Dunlap",
+    "Ennis"
+   ],
+   "vol": "40",
+   "nr": "2",
+   "pag": "112-128",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "overzicht",
+   "Maggin, D. M., Zurheide, J., Pickett, K. C., & Baillie, S. J.",
+   "2015",
+   "A systematic evidence review of the check-in/check-out program for reducing student challenging behaviors",
+   "Journal of Positive Behavior Interventions",
+   "ge,em",
+   "Bekijkt het bewijs voor een dagelijkse start en afsluiting met een volwassene. Dat bewijs is gemengd."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2015
+   ],
+   "titel": "A Systematic Evidence Review of the Check-In/Check-Out Program for Reducing Student Challenging Behaviors",
+   "tijd": "Journal of Positive Behavior Interventions",
+   "doi": "10.1177/1098300715573630",
+   "aut": [
+    "Maggin",
+    "Zurheide",
+    "Pickett",
+    "Baillie"
+   ],
+   "vol": "17",
+   "nr": "4",
+   "pag": "197-208",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "meta",
+   "Walker, V. L., Chung, Y.-C., & Bonnet, L. K.",
+   "2018",
+   "Function-based intervention in inclusive school settings: A meta-analysis",
+   "Journal of Positive Behavior Interventions",
+   "ge",
+   "Aanpakken op basis van de functie van gedrag werken ook in gewone klassen. Gaat over 27 kleinschalige studies."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2017,
+    2018
+   ],
+   "titel": "Function-Based Intervention in Inclusive School Settings: A Meta-Analysis",
+   "tijd": "Journal of Positive Behavior Interventions",
+   "doi": "10.1177/1098300717718350",
+   "aut": [
+    "Walker",
+    "Chung",
+    "Bonnet"
+   ],
+   "vol": "20",
+   "nr": "4",
+   "pag": "203-216",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "meta",
+   "Shogren, K. A., Faggella-Luby, M. N., Bae, S. J., & Wehmeyer, M. L.",
+   "2004",
+   "The effect of choice-making as an intervention for problem behavior: A meta-analysis",
+   "Journal of Positive Behavior Interventions",
+   "ge,wh",
+   "Keuzes aanbieden verminderde probleemgedrag in dertien kleine studies."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2004
+   ],
+   "titel": "The Effect of Choice-Making as an Intervention for Problem Behavior: A Meta-Analysis",
+   "tijd": "Journal of Positive Behavior Interventions",
+   "doi": "10.1177/10983007040060040401",
+   "aut": [
+    "Shogren",
+    "Faggella-Luby",
+    "Sung Jik Bae",
+    "Wehmeyer"
+   ],
+   "vol": "6",
+   "nr": "4",
+   "pag": "228-237",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "meta",
+   "Vannest, K. J., Davis, J. L., Davis, C. R., Mason, B. A., & Burke, M. D.",
+   "2010",
+   "Effective intervention for behavior with a daily behavior report card: A meta-analysis",
+   "School Psychology Review",
+   "ge,aa",
+   "Een dagelijkse gedragskaart werkt beter als ouders erbij betrokken zijn."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2010,
+    2019
+   ],
+   "titel": "Effective Intervention for Behavior With a Daily Behavior Report Card: A Meta-Analysis",
+   "tijd": "School Psychology Review",
+   "doi": "10.1080/02796015.2010.12087748",
+   "aut": [
+    "Vannest",
+    "Davis",
+    "Davis",
+    "Mason",
+    "Burke"
+   ],
+   "vol": "39",
+   "nr": "4",
+   "pag": "654-672",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "meta",
+   "Veenman, B., Luman, M., & Oosterlaan, J.",
+   "2018",
+   "Efficacy of behavioral classroom programs in primary school. A meta-analysis focusing on randomized controlled trials",
+   "PLOS ONE",
+   "ge,aa",
+   "Gedragsprogramma's door de leerkracht verminderen storend gedrag in de lagere school."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2018
+   ],
+   "titel": "Efficacy of behavioral classroom programs in primary school. A meta-analysis focusing on randomized controlled trials",
+   "tijd": "PLOS ONE",
+   "doi": "10.1371/journal.pone.0201779",
+   "aut": [
+    "Veenman",
+    "Luman",
+    "Oosterlaan"
+   ],
+   "vol": "13",
+   "nr": "10",
+   "pag": "e0201779",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "meta",
+   "Steenbergen-Hu, S., Makel, M. C., & Olszewski-Kubilius, P.",
+   "2016",
+   "What one hundred years of research says about the effects of ability grouping and acceleration on K-12 students' academic achievement",
+   "Review of Educational Research",
+   "wh",
+   "Versnellen en flexibel groeperen helpen, vaste aparte niveauklassen nauwelijks."
+  ],
+  "score": 1.4461977186311787,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2016
+   ],
+   "titel": "What One Hundred Years of Research Says About the Effects of Ability Grouping and Acceleration on K–12 Students’ Academic Achievement: Findings of Two Second-Order Meta-Analyses",
+   "tijd": "Review of Educational Research",
+   "doi": "10.3102/0034654316675417",
+   "aut": [
+    "Steenbergen-Hu",
+    "Makel",
+    "Olszewski-Kubilius"
+   ],
+   "vol": "86",
+   "nr": "4",
+   "pag": "849-899",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "overzicht",
+   "Rogers, K. B.",
+   "2007",
+   "Lessons learned about educating the gifted and talented: A synthesis of the research on educational practice",
+   "Gifted Child Quarterly",
+   "wh",
+   "Vijf lessen uit onderzoek naar onderwijs aan cognitief sterke leerlingen."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2007
+   ],
+   "titel": "Lessons Learned About Educating the Gifted and Talented: A Synthesis of the Research on Educational Practice",
+   "tijd": "Gifted Child Quarterly",
+   "doi": "10.1177/0016986207306324",
+   "aut": [
+    "Rogers"
+   ],
+   "vol": "51",
+   "nr": "4",
+   "pag": "382-396",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "meta",
+   "Cooper, H., Robinson, J. C., & Patall, E. A.",
+   "2006",
+   "Does homework improve academic achievement? A synthesis of research, 1987-2003",
+   "Review of Educational Research",
+   "wh",
+   "Het verband tussen huiswerk en prestaties is in de lagere school zwak."
+  ],
+  "score": 1.4433774834437088,
+  "c": {
+   "sc": 0.99,
+   "a_ok": true,
+   "jr": [
+    2006
+   ],
+   "titel": "Does Homework Improve Academic Achievement? A Synthesis of Research, 1987–2003",
+   "tijd": "Review of Educational Research",
+   "doi": "10.3102/00346543076001001",
+   "aut": [
+    "Cooper",
+    "Robinson",
+    "Patall"
+   ],
+   "vol": "76",
+   "nr": "1",
+   "pag": "1-62",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "meta",
+   "Lazowski, R. A., & Hulleman, C. S.",
+   "2016",
+   "Motivation interventions in education: A meta-analytic review",
+   "Review of Educational Research",
+   "wh",
+   "Aanpakken die motivatie versterken hebben gemiddeld een positief effect."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2016
+   ],
+   "titel": "Motivation Interventions in Education: A Meta-Analytic Review",
+   "tijd": "Review of Educational Research",
+   "doi": "10.3102/0034654315617832",
+   "aut": [
+    "Lazowski",
+    "Hulleman"
+   ],
+   "vol": "86",
+   "nr": "2",
+   "pag": "602-640",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "meta",
+   "Santangelo, T., & Graham, S.",
+   "2016",
+   "A comprehensive meta-analysis of handwriting instruction",
+   "Educational Psychology Review",
+   "fm,sp",
+   "Schrijfonderwijs verbetert leesbaarheid en vlotheid. Losse motorische oefening doet dat niet."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2015,
+    2016
+   ],
+   "titel": "A Comprehensive Meta-analysis of Handwriting Instruction",
+   "tijd": "Educational Psychology Review",
+   "doi": "10.1007/s10648-015-9335-1",
+   "aut": [
+    "Santangelo",
+    "Graham"
+   ],
+   "vol": "28",
+   "nr": "2",
+   "pag": "225-265",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "overzicht",
+   "Hoy, M. M. P., Egan, M. Y., & Feder, K. P.",
+   "2011",
+   "A systematic review of interventions to improve handwriting",
+   "Canadian Journal of Occupational Therapy",
+   "fm",
+   "Handschrift verbetert enkel als er voldoende met schrijven geoefend wordt."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2011
+   ],
+   "titel": "A Systematic Review of Interventions to Improve Handwriting",
+   "tijd": "Canadian Journal of Occupational Therapy",
+   "doi": "10.2182/cjot.2011.78.1.3",
+   "aut": [
+    "Hoy",
+    "Egan",
+    "Feder"
+   ],
+   "vol": "78",
+   "nr": "1",
+   "pag": "13-25",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "meta",
+   "Smits-Engelsman, B. C. M., Blank, R., van der Kaay, A.-C., Mosterd-van der Meijs, R., Vlugt-van den Brand, E., Polatajko, H. J., & Wilson, P. H.",
+   "2013",
+   "Efficacy of interventions to improve motor performance in children with developmental coordination disorder: A combined systematic review and meta-analysis",
+   "Developmental Medicine & Child Neurology",
+   "mo,fm",
+   "Taakgericht oefenen werkt beter dan het trainen van losse functies."
+  ],
+  "score": 1.096742671009772,
+  "c": {
+   "sc": 1.0,
+   "a_ok": false,
+   "jr": [
+    2012,
+    2013
+   ],
+   "titel": "Efficacy of interventions to improve motor performance in children with developmental coordination disorder: a combined systematic review and meta‐analysis",
+   "tijd": "Developmental Medicine &amp; Child Neurology",
+   "doi": "10.1111/dmcn.12008",
+   "aut": [
+    "SMITS‐ENGELSMAN",
+    "BLANK",
+    "VAN DER KAAY",
+    "MOSTERD‐VAN DER MEIJS",
+    "VLUGT‐VAN DEN BRAND",
+    "POLATAJKO",
+    "WILSON"
+   ],
+   "vol": "55",
+   "nr": "3",
+   "pag": "229-237",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "richtlijn",
+   "Blank, R., Barnett, A. L., Cairney, J., Green, D., Kirby, A., Polatajko, H., Rosenblum, S., Smits-Engelsman, B., Sugden, D., Wilson, P., & Vinçon, S.",
+   "2019",
+   "International clinical practice recommendations on the definition, diagnosis, assessment, intervention, and psychosocial aspects of developmental coordination disorder",
+   "Developmental Medicine & Child Neurology",
+   "mo,fm",
+   "Internationale richtlijn voor DCD, met aanbevelingen voor school."
+  ],
+  "score": 1.4000000000000001,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2019
+   ],
+   "titel": "International clinical practice recommendations on the definition, diagnosis, assessment, intervention, and psychosocial aspects of developmental coordination disorder",
+   "tijd": "Developmental Medicine &amp; Child Neurology",
+   "doi": "10.1111/dmcn.14132",
+   "aut": [
+    "Blank",
+    "Barnett",
+    "Cairney",
+    "Green",
+    "Kirby",
+    "Polatajko",
+    "Rosenblum",
+    "Smits‐Engelsman",
+    "Sugden",
+    "Wilson",
+    "Vinçon"
+   ],
+   "vol": "61",
+   "nr": "3",
+   "pag": "242-285",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "studie",
+   "Missiuna, C. A., Pollock, N. A., Levac, D. E., Campbell, W. N., Whalen, S. D. S., Bennett, S. M., Hecimovich, C. A., Gaines, B. R., Cairney, J., & Russell, D. J.",
+   "2012",
+   "Partnering for Change: An innovative school-based occupational therapy service delivery model for children with developmental coordination disorder",
+   "Canadian Journal of Occupational Therapy",
+   "mo,fm",
+   "Model waarbij de therapeut samen met de leerkracht in de klas werkt."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2012
+   ],
+   "titel": "Partnering for Change: An Innovative School-Based Occupational Therapy Service Delivery Model for Children with Developmental Coordination Disorder",
+   "tijd": "Canadian Journal of Occupational Therapy",
+   "doi": "10.2182/cjot.2012.79.1.6",
+   "aut": [
+    "Missiuna",
+    "Pollock",
+    "Levac",
+    "Campbell",
+    "Whalen",
+    "Bennett",
+    "Hecimovich",
+    "Gaines",
+    "Cairney",
+    "Russell"
+   ],
+   "vol": "79",
+   "nr": "1",
+   "pag": "41-50",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "overzicht",
+   "Novak, I., & Honan, I.",
+   "2019",
+   "Effectiveness of paediatric occupational therapy for children with disabilities: A systematic review",
+   "Australian Occupational Therapy Journal",
+   "mo,fm,ze",
+   "Geeft per aanpak aan of ergotherapie werkt, twijfelachtig is of niet werkt."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2019
+   ],
+   "titel": "Effectiveness of paediatric occupational therapy for children with disabilities: A systematic review",
+   "tijd": "Australian Occupational Therapy Journal",
+   "doi": "10.1111/1440-1630.12573",
+   "aut": [
+    "Novak",
+    "Honan"
+   ],
+   "vol": "66",
+   "nr": "3",
+   "pag": "258-273",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "studie",
+   "Slocum, S. K., & Tiger, J. H.",
+   "2011",
+   "An assessment of the efficiency of and child preference for forward and backward chaining",
+   "Journal of Applied Behavior Analysis",
+   "ze",
+   "Stappen van voor naar achter of omgekeerd aanleren werkt ongeveer even goed."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2011,
+    2013
+   ],
+   "titel": "AN ASSESSMENT OF THE EFFICIENCY OF AND CHILD PREFERENCE FOR FORWARD AND BACKWARD CHAINING",
+   "tijd": "Journal of Applied Behavior Analysis",
+   "doi": "10.1901/jaba.2011.44-793",
+   "aut": [
+    "Slocum",
+    "Tiger"
+   ],
+   "vol": "44",
+   "nr": "4",
+   "pag": "793-805",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "boek",
+   "Pameijer, N., van Beukering, T., & de Lange, S.",
+   "2009",
+   "Handelingsgericht werken: Een handreiking voor het schoolteam",
+   "Acco",
+   "",
+   "Het basisboek over HGW voor scholen in Vlaanderen en Nederland."
+  ],
+  "score": 0.5507246376811594,
+  "c": {
+   "sc": 0.55,
+   "a_ok": false,
+   "jr": [
+    2010
+   ],
+   "titel": "Internationalisering als uitdaging: Een handreiking voor opleidingen in het hbo",
+   "tijd": "",
+   "doi": "10.1007/978-90-313-7270-6",
+   "aut": [
+    "Schermer"
+   ],
+   "vol": null,
+   "nr": null,
+   "pag": null,
+   "type": "book"
+  },
+  "na": "web",
+  "url": ""
+ },
+ {
+  "r": [
+   "meta",
+   "Kraft, M. A., Blazar, D., & Hogan, D.",
+   "2018",
+   "The effect of teacher coaching on instruction and achievement: A meta-analysis of the causal evidence",
+   "Review of Educational Research",
+   "",
+   "Coaching verbetert de lespraktijk en in mindere mate leerresultaten."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2018
+   ],
+   "titel": "The Effect of Teacher Coaching on Instruction and Achievement: A Meta-Analysis of the Causal Evidence",
+   "tijd": "Review of Educational Research",
+   "doi": "10.3102/0034654318759268",
+   "aut": [
+    "Kraft",
+    "Blazar",
+    "Hogan"
+   ],
+   "vol": "88",
+   "nr": "4",
+   "pag": "547-588",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "overzicht",
+   "Durlak, J. A., & DuPre, E. P.",
+   "2008",
+   "Implementation matters: A review of research on the influence of implementation on program outcomes and the factors affecting implementation",
+   "American Journal of Community Psychology",
+   "",
+   "Goede uitvoering bepaalt sterk hoeveel een programma oplevert."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2008
+   ],
+   "titel": "Implementation Matters: A Review of Research on the Influence of Implementation on Program Outcomes and the Factors Affecting Implementation",
+   "tijd": "American Journal of Community Psychology",
+   "doi": "10.1007/s10464-008-9165-0",
+   "aut": [
+    "Durlak",
+    "DuPre"
+   ],
+   "vol": "41",
+   "nr": "3-4",
+   "pag": "327-350",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "overzicht",
+   "Stecker, P. M., Fuchs, L. S., & Fuchs, D.",
+   "2005",
+   "Using curriculum-based measurement to improve student achievement: Review of research",
+   "Psychology in the Schools",
+   "le,re",
+   "Vaak meten helpt pas als leerkrachten hun aanpak erop afstemmen."
+  ],
+  "score": 1.4440119760479042,
+  "c": {
+   "sc": 0.99,
+   "a_ok": true,
+   "jr": [
+    2005
+   ],
+   "titel": "Using Curriculum‐Based Measurement to Improve Student Achievement: Review of Research",
+   "tijd": "Psychology in the Schools",
+   "doi": "10.1002/pits.20113",
+   "aut": [
+    "Stecker",
+    "Fuchs",
+    "Fuchs"
+   ],
+   "vol": "42",
+   "nr": "8",
+   "pag": "795-819",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "meta",
+   "Smith, T. E., Sheridan, S. M., Kim, E. M., Park, S., & Beretvas, S. N.",
+   "2020",
+   "The effects of family-school partnership interventions on academic and social-emotional functioning: A meta-analysis exploring what works for whom",
+   "Educational Psychology Review",
+   "ze,em",
+   "Samenwerken met gezinnen verbetert leren en sociaal-emotioneel functioneren."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2019,
+    2020
+   ],
+   "titel": "The Effects of Family-School Partnership Interventions on Academic and Social-Emotional Functioning: a Meta-Analysis Exploring What Works for Whom",
+   "tijd": "Educational Psychology Review",
+   "doi": "10.1007/s10648-019-09509-w",
+   "aut": [
+    "Smith",
+    "Sheridan",
+    "Kim",
+    "Park",
+    "Beretvas"
+   ],
+   "vol": "32",
+   "nr": "2",
+   "pag": "511-544",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "overzicht",
+   "Fuchs, D., & Fuchs, L. S.",
+   "2006",
+   "Introduction to response to intervention: What, why, and how valid is it?",
+   "Reading Research Quarterly",
+   "le",
+   "Inleiding op het model van gelaagde ondersteuning."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2006,
+    2011
+   ],
+   "titel": "Introduction to response to intervention: What, why, and how valid is it?",
+   "tijd": "Reading Research Quarterly",
+   "doi": "10.1598/rrq.41.1.4",
+   "aut": [
+    "FUCHS",
+    "FUCHS"
+   ],
+   "vol": "41",
+   "nr": "1",
+   "pag": "93-99",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "richtlijn",
+   "CAST",
+   "2024",
+   "Universal Design for Learning Guidelines version 3.0",
+   "CAST",
+   "",
+   "De officiële richtlijnen van UDL, gratis online."
+  ],
+  "score": 0.7825396825396825,
+  "c": {
+   "sc": 0.68,
+   "a_ok": false,
+   "jr": [
+    2024,
+    2026
+   ],
+   "titel": "Universal Design for Learning Observation Measurement Tool--Italian Version",
+   "tijd": "PsycTESTS Dataset",
+   "doi": "10.1037/t97067-000",
+   "aut": [
+    "Gäng-Pacifico",
+    "Rusconi"
+   ],
+   "vol": null,
+   "nr": null,
+   "pag": null,
+   "type": "dataset"
+  },
+  "na": "web",
+  "url": "https://udlguidelines.cast.org/"
+ },
+ {
+  "r": [
+   "meta",
+   "Capp, M. J.",
+   "2017",
+   "The effectiveness of universal design for learning: A meta-analysis of literature between 2013 and 2016",
+   "International Journal of Inclusive Education",
+   "",
+   "UDL lijkt het leerproces te verbeteren. Het effect op resultaten is nog onvoldoende onderzocht."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2017
+   ],
+   "titel": "The effectiveness of universal design for learning: a meta-analysis of literature between 2013 and 2016",
+   "tijd": "International Journal of Inclusive Education",
+   "doi": "10.1080/13603116.2017.1325074",
+   "aut": [
+    "Capp"
+   ],
+   "vol": "21",
+   "nr": "8",
+   "pag": "791-807",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "rapport",
+   "Education Endowment Foundation",
+   "2020",
+   "Special Educational Needs in Mainstream Schools: Guidance report",
+   "EEF",
+   "",
+   "Vijf aanbevelingen voor leerlingen met specifieke onderwijsbehoeften in gewone scholen."
+  ],
+  "score": 0.6802469135802469,
+  "c": {
+   "sc": 0.58,
+   "a_ok": false,
+   "jr": [
+    2020
+   ],
+   "titel": "Attitudes of students towards peers with special educational needs in mainstream Portuguese schools",
+   "tijd": "European Journal of Special Needs Education",
+   "doi": "10.1080/08856257.2020.1743410",
+   "aut": [
+    "Dias",
+    "Mamas",
+    "Gomes"
+   ],
+   "vol": "35",
+   "nr": "5",
+   "pag": "636-647",
+   "type": "journal-article"
+  },
+  "na": "web",
+  "url": "https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/send"
+ },
+ {
+  "r": [
+   "boek",
+   "Coubergs, C., Struyven, K., Engels, N., Cools, W., & De Martelaer, K.",
+   "2013",
+   "Binnenklasdifferentiatie: Leerkansen voor alle leerlingen",
+   "Acco",
+   "wh",
+   "Vlaams boek over differentiëren in de klas."
+  ],
+  "score": 0.48598130841121495,
+  "c": {
+   "sc": 0.49,
+   "a_ok": false,
+   "jr": [
+    2007
+   ],
+   "titel": "Passend onderwijs voor alle leerlingen in 2011? Help!",
+   "tijd": "Kind en Adolescent Praktijk",
+   "doi": "10.1007/bf03059671",
+   "aut": [
+    "Meijer"
+   ],
+   "vol": "6",
+   "nr": "4",
+   "pag": "161-165",
+   "type": "journal-article"
+  },
+  "na": "web",
+  "url": "https://orders.acco.be/nl-be/items/9789033491948"
+ },
+ {
+  "r": [
+   "overzicht",
+   "Browder, D. M., Wakeman, S. Y., Spooner, F., Ahlgrim-Delzell, L., & Algozzine, B.",
+   "2006",
+   "Research on reading instruction for individuals with significant cognitive disabilities",
+   "Exceptional Children",
+   "le",
+   "Bekijkt 128 studies over leren lezen met een verstandelijke beperking. Sterk bewijs voor het aanleren van volledige woorden."
+  ],
+  "score": 1.4500000000000002,
+  "c": {
+   "sc": 1.0,
+   "a_ok": true,
+   "jr": [
+    2006
+   ],
+   "titel": "Research on Reading Instruction for Individuals with Significant Cognitive Disabilities",
+   "tijd": "Exceptional Children",
+   "doi": "10.1177/001440290607200401",
+   "aut": [
+    "Browder",
+    "Wakeman",
+    "Spooner",
+    "Ahlgrim-Delzell",
+    "Algozzinexya"
+   ],
+   "vol": "72",
+   "nr": "4",
+   "pag": "392-408",
+   "type": "journal-article"
+  },
+  "goed": true
+ },
+ {
+  "r": [
+   "boek",
+   "Marschark, M., & Hauser, P. C.",
+   "2012",
+   "How deaf children learn: What parents and teachers need to know",
+   "Oxford University Press",
+   "ta",
+   "Toegankelijk boek over leren bij dove en slechthorende kinderen."
+  ],
+  "score": 1.1,
+  "c": {
+   "sc": 1.0,
+   "a_ok": false,
+   "jr": [
+    2012
+   ],
+   "titel": "How deaf children learn: what parents and teachers need to know",
+   "tijd": "Choice Reviews Online",
+   "doi": "10.5860/choice.49-6411",
+   "aut": [],
+   "vol": "49",
+   "nr": "11",
+   "pag": "49-6411-49-6411",
+   "type": "journal-article"
+  },
+  "na": "web",
+  "url": ""
+ },
+ {
+  "r": [
+   "boek",
+   "Dawson, P., & Guare, R.",
+   "2018",
+   "Executive skills in children and adolescents: A practical guide to assessment and intervention",
+   "Guilford Press",
+   "ef,aa",
+   "Handboek met klasaanpakken per executieve functie."
+  ],
+  "score": 1.0,
+  "c": {
+   "sc": 1.0,
+   "a_ok": false,
+   "jr": [
+    2013
+   ],
+   "titel": "Executive skills in children and adolescents: A practical guide to assessment and intervention",
+   "tijd": "Actualidades en Psicología",
+   "doi": "10.15517/ap.v27i114.9852",
+   "aut": [
+    "Hernández Campos"
+   ],
+   "vol": "27",
+   "nr": "114",
+   "pag": "129-132",
+   "type": "journal-article"
+  },
+  "na": "web",
+  "url": "https://www.guilford.com/books/Executive-Skills-in-Children-and-Adolescents/Dawson-Guare/9781462535316"
+ },
+ {
+  "r": [
+   "decreet",
+   "Vlaamse Gemeenschap",
+   "2008",
+   "Decreet houdende een kader voor het Vlaamse gelijkekansen- en gelijkebehandelingsbeleid (10 juli 2008)",
+   "Belgisch Staatsblad",
+   "",
+   "Juridische basis voor redelijke aanpassingen in Vlaanderen."
+  ],
+  "score": 0,
+  "na": "web",
+  "url": "https://codex.vlaanderen.be/portals/codex/documenten/1017082.html"
+ },
+ {
+  "r": [
+   "decreet",
+   "Vlaamse Gemeenschap",
+   "2018",
+   "Decreet betreffende de leerlingenbegeleiding in het basisonderwijs, het secundair onderwijs en de centra voor leerlingenbegeleiding (27 april 2018)",
+   "Belgisch Staatsblad",
+   "",
+   "Legt leerlingenbegeleiding en het zorgcontinuüm vast."
+  ],
+  "score": 0,
+  "na": "web",
+  "url": ""
+ },
+ {
+  "r": [
+   "decreet",
+   "Vlaamse Gemeenschap",
+   "2023",
+   "Decreet over leersteun (5 mei 2023)",
+   "Belgisch Staatsblad",
+   "",
+   "Regelt leersteun en de leersteuncentra."
+  ],
+  "score": 0,
+  "na": "web",
+  "url": ""
+ }
+]
