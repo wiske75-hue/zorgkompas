@@ -15,6 +15,18 @@
 .v1,.v2,.v3{color:var(--inkt)}.v4,.v5{color:var(--ophoofd)}.v1{background:var(--v1)}.v2{background:var(--v2)}.v3{background:var(--v3)}.v4{background:var(--v4)}.v5{background:var(--v5)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 html{scroll-padding-top:9rem}
+/* Telefoon: enkel de drie knoppen blijven staan, de naam schuift weg */
+@media(max-width:767px){html{scroll-padding:5rem 0 7rem}.balk{top:-3.5rem}}
+@media(max-width:479px){.knoppen{display:grid}.knoppen>*{width:100%;justify-content:center;padding-inline:.5rem}}
+@media(max-width:639px){.stapbalk{position:sticky;bottom:0;z-index:5;margin-inline:-1rem;padding:.75rem 1rem calc(.75rem + env(safe-area-inset-bottom));background:var(--grond);border-top:1px solid var(--lijn)}}
+
+@media(max-width:479px){.stapbalk button{padding-inline:.75rem}}
+@media(max-height:480px){.stapbalk{position:static}}
+/* Laden */
+.draai{display:inline-block;flex:none;width:1.25rem;height:1.25rem;border:3px solid currentColor;border-right-color:transparent;border-radius:50%;animation:draai .8s linear infinite}
+@keyframes draai{to{transform:rotate(1turn)}}@keyframes klop{50%{opacity:.35}}@keyframes toon{to{visibility:visible}}
+.laad{min-height:80vh;display:grid;align-content:center;justify-items:center;gap:1rem;padding:2rem;text-align:center;color:var(--inkt)}.laad p{margin:0;max-width:32rem}.laad .draai{width:2.5rem;height:2.5rem;border-width:4px;color:var(--hoofd)}.laad a{color:var(--hoofd);font-weight:700;display:inline-block;padding:.6rem}
+.laad-hulp{visibility:hidden;animation:toon 0s 8s forwards}
 body{margin:0;background:var(--grond);color:var(--inkt);font:16px/1.6 "Atkinson Hyperlegible","Segoe UI",Verdana,sans-serif;overflow-x:clip}
 *{min-width:0}
 .kop{font-family:Andika,"Trebuchet MS",Verdana,sans-serif;font-weight:700;line-height:1.25;text-wrap:balance}
@@ -28,8 +40,10 @@ main>.mb-6~div>.band,main>.mb-6~div>div>.band{margin-top:0} /* onder een melding
 summary{list-style:none}summary::-webkit-details-marker{display:none}
 .pijl{transition:transform .15s}details[open]>summary .pijl{transform:rotate(180deg)}
 textarea{resize:vertical}input::placeholder,textarea::placeholder{color:var(--zacht);opacity:1}
-.venster{max-height:calc(100dvh - 2rem);overflow:auto;margin:auto}.venster::backdrop{background:rgb(10 25 22/.5)}
-.melding{position:fixed;inset:auto 0 1rem 0;margin:0 auto;border:0;width:max-content;max-width:min(calc(100vw - 2rem),36rem)}
+.venster{max-height:calc(100dvh - 2rem);overflow:auto;margin:auto}.venster{scroll-padding-top:5rem}@media(max-width:479px){.venster{width:100%;max-width:none;max-height:calc(100dvh - 1rem);margin:auto 0 0;border-radius:24px 24px 0 0;padding-bottom:env(safe-area-inset-bottom)}}
+.venster::backdrop{background:rgb(10 25 22/.5)}
+.melding{position:fixed;inset:auto 0 calc(1rem + env(safe-area-inset-bottom)) 0;margin:0 auto;border:0;width:max-content;max-width:min(calc(100vw - 2rem),36rem)}
+@media(max-width:639px) and (min-height:481px){body:has(.stapbalk) .melding{bottom:7rem}} /* niet over de knoppen */
 .mdo section+section{margin-top:2rem;padding-top:1.5rem;border-top:2px solid var(--lijn)}.mdo h2{font-weight:700;font-size:1.25rem}.mdo dt{font-weight:700;margin-top:.75rem}.mdo dd{white-space:pre-line;overflow-wrap:anywhere}.mdo ul{list-style:disc;padding-left:1.25rem}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.draai{animation:klop 1.6s ease-in-out infinite}}
 @media print{:root{color-scheme:light!important}body:has(#mdo-blad)>#app>div>*:not(dialog){display:none}.venster{position:static;max-height:none;width:auto;max-width:none;box-shadow:none;overflow:visible}.venster>div>*:not(#mdo-blad){display:none}#mdo-blad{border:0}.mdo section+section{break-before:page;border:0}}

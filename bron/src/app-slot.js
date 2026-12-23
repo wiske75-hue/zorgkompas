@@ -20,7 +20,7 @@ function WachtwoordForm({ velden, knop, icoon = 'lock', doe, extra, metBlijf, ch
       <input id=${'ww-' + id} type=${zie ? 'text' : 'password'} className=${K.veld} value=${w[id] || ''} autoComplete=${id === 'nu' ? 'current-password' : 'new-password'} autoCapitalize="none" spellCheck="false" aria-invalid=${fout?.id === id} aria-describedby=${fout?.id === id ? 'ww-fout' : hulp ? 'wh-' + id : undefined} onChange=${e => setW({ ...w, [id]: e.target.value })}/></div>`)}
     <button type="button" className=${K.stil + ' -ml-2'} aria-pressed=${zie} onClick=${() => setZie(!zie)}><${Ico} n=${zie ? 'eye-off' : 'eye'} m=${18}/>${zie ? 'Verberg wachtwoord' : 'Toon wachtwoord'}</button>${metBlijf && html`<${Blijf} aan=${blijf} zet=${setBlijf}/>`}
     <div role="alert" id="ww-fout">${fout && html`<p className="rounded-knop bg-foutzacht text-fout font-bold px-4 py-3">${fout.tekst}</p>`}</div>${extra}
-    <button className=${K.hoofd} aria-disabled=${bezig}><${Ico} n=${icoon}/>${bezig ? 'Even geduld' : knop}</button></form>`;
+    <button className=${K.hoofd} aria-disabled=${bezig}>${bezig ? html`<span className="draai" aria-hidden="true"></span>` : html`<${Ico} n=${icoon}/>`}${bezig ? 'Even geduld' : knop}</button></form>`;
 }
 
 const NIEUWVELD = [['nieuw', 'Nieuw wachtwoord', 'Minstens 10 tekens. Drie of vier losse woorden zijn sterk en goed te onthouden.'], ['nog', 'Herhaal het wachtwoord']];

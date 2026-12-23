@@ -109,6 +109,23 @@ function Keuze({ naam, legende, opties, waarde, kies, hulp }) {
 const Band = ({ kleur = 'var(--hoofdzacht)', children }) => html`<div className="band -mt-8 sm:-mt-10 pt-6 sm:pt-8 pb-7 sm:pb-9 mb-7 sm:mb-9" style=${{ '--band': kleur }}>${children}</div>`;
 /* Icoon in een gekleurd vakje */
 const Tegel = ({ n, m = 24, maat = 'w-12 h-12', kl = 'bg-hoofdzacht text-hoofd' }) => html`<span className=${`${maat} ${kl} shrink-0 rounded-[14px] grid place-items-center`}><${Ico} n=${n} m=${m}/></span>`;
+/* Leeg scherm: zegt wat hier komt en wat je kan doen */
+const Leeg = ({ icoon, titel, children, knop }) => html`<div className=${K.kaart + ' p-6 sm:p-8 max-w-2xl'}><${Tegel} n=${icoon} m=${28} maat="w-14 h-14"/><p className="kop text-xl mt-4">${titel}</p><div className="mt-1">${children}</div>${knop && html`<div className="knoppen flex flex-wrap gap-2 mt-5">${knop}</div>`}</div>`;
+/* Knop voor iets dat even kan duren: dubbel tikken telt één keer en na een ogenblik zie je dat hij bezig is */
+function DoeKnop({ doe, icoon, kl = K.tweede, children }) {
+  const [bezig, setBezig] = useState(false), slot = useRef(false), leeft = useRef(true);
+  useEffect(() => { leeft.current = true; return () => { leeft.current = false; }; }, []);
+  const tik = async () => {
+    if (slot.current) return; slot.current = true;
+    const t = setTimeout(() => leeft.current && setBezig(true), 150);
+    try { await doe(); } finally { clearTimeout(t); slot.current = false; leeft.current && setBezig(false); }
+  };
+  return html`<button type="button" className=${kl} aria-disabled=${bezig} onClick=${tik}>${bezig ? html`<span className="draai" aria-hidden="true"></span>Even geduld` : html`<${Ico} n=${icoon}/>${children}`}</button>`;
+}
+/* Keuze tussen weergaven. Op een telefoon even brede vakken onder of naast elkaar. */
+const Weergave = ({ opties, nu, kies, naast }) => html`<div className=${'mt-5 bg-kaart grid sm:inline-flex sm:flex-wrap rounded-knop border border-rand p-1 gap-1 ' + (naast ? 'grid-cols-2' : '')} role="group" aria-label="Weergave">${opties.map(([id, icoon, naam]) => html`
+  <button type="button" key=${id} aria-pressed=${nu === id} onClick=${() => kies(id)} className=${'min-h-11 px-3 sm:px-4 rounded-lg inline-flex items-center text-left gap-2 ' + (nu === id ? 'bg-hoofdzacht font-bold' : 'hover:bg-hoofdzacht')}><${Ico} n=${icoon} m=${18} c=${'text-hoofd' + (naast ? ' max-[379px]:hidden' : '')}/>${naam}</button>`)}</div>`;
+const SELECTEER = matchMedia('(pointer: coarse)').matches ? 'Hou de tekst ingedrukt en kies Kopiëren.' : 'Druk op Ctrl+C.';
 
 /* Drie ringen als kompas: het kind in de klas in de school */
 function Ringen({ niveau, kies }) {
@@ -136,7 +153,7 @@ function Venster({ titel, sluit, children, breed }) {
   }, []);
   return html`<dialog ref=${ref} aria-label=${titel} onCancel=${e => { e.preventDefault(); sluit(); }}
       className=${'venster bg-kaart text-inkt rounded-kaart shadow-venster p-0 w-[calc(100%-2rem)] ' + (breed ? 'max-w-3xl' : 'max-w-xl')}>
-    <div className="p-5 sm:p-7"><div className="flex items-start justify-between gap-4 mb-4"><h2 className=${K.h2}>${titel}</h2>
+    <div className="p-5 pt-0 sm:p-7 sm:pt-0"><div className="sticky top-0 z-10 bg-kaart -mx-5 px-5 sm:-mx-7 sm:px-7 pt-5 sm:pt-7 pb-3 mb-1 flex items-start justify-between gap-4"><h2 className=${K.h2}>${titel}</h2>
       <button type="button" className=${K.stil + ' -mt-2 shrink-0'} onClick=${sluit}><${Ico} n="x"/>Sluiten</button></div>${children}</div></dialog>`;
 }
 
@@ -241,14 +258,15 @@ function Stap2({ ui, zet, noteer, naarSituaties }) {
       ${SITUATIE[ui.sit] ? html`<p className="mt-4 rounded-knop bg-hoofdzacht pl-4 flex items-center gap-2"><${Ico} n=${SITUATIE[ui.sit].icoon} m=${18}/><span className="flex-1 py-2">Situatie: <strong>${SITUATIE[ui.sit].naam}</strong></span><button type="button" className="min-h-11 min-w-11 grid place-items-center rounded-knop hover:bg-kaart" aria-label="Situatie weghalen" onClick=${() => zet({ sit: '' })}><${Ico} n="x" m=${18}/></button></p>`
         : html`<button type="button" className=${K.stil + ' mt-3 -ml-2 text-left'} onClick=${naarSituaties}><${Ico} n="book-open" m=${18}/>Bekijk herkenbare situaties</button>`}
     </section></div>
-    <div role="alert">${fout && html`<p className="rounded-knop bg-foutzacht text-fout font-bold px-4 py-3">${fout}</p>`}</div>
     <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-      <button type="button" className=${K.tweede} onClick=${() => zet({ stap: 1 })}><${Ico} n="arrow-left"/>Vorige stap</button>
-      <button className=${K.hoofd}>Naar beeldvorming<${Ico} n="arrow-right"/></button>
-      ${(ui.tags.length > 0 || ui.tekst.trim()) && html`<button type="button" className=${K.tweede} onClick=${() => noteer({ niveau: ui.niveau, naam: ui.voorNaam, type: ui.type, bt: btVan(ui), ...doelgroepVelden(ui), rol: ui.rol, tags: ui.tags, notitie: ui.tekst.trim(), situatie: ui.beeld.waar[0] || '', uitWizard: true })}><${Ico} n="notebook-pen"/>Bewaar enkel als observatie</button>`}
       <span className="text-zacht">${meervoud(ui.tags.length, 'observatie', 'observaties')} gekozen</span>
+      ${(ui.tags.length > 0 || ui.tekst.trim()) && html`<button type="button" className=${K.tweede} onClick=${() => noteer({ niveau: ui.niveau, naam: ui.voorNaam, type: ui.type, bt: btVan(ui), ...doelgroepVelden(ui), rol: ui.rol, tags: ui.tags, notitie: ui.tekst.trim(), situatie: ui.beeld.waar[0] || '', uitWizard: true })}><${Ico} n="notebook-pen"/>Bewaar enkel als observatie</button>`}
       ${(ui.tags.length > 0 || ui.tekst) && html`<button type="button" className=${K.stil} onClick=${wis}><${Ico} n="rotate-ccw" m=${18}/>Alles wissen</button>`}
-    </div></form>`;
+    </div>
+    <div className="stapbalk"><div role="alert">${fout && html`<p className="mb-3 rounded-knop bg-foutzacht text-fout font-bold px-4 py-3">${fout}</p>`}</div><div className="flex items-center gap-3">
+      <button type="button" className=${K.tweede} onClick=${() => zet({ stap: 1 })}><${Ico} n="arrow-left"/><span className="max-[479px]:sr-only">Vorige stap</span></button>
+      <button className=${K.hoofd + ' flex-1 sm:flex-none'}>Naar beeldvorming<${Ico} n="arrow-right"/></button>
+    </div></div></form>`;
 }
 
 /* Bovenaan het advies: voor wie en waarover */
@@ -336,7 +354,7 @@ function StartVenster({ s, zet, klaar, dossiers }) {
     <form onSubmit=${start} noValidate className="space-y-5">
       <p className="flex flex-wrap items-center gap-2"><${Chip} niveau=${s.niveau}/> <strong>${INT[s.interventie].titel}</strong></p>
       <div><label className=${K.label} htmlFor="start-naam">Voor wie</label>
-        <input id="start-naam" list="namen" className=${K.veld} value=${s.naam} maxLength="80" autoComplete="off" onChange=${e => w({ naam: e.target.value })} placeholder=${s.niveau === 'kind' ? 'Bijvoorbeeld: M., derde leerjaar' : s.niveau === 'klas' ? 'Bijvoorbeeld: klas 3B' : 'Bijvoorbeeld: tweede en derde graad'}/>
+        <input id="start-naam" list="namen" className=${K.veld} value=${s.naam} maxLength="80" autoComplete="off" onChange=${e => w({ naam: e.target.value })} placeholder=${s.niveau === 'kind' ? 'M., derde leerjaar' : s.niveau === 'klas' ? 'Bijvoorbeeld: klas 3B' : 'Bijvoorbeeld: tweede en derde graad'}/>
         ${s.niveau === 'kind' && html`<p className="text-sm text-zacht mt-1">Gebruik een initiaal, geen volledige naam.</p>`}<${Bekend} naam=${s.naam} niveau=${s.niveau} dossiers=${dossiers}/></div>
       <div><label className=${K.label} htmlFor="start-doel">Wat wil je zien veranderen</label>
         <textarea id="start-doel" rows="2" className=${K.veld} value=${s.doel} maxLength="300" onChange=${e => w({ doel: e.target.value })} placeholder="Bijvoorbeeld: begint binnen twee minuten aan de taak, vier dagen op vijf."/></div>
@@ -362,15 +380,15 @@ function Trajecten({ lijst, dossiers, ui, zet, reflecteer, setReflecteer, toonMd
   const getoond = lijst.filter(t => t.status === filter).sort((a, b) => a.reflectie.localeCompare(b.reflectie));
   return html`<div><${Band}>
     <h1 className=${K.h1}>Trajecten & opvolging</h1>
-    <div className="mt-5 bg-kaart inline-flex flex-wrap rounded-knop border border-rand p-1 gap-1" role="group" aria-label="Weergave">${[['trajecten', 'route', `Interventies (${lijst.length})`], ['dossiers', 'folder-open', `Per kind, klas of school (${dossiers.length})`]].map(([id, icoon, naam]) => html`
-      <button type="button" key=${id} aria-pressed=${weergave === id} onClick=${() => setWeergave(id)} className=${'min-h-11 px-4 rounded-lg inline-flex items-center gap-2 ' + (weergave === id ? 'bg-hoofdzacht font-bold' : 'hover:bg-hoofdzacht')}><${Ico} n=${icoon} m=${18} c="text-hoofd"/>${naam}</button>`)}</div></${Band}>
+    <${Weergave} nu=${weergave} kies=${setWeergave} opties=${[['trajecten', 'route', `Interventies (${lijst.length})`], ['dossiers', 'folder-open', `Per kind, klas of school (${dossiers.length})`]]}/></${Band}>
     ${weergave === 'dossiers' ? html`<${Dossiers} ...${{ dossiers, setDossier, noteer }}/>` : html`
-    <div className="flex flex-wrap items-center justify-between gap-3 mb-6"><div className="flex flex-wrap gap-2" role="group" aria-label="Filter op status">${Object.entries(STATUS).map(([id, naam]) => html`
+    ${lijst.length > 0 && html`<div className="flex flex-wrap items-center justify-between gap-3 mb-6"><div className="flex flex-wrap gap-2" role="group" aria-label="Filter op status">${Object.entries(STATUS).map(([id, naam]) => html`
       <button type="button" key=${id} aria-pressed=${filter === id} onClick=${() => { setFilter(id); setAantal(12); }} className=${'min-h-11 px-4 rounded-tag border ' + (filter === id ? 'bg-hoofdzacht border-hoofd font-bold' : 'border-lijn hover:bg-hoofdzacht')}>${naam} (${lijst.filter(t => t.status === id).length})</button>`)}</div>
-      ${lijst.length > 0 && html`<button type="button" className=${K.tweede} onClick=${() => toonMdo(getoond.length ? getoond.map(t => t.id) : lijst.map(t => t.id))}><${Ico} n="file-text"/>Overzicht voor MDO</button>`}</div>
-    ${!getoond.length && html`<div className=${K.kaart + ' p-8 max-w-2xl'}><p className="text-lg font-bold">${filter === 'actief' ? 'Er loopt nu geen interventie.' : filter === 'geborgd' ? 'Nog niets geborgd.' : 'Nog niets vervangen.'}</p>
-      <p className="mt-1 mb-4">${filter === 'actief' ? 'Begin met een observatie en start een van de voorstellen.' : filter === 'geborgd' ? 'Een traject komt hier na een reflectie met goed resultaat.' : 'Een traject komt hier als je voor een alternatief kiest.'}</p>
-      ${filter === 'actief' && html`<button type="button" className=${K.hoofd} onClick=${naarNieuw}><${Ico} n="plus"/>Nieuwe hulpvraag</button>`}</div>`}
+      <button type="button" className=${K.tweede} onClick=${() => toonMdo(getoond.length ? getoond.map(t => t.id) : lijst.map(t => t.id))}><${Ico} n="file-text"/>Overzicht voor MDO</button></div>`}
+    ${!getoond.length && (filter === 'actief' ? html`<${Leeg} icoon="route" titel=${lijst.length ? 'Er loopt nu geen interventie' : 'Hier volg je je interventies op'} knop=${html`<button type="button" className=${K.hoofd} onClick=${naarNieuw}><${Ico} n="plus"/>Nieuwe hulpvraag</button>`}>
+      ${lijst.length ? html`<p>Begin met een observatie en start een van de voorstellen.</p>` : html`<ol className="list-decimal pl-5 mt-2 space-y-1 marker:text-hoofd marker:font-bold"><li>Beschrijf wat je ziet.</li><li>Start een voorstel dat past.</li><li>Kijk na een paar weken of het werkt.</li></ol>${!dossiers.length && html`<p className="mt-3 text-sm text-zacht">Had je al notities op een ander toestel? Zet hieronder je back-up terug.</p>`}`}</${Leeg}>`
+      : filter === 'geborgd' ? html`<${Leeg} icoon="shield-check" titel="Nog niets geborgd"><p>Een traject komt hier na een reflectie met goed resultaat.</p></${Leeg}>`
+      : html`<${Leeg} icoon="arrow-right-left" titel="Nog niets vervangen"><p>Een traject komt hier als je voor een alternatief kiest.</p></${Leeg}>`)}
     <div className="grid lg:grid-cols-2 gap-5 items-start">${getoond.slice(0, aantal).map(kaart)}</div><${Meer} aantal=${aantal} van=${getoond.length} zet=${setAantal}/>`}
     ${backup}</div>`;
 }
@@ -387,7 +405,7 @@ function TrajectKaart({ t, reflecteer, toonMdo, exporteer, verwijder, bewaar, na
     <div className="px-5 sm:px-7 pb-5 sm:pb-6 pt-1">
     <p className="mt-3 break-words"><strong>Doel:</strong> ${t.doel}</p>
     <p className=${'mt-3 ' + (aan && t.status === 'actief' ? 'rounded-knop bg-letopzacht text-letop font-bold px-3 py-2' : 'text-zacht') + ' flex items-center gap-2'}><${Ico} n="calendar-days" m=${18}/>${t.status === 'actief' ? wanneer(t) : `${STATUS[t.status]}. Gestart op ${datum(t.start)}.`}</p>
-    <div className="flex flex-wrap gap-2 mt-5">${t.status === 'actief'
+    <div className="knoppen flex flex-wrap gap-2 mt-5">${t.status === 'actief'
       ? html`<button type="button" className=${K.hoofd} onClick=${reflecteer}><${Ico} n="refresh-cw"/>Reflecteer & stuur bij</button>`
       : html`<button type="button" className=${K.tweede} onClick=${() => bewaar({ ...t, status: 'actief', reflectie: plusDagen(28) }, `${t.naam} is weer actief`)}><${Ico} n="rotate-ccw"/>Weer actief maken</button>`}
       <button type="button" className=${K.tweede} onClick=${() => exporteer(t)}><${Ico} n="clipboard-copy"/>Exporteer MDO-samenvatting</button>
@@ -513,7 +531,7 @@ function Mdo({ bladen, tekst, sluit, meld }) {
     try { await navigator.clipboard.writeText(tekst); meld('Overzicht gekopieerd'); }
     catch {
       const s = getSelection(), r = document.createRange(); r.selectNodeContents(blad.current); s.removeAllRanges(); s.addRange(r);
-      meld('Kopiëren is hier geblokkeerd. De tekst is geselecteerd: druk op Ctrl+C.');
+      meld('Kopiëren is hier geblokkeerd. De tekst is al geselecteerd. ' + SELECTEER);
     }
   };
   const printversie = async () => {
@@ -523,7 +541,7 @@ function Mdo({ bladen, tekst, sluit, meld }) {
   };
   return html`<${Venster} titel="Overzicht voor MDO" sluit=${sluit} breed>
     <div className="flex flex-wrap gap-2 mb-3"><button type="button" className=${K.hoofd} onClick=${kopieer}><${Ico} n="clipboard-copy"/>Kopieer overzicht</button>
-      ${inArtifact ? dl && html`<button type="button" className=${K.tweede} onClick=${printversie}><${Ico} n="printer"/>Printversie opslaan</button>`
+      ${inArtifact ? dl && html`<${DoeKnop} doe=${printversie} icoon="printer">Printversie opslaan</${DoeKnop}>`
         : html`<button type="button" className=${K.tweede} onClick=${() => print()}><${Ico} n="printer"/>Afdrukken</button>`}</div>
     <p className="text-sm text-zacht mb-5">${inArtifact ? (dl ? 'Open de opgeslagen printversie in je browser om ze af te drukken.' : 'Plak de tekst in Word of een mail om af te drukken.') : ''} Kijk na of er geen volledige namen in staan.</p>
     <div ref=${blad} id="mdo-blad" className="mdo border border-lijn rounded-knop p-4 sm:p-6">${bladen.map(t => html`<section key=${t.id}><h2>${t.naam}</h2><dl>${t.velden.map(([k, v]) => html`<div key=${k}><dt>${k}</dt>
@@ -531,30 +549,38 @@ function Mdo({ bladen, tekst, sluit, meld }) {
 }
 
 /* ---------- Back-up ---------- */
+async function geefBestand(naam, data, dl) {
+  if (dl) return dl.save({ filename: naam, data });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' })); a.download = naam; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+const backupNaam = () => `zorgkompas-backup-${vandaag()}.json`;
 function Backup({ meld }) {
+  const [fout, setFout] = useState(''), [leest, setLeest] = useState(false);
   const [inArtifact, dl] = useDownloads(), [items, setItems] = useState(null), [dicht, setDicht] = useState(null), veilig = Opslag.beveiligd(), bezig = useRef(false);
   const bewaar = async () => {
-    const naam = `zorgkompas-backup-${vandaag()}.json`, veiligNu = veilig;
+    const veiligNu = veilig;
     try {
-      const data = await Opslag.backup();
-      if (dl) await dl.save({ filename: naam, data });
-      else { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' })); a.download = naam; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
+      await geefBestand(backupNaam(), await Opslag.backup(), dl);
       meld(veiligNu ? 'Back-up aangeboden, versleuteld met je wachtwoord.' : 'Back-up aangeboden. Bewaar het bestand op een beveiligde plek, niet enkel op dit toestel.');
-    } catch (e) { meld(e?.code === 'declined' ? 'Back-up niet opgeslagen' : 'Een back-up opslaan lukt hier niet.'); }
+    } catch (e) { meld(e?.code === 'declined' ? 'Back-up niet opgeslagen' : 'De back-up opslaan lukt hier niet. Probeer het in een andere browser.'); }
   };
   const kies = async e => {
     const best = e.target.files[0]; e.target.value = '';
     if (!best) return;
-    let tekst = ''; try { bezig.current = false; tekst = await best.text(); setItems(await Opslag.leesBackup(tekst)); } catch (e) { if (e.code === 'vraag') setDicht(tekst); else meld('Dit is geen leesbare back-up van ZorgKompas. Kies een ander bestand.'); }
+    let tekst = ''; setFout(''); const t = setTimeout(() => setLeest(true), 150);
+    try { bezig.current = false; tekst = await best.text(); setItems(await Opslag.leesBackup(tekst)); }
+    catch (e) { if (e.code === 'vraag') setDicht(tekst); else setFout((best.size ? 'Dit is geen leesbare back-up van ZorgKompas.' : 'Dit bestand is leeg.') + ' Er is niets gewijzigd. Kies een bestand met een naam die begint met zorgkompas-backup.'); }
+    clearTimeout(t); setLeest(false);
   };
-  const zetTerug = async vervangen => { if (bezig.current) return; bezig.current = true; const r = Opslag.zetTerug(items, vervangen); setItems(null); meld(await r.gelukt ? 'Back-up teruggezet' : 'Back-up ingelezen, maar nog niet opgeslagen', r.terug); };
+  const zetTerug = async vervangen => { if (bezig.current) return; bezig.current = true; const r = Opslag.zetTerug(items, vervangen), ok = await r.gelukt; setItems(null); meld(ok ? 'Back-up teruggezet' : 'Back-up ingelezen, maar nog niet opgeslagen. We proberen het opnieuw.', r.terug); };
   return html`<section className="mt-12 pt-6 border-t border-lijn max-w-3xl"><h2 className="font-bold text-lg">Back-up</h2>
     <p className="text-zacht mt-1 mb-3">Je trajecten en observaties staan enkel in deze browser. Collega’s zien ze niet, en wie de browsergegevens wist, is ze kwijt.${veilig ? ' Een back-up is versleuteld met je wachtwoord van dat moment.' : ' Een back-up zonder wachtwoord kan iedereen lezen die het bestand heeft.'}</p>
-    <div className="flex flex-wrap gap-2">${(dl || !inArtifact) && html`<button type="button" className=${K.tweede} onClick=${bewaar}><${Ico} n="download"/>Back-up opslaan</button>`}
-      <label className=${K.tweede + ' cursor-pointer bestand'}><${Ico} n="upload"/>Back-up terugzetten<input id="backup-bestand" type="file" accept=".json,application/json" className="sr-only" onChange=${kies}/></label></div>
+    <div className="knoppen flex flex-wrap gap-2">${(dl || !inArtifact) && html`<${DoeKnop} doe=${bewaar} icoon="download">Back-up opslaan</${DoeKnop}>`}
+      <label className=${K.tweede + ' cursor-pointer bestand'}>${leest ? html`<span className="draai" aria-hidden="true"></span>` : html`<${Ico} n="upload"/>`}<span>${leest ? 'Bestand wordt gelezen' : 'Back-up terugzetten'}</span><input id="backup-bestand" type="file" accept=".json,application/json" className="sr-only" onChange=${kies}/></label></div>
+    <div role="alert" id="backup-fout">${fout && html`<p className="mt-3 rounded-knop bg-foutzacht text-fout px-4 py-3">${fout}</p>`}</div>
     ${dicht && html`<${Venster} titel="Beveiligde back-up" sluit=${() => setDicht(null)}><${WachtwoordForm} velden=${[['nu', 'Wachtwoord van deze back-up']]} knop="Openen" doe=${async ({ nu }) => { const l = await Opslag.leesBackup(dicht, nu); setDicht(null); setItems(l); }}/></${Venster}>`}
     ${items && html`<${Venster} titel="Back-up terugzetten" sluit=${() => setItems(null)}><p className="mb-5">Deze back-up bevat ${meervoud(items.filter(i => !i.verwijderd && i.data.soort !== 'observatie').length, 'traject', 'trajecten')} en ${meervoud(items.filter(i => !i.verwijderd && i.data.soort === 'observatie').length, 'observatie', 'observaties')}. Samenvoegen behoudt wat hier al staat en neemt telkens de laatste wijziging. Vervangen verwijdert wat niet in de back-up zit.</p>${!veilig && Slot.kan() && html`<p className="mb-5 rounded-knop bg-letopzacht text-letop px-4 py-3">Op dit toestel is nog geen wachtwoord ingesteld. Wat je terugzet, staat hier dus leesbaar.</p>`}
-      <div className="flex flex-wrap gap-2"><button type="button" className=${K.hoofd} onClick=${() => zetTerug(false)}>Samenvoegen</button><button type="button" className=${K.tweede} onClick=${() => zetTerug(true)}>Alles vervangen</button></div></${Venster}>`}</section>`;
+      <div className="knoppen flex flex-wrap gap-2"><${DoeKnop} doe=${() => zetTerug(false)} kl=${K.hoofd} icoon="check">Samenvoegen</${DoeKnop}><${DoeKnop} doe=${() => zetTerug(true)} icoon="arrow-right-left">Alles vervangen</${DoeKnop}></div></${Venster}>`}</section>`;
 }
 
 /* ---------- App ---------- */
@@ -567,7 +593,7 @@ function App({ begin, vergrendel }) {
   const [melding, setMelding] = useState(() => begin?.melding || null), [slotVenster, setSlotVenster] = useState('');
   const [doel, setDoel] = useState(null), [zoek, setZoek] = useState(''), [kennis, setKennis] = useState('kaders');
   const [weergave, setWeergave] = useState('trajecten'), [dossier, setDossierRuw] = useState(null);
-  useSyncExternalStore(Opslag.volg, Opslag.foto);
+  useSyncExternalStore(Opslag.volg, Opslag.foto); const offline = useSyncExternalStore(volgNet, () => !navigator.onLine);
   const status = Opslag.status(), foto = Opslag.foto(), [lijst, waarnemingen] = useMemo(() => [Opslag.lijst(), Opslag.observaties()], [foto]);
   const dossiers = useMemo(() => maakDossiers(lijst, waarnemingen), [lijst, waarnemingen]);
   // een ander niveau kiezen betekent ook: niet meer voor dezelfde naam
@@ -582,7 +608,7 @@ function App({ begin, vergrendel }) {
     addEventListener('click', f, true); return () => removeEventListener('click', f, true);
   }, []);
   useEffect(() => { const f = () => { setTab(naamUitHash()); }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []);
-  useEffect(() => { if (!melding) return; const t = setTimeout(() => setMelding(null), melding.terug ? 9000 : 5000); return () => clearTimeout(t); }, [melding]);
+  useEffect(() => { if (!melding) return; const t = setTimeout(() => setMelding(null), Math.max(melding.terug ? 9000 : 5000, melding.tekst.length * 90)); return () => clearTimeout(t); }, [melding]);
   useEffect(() => { if (status !== 'fout') return; const t = setInterval(() => Opslag.opnieuw(), 5000); return () => clearInterval(t); }, [status]);
 
   const sluitAf = async () => { if (!await vergrendel(true)) meld('Nog niet alles is opgeslagen. We proberen het opnieuw.'); };
@@ -641,26 +667,27 @@ function App({ begin, vergrendel }) {
   };
   const exporteerDossier = async d => {
     try { await navigator.clipboard.writeText(dossierTekst(d)); meld('MDO-samenvatting gekopieerd. Plak ze in het leerlingvolgsysteem.'); }
-    catch { setMdo({ dossier: d.sleutel }); meld('Kopiëren is hier geblokkeerd. Selecteer de tekst in dit overzicht.'); }
+    catch { setMdo({ dossier: d.sleutel }); meld('Kopiëren is hier geblokkeerd. Selecteer de tekst in dit overzicht. ' + SELECTEER); }
   };
   const aanDeBeurt = lijst.filter(t => t.status === 'actief' && dagenTot(t.reflectie) <= 0).length;
   const exporteer = async t => {
     try { await navigator.clipboard.writeText(mdoTekst([t])); meld('MDO-samenvatting gekopieerd. Plak ze in het leerlingvolgsysteem.'); }
-    catch { setMdo([t.id]); meld('Kopiëren is hier geblokkeerd. Selecteer de tekst in dit overzicht.'); }
+    catch { setMdo([t.id]); meld('Kopiëren is hier geblokkeerd. Selecteer de tekst in dit overzicht. ' + SELECTEER); }
   };
   const mdoDossier = mdo?.dossier && dossiers.find(d => d.sleutel === mdo.dossier), mdoLijst = Array.isArray(mdo) ? lijst.filter(t => mdo.includes(t.id)) : [];
   const bladen = mdoDossier ? [{ id: mdoDossier.sleutel, naam: mdoDossier.naam, velden: dossierVelden(mdoDossier) }] : mdoLijst.map(t => ({ id: t.id, naam: t.naam, velden: mdoVelden(t) }));
 
   return html`<div className="min-h-full">
     <header className="balk sticky top-0 z-10 bg-balk text-white"><div className="mx-auto max-w-6xl px-4 sm:px-6 flex flex-wrap items-center gap-x-8 sm:min-h-[4.5rem]">
-      <div className="flex items-center gap-3 py-2"><${Merk}/><span className="kop leading-tight"><span className="text-lg sm:text-xl">ZorgKompas</span> <span className="block text-sm font-normal">Lager Onderwijs</span></span></div>
+      <div className="flex items-center gap-3 h-14"><${Merk}/><span className="kop leading-tight"><span className="text-lg sm:text-xl">ZorgKompas</span> <span className="block text-sm font-normal">Lager Onderwijs</span></span></div>
       ${Opslag.beveiligd() && html`<button type="button" className="ml-auto md:order-last md:-ml-4 min-h-11 px-3 rounded-knop inline-flex items-center gap-2 hover:bg-white/15" onClick=${sluitAf}><${Ico} n="lock" m=${18}/><span className="max-[400px]:sr-only">Vergrendel</span></button>`}<nav aria-label="Hoofdnavigatie" className="w-full md:w-auto md:ml-auto"><ul className="grid grid-cols-[1fr_auto_1fr] md:flex gap-1 pb-2 md:pb-0">${Object.entries(TABS).map(([id, [lang, kort]]) => html`<li key=${id}>
         <a href=${'#' + id} aria-current=${tab === id ? 'page' : undefined} onClick=${e => { e.preventDefault(); if (id === 'trajecten') { setReflecteer(null); setDossier(null); } id === 'kennisbank' && setDoel(null); ga(id); }}
           className=${'flex items-center justify-center gap-1.5 min-h-11 px-2 sm:px-4 rounded-knop text-center ' + (tab === id ? 'bg-white text-balk font-bold' : 'text-white hover:bg-white/15')}>
           <${Ico} n=${TABICOON[id]} m=${18} c="hidden sm:block"/><span className="hidden sm:inline">${lang}</span><span className="sm:hidden">${kort}</span>${id === 'trajecten' && aanDeBeurt > 0 && html`<span className="rounded-full bg-letopvol text-black text-sm font-bold min-w-6 h-6 px-1.5 grid place-items-center" aria-label=${meervoud(aanDeBeurt, 'reflectie', 'reflecties') + ' aan de beurt'}>${aanDeBeurt}</span>`}</a></li>`)}</ul></nav></div></header>
     <main className="mx-auto max-w-6xl px-4 sm:px-6 py-8 sm:py-10">
+      ${offline && html`<p role="status" className="mb-6 rounded-knop bg-hoofdzacht px-4 py-3">Je bent offline. ZorgKompas werkt gewoon verder, enkel links naar andere websites openen niet.</p>`}
       ${status === 'geen' && html`<p role="alert" className="mb-6 rounded-knop bg-letopzacht text-letop font-bold px-4 py-3">Deze browser laat niet toe om gegevens te bewaren. Wat je invult, verdwijnt als je de pagina sluit.</p>`}
-      ${status === 'fout' && html`<div role="alert" className="mb-6 rounded-knop bg-foutzacht text-fout px-4 py-3 flex flex-wrap items-center gap-3"><strong>Je laatste wijziging is nog niet opgeslagen. Laat deze pagina open of maak een back-up.</strong><button type="button" className=${K.tweede} onClick=${async () => { if (await Opslag.opnieuw()) meld('Alles is opgeslagen'); }}>Opnieuw proberen</button></div>`}
+      ${status === 'fout' && html`<div role="alert" className="mb-6 rounded-knop bg-foutzacht text-fout px-4 py-3 flex flex-wrap items-center gap-3"><strong>Je laatste wijziging is nog niet opgeslagen. Laat deze pagina open of maak een back-up.</strong><${DoeKnop} icoon="refresh-cw" doe=${async () => meld(await Opslag.opnieuw() ? 'Alles is opgeslagen' : 'Het lukt nog niet. Maak plaats vrij op je toestel of sla een back-up op.')}>Opnieuw proberen</${DoeKnop}></div>`}
       ${Opslag.onleesbaar() > 0 && html`<p role="alert" className="mb-6 rounded-knop bg-letopzacht text-letop px-4 py-3">${meervoud(Opslag.onleesbaar(), 'traject kan', 'trajecten kunnen')} niet gelezen worden. Er is niets overschreven. Zet een back-up terug als je er een hebt.</p>`}
       ${tab === 'trajecten' && status !== 'geen' && Slot.kan() && !Opslag.beveiligd() && [lijst, waarnemingen].some(l => l.some(x => !x.voorbeeld)) && html`<div className="mb-6 rounded-knop bg-letopzacht text-letop px-4 py-3 flex flex-wrap items-center gap-3"><strong className="flex-1 basis-60">Je notities zijn nog niet beveiligd met een wachtwoord.</strong><button type="button" className=${K.tweede} onClick=${() => setSlotVenster('nieuw')}><${Ico} n="lock" m=${18}/>Wachtwoord instellen</button></div>`}
       ${tab === 'observatie' && html`<${Observatie} ...${{ ui, zet, naarKader, naarBron, naarSituaties, noteer }}/>`}
@@ -676,6 +703,21 @@ function App({ begin, vergrendel }) {
     <${Melding} melding=${melding} sluit=${() => setMelding(null)}/>
   </div>`;
 }
+
+/* Als de app vastloopt: rustig zeggen wat er is, en altijd een weg naar de notities */
+function Noodscherm() {
+  const [fout, setFout] = useState(''), [inArtifact, dl] = useDownloads();
+  const bewaar = async () => { setFout(''); try { await geefBestand(backupNaam(), await Opslag.backup(), dl); } catch { setFout('De back-up opslaan lukt nu niet. Herlaad de app en probeer het daarna opnieuw.'); } };
+  return html`<main className="mx-auto max-w-xl px-4 py-10"><div role="alert"><${Leeg} icoon="triangle-alert" titel="Er ging iets mis" knop=${html`<button type="button" className=${K.hoofd} onClick=${() => location.reload()}><${Ico} n="refresh-cw"/>Herlaad de app</button>${(dl || !inArtifact) && html`<${DoeKnop} doe=${bewaar} icoon="download">Back-up opslaan</${DoeKnop}>`}`}>
+    <p>Het ligt niet aan jou. Wat je bewaarde, is niet gewist.</p></${Leeg}>${fout && html`<p className="mt-3 rounded-knop bg-foutzacht text-fout px-4 py-3">${fout}</p>`}</div>
+    <details className="mt-6"><summary className="min-h-11 flex items-center cursor-pointer text-hoofd font-bold underline underline-offset-4">Blijft dit terugkomen?</summary><p className="mb-3">Maak dan het invulformulier leeg. Je trajecten en observaties blijven staan.</p><button type="button" className=${K.tweede} onClick=${() => { Opslag.zetUi(LEEG); setTimeout(() => location.reload(), 300); }}><${Ico} n="rotate-ccw"/>Begin met een leeg formulier</button></details></main>`;
+}
+class Vangnet extends React.Component {
+  constructor(p) { super(p); this.state = { stuk: false }; }
+  static getDerivedStateFromError() { return { stuk: true }; }
+  render() { return this.state.stuk ? html`<${Noodscherm}/>` : this.props.children; }
+}
+const volgNet = f => { addEventListener('online', f); addEventListener('offline', f); return () => { removeEventListener('online', f); removeEventListener('offline', f); }; };
 
 /* Popover, zodat de melding ook boven een open venster zichtbaar is */
 function Melding({ melding, sluit }) {

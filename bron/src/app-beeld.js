@@ -40,8 +40,8 @@ function StapBeeld({ ui, zet, tags }) {
         <${Vakje} id="nodig" legende="Wat heb jij nodig om dit te doen?" opties=${naam0(NODIG)} waarde=${b.nodig} kies=${nodig => w({ nodig })}/>`)}
     </div>
     <div role="alert">${vraag && html`<div ref=${melding} tabIndex="-1" className="rounded-knop bg-letopzacht text-letop px-4 py-3 max-w-3xl"><p className="font-bold">Nog leeg: ${opsomming(stand.mist)}.</p><p>Zonder die vakjes blijft het advies algemener. Vul ze aan, of ga toch verder.</p></div>`}</div>
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-2"><button type="button" className=${K.tweede} onClick=${() => zet({ stap: 2 })}><${Ico} n="arrow-left"/>Vorige stap</button>
-      <button className=${K.hoofd}><${Ico} n="lightbulb"/>${vraag ? 'Toch verder naar advies' : 'Genereer onderbouwde aanpassingen'}</button></div></form>`;
+    <div className="stapbalk flex items-center gap-3"><button type="button" className=${K.tweede} onClick=${() => zet({ stap: 2 })}><${Ico} n="arrow-left"/><span className="max-[479px]:sr-only">Vorige stap</span></button>
+      <button className=${K.hoofd + ' flex-1 sm:flex-none'}><${Ico} n="lightbulb" c="max-[479px]:hidden"/>${vraag ? 'Toch verder naar advies' : 'Genereer onderbouwde aanpassingen'}</button></div></form>`;
 }
 
 /* Bovenaan het advies: wat uit de vakjes blijkt */
@@ -94,7 +94,7 @@ function Situaties({ gebruik, naarKader }) {
   return html`<div><div className="grid sm:grid-cols-2 gap-4 max-w-3xl"><div><label className=${K.label} htmlFor="sitzoek">Zoek een situatie</label><input id="sitzoek" type="search" className=${K.veld} value=${zoek} onChange=${e => setZoek(e.target.value)} placeholder="Bijvoorbeeld: refter"/></div>
       <div><label className=${K.label} htmlFor="sitniveau">Niveau</label><select id="sitniveau" className=${K.veld} value=${niv} onChange=${e => setNiv(e.target.value)}><option value="">Alle niveaus</option>${Object.entries(NIVEAUS).map(([id, n]) => html`<option key=${id} value=${id}>${n.naam}</option>`)}</select></div></div>
     <p className="text-sm text-zacht mt-3 mb-4" aria-live="polite">${l.length} van ${SITUATIES_LIJST.length} situaties</p>
-    ${!l.length && html`<div className=${K.kaart + ' p-6 max-w-xl'}><p className="mb-3">Geen situatie gevonden. Beschrijf ze zelf bij Observatie & advies, of probeer een korter woord.</p><button type="button" className=${K.tweede} onClick=${() => { setZoek(''); setNiv(''); }}>Toon alles</button></div>`}
+    ${!l.length && html`<${Leeg} icoon="search" titel="Geen situatie gevonden" knop=${html`<button type="button" className=${K.tweede} onClick=${() => { setZoek(''); setNiv(''); }}>Toon alles</button>`}><p>Beschrijf ze zelf bij Observatie & advies, of probeer een korter woord.</p></${Leeg}>`}
     <div className="space-y-4">${l.map(s => html`<details key=${s.id} name="situatie" className=${K.kaart + ' voorstel'}>
       <summary className="p-5 sm:p-6 cursor-pointer flex gap-4 items-start justify-between rounded-kaart"><span className="hidden sm:block"><${Tegel} n=${s.icoon} kl=${KLEURGROEP[groepVan(TAG[s.tags[0]].domein)]}/></span><span className="flex-1"><span className="kop text-lg block">${s.naam}</span><span className="block mt-1">${s.zin}</span><span className="flex flex-wrap gap-2 mt-2">${s.niv.map(n => html`<${Chip} key=${n} niveau=${n}/>`)}</span></span>
         <span className="pijl shrink-0 mt-1 text-hoofd" aria-hidden="true"><${Ico} n="chevron-down" m=${24}/></span></summary>

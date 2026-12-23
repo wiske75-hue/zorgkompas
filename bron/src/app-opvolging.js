@@ -17,7 +17,7 @@ function TagKiezer({ tags, kies, domein, zetDomein }) {
       <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-3 mt-5" role="group" aria-label="Onderwerp">${Object.entries(GROEPEN).map(([id, g]) => html`<button type="button" key=${id} aria-pressed=${groep === id} onClick=${() => zetDomein(g.d[0])}
         className=${'min-h-11 p-2.5 rounded-[16px] text-left flex justify-between items-center gap-2 border-2 ' + (groep === id ? 'border-hoofd font-bold' : 'border-lijn hover:border-rand')}><span className="flex items-center gap-3"><${Tegel} n=${g.icoon} kl=${KLEURGROEP[id]}/>${g.naam}</span>${bol(tel(g.d))}</button>`)}</div>
       <div className="flex flex-wrap gap-x-5 gap-y-0 mt-4 border-b border-lijn" role="group" aria-label="Domein">${GROEPEN[groep].d.map(d => html`<button type="button" key=${d} aria-pressed=${domein === d} onClick=${() => zetDomein(d)}
-        className=${'min-h-11 text-left inline-flex items-center gap-2 border-b-[3px] -mb-px ' + (domein === d ? 'border-hoofd font-bold' : 'border-transparent text-zacht hover:text-inkt')}>${DOMEINEN[d].naam}${bol(tel([d]))}</button>`)}</div>
+        className=${'min-h-11 min-w-11 text-left inline-flex items-center gap-2 border-b-[3px] -mb-px ' + (domein === d ? 'border-hoofd font-bold' : 'border-transparent text-zacht hover:text-inkt')}>${DOMEINEN[d].naam}${bol(tel([d]))}</button>`)}</div>
       <div className="flex flex-wrap gap-2 mt-4" role="group" aria-label=${'Observaties bij ' + DOMEINEN[domein].naam}>${Object.keys(DOMEINEN[domein].tags).map(knop)}</div></div>`}
   </div>`;
 }
@@ -75,8 +75,9 @@ function Dossiers({ dossiers, setDossier, noteer }) {
   const [zoek, setZoek] = useState('');
   const naam = plat(zoek), lijst = dossiers.filter(d => plat(d.naam).includes(naam));
   const nieuw = html`<button type="button" className=${K.hoofd} onClick=${() => noteer({})}><${Ico} n="plus"/>Observatie toevoegen</button>`;
-  if (!dossiers.length) return html`<div className=${K.kaart + ' p-8 max-w-2xl'}><p className="text-lg font-bold">Er is nog niets bewaard.</p><p className="mt-1 mb-4">Noteer een eerste observatie. Bij de volgende zie je hier wat terugkomt en wat verandert.</p>${nieuw}</div>`;
+  if (!dossiers.length) return html`<${Leeg} icoon="folder-open" titel="Er is nog niets bewaard" knop=${nieuw}><p>Noteer een eerste observatie. Bij de volgende zie je hier wat terugkomt en wat verandert.</p></${Leeg}>`;
   return html`<div><div className="flex flex-wrap items-end justify-between gap-4 mb-6">${dossiers.length > 5 ? html`<div className="w-full max-w-sm"><label className=${K.label} htmlFor="dossierzoek">Zoek op naam</label><input id="dossierzoek" type="search" className=${K.veld} value=${zoek} onChange=${e => setZoek(e.target.value)}/><p className="text-sm text-zacht mt-1" aria-live="polite">${lijst.length} van ${dossiers.length}</p></div>` : html`<p className="text-zacht max-w-[50ch]">Alles over hetzelfde kind of dezelfde klas staat samen, op naam.</p>`}${nieuw}</div>
+    ${!lijst.length && html`<${Leeg} icoon="search" titel="Niemand gevonden" knop=${html`<button type="button" className=${K.tweede} onClick=${() => setZoek('')}>Zoekopdracht wissen</button>`}><p>Kijk de naam na of probeer een stukje ervan.</p></${Leeg}>`}
     <ul className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">${lijst.map(d => { const top = d.terug.find(r => r.gezien > 1); return html`<li key=${d.sleutel}><button type="button" onClick=${() => setDossier(d.sleutel)} className=${K.kaart + ' w-full h-full p-5 text-left hover:border-hoofd flex flex-col items-start'}>
       <span className="flex items-center gap-3"><${Tegel} n=${NIVICOON[d.niveau]} kl=${KLEUR[d.niveau].chip}/><span className="text-sm">${NIVEAUS[d.niveau].naam}${typeNaam(d) && ', ' + typeNaam(d)}</span></span><span className="kop text-lg mt-3 break-words max-w-full">${d.naam}</span><span className="mt-1">${telling(d)}</span>
       <span className="text-sm text-zacht mt-2">${top ? `Vaakst gezien: ${TAG[top.tag].naam.toLowerCase()}, ${top.gezien} keer.` : `Laatst bijgewerkt op ${datum(d.laatst)}.`}</span></button></li>`; })}</ul></div>`;
@@ -122,27 +123,28 @@ function Tijdlijn({ d, noteer, verwijderObs }) {
 }
 
 function DossierPagina({ d, dossiers, zet, noteer, kaart, setDossier, verwijderObs, verwijderDossier, hernoem, zoekAanpak, exporteerDossier, toonDossier }) {
-  const kop = useRef(), [naam, setNaam] = useState(null);
+  const kop = useRef(), [naam, setNaam] = useState(null), [leegNaam, setLeegNaam] = useState(false);
   useEffect(() => { kop.current.focus({ preventScroll: true }); }, []);
   const lopend = d.trajecten.filter(t => t.status === 'actief'), rest = d.trajecten.filter(t => t.status !== 'actief');
   const botst = naam !== null && naam.trim() && dossiers.find(x => x.sleutel !== d.sleutel && x.sleutel === sleutelVan({ niveau: d.niveau, naam }));
   return html`<div><${Band} kleur=${KLEUR[d.niveau].zacht}><button type="button" className=${K.stil + ' mb-3 -ml-2'} onClick=${() => setDossier(null)}><${Ico} n="arrow-left"/>Terug naar het overzicht</button>
     <p className="flex flex-wrap items-center gap-x-3"><strong>${NIVEAUS[d.niveau].naam}</strong>${typeContext(d) && html`<span>${zin(typeContext(d)).slice(0, -1)}</span>`}<span>${telling(d)}</span></p>
     <h1 ref=${kop} tabIndex="-1" className=${K.h1 + ' outline-none break-words mt-2'}>${d.naam}</h1>
-    <div className="flex flex-wrap gap-2 mt-5"><button type="button" className=${K.hoofd} onClick=${() => noteer({ naam: d.naam, niveau: d.niveau, type: d.type, bt: d.bt, ass: d.ass, lft: d.lft, ontw: d.ontw, vast: true })}><${Ico} n="plus"/>Observatie toevoegen</button>
+    <div className="knoppen flex flex-wrap gap-2 mt-5"><button type="button" className=${K.hoofd} onClick=${() => noteer({ naam: d.naam, niveau: d.niveau, type: d.type, bt: d.bt, ass: d.ass, lft: d.lft, ontw: d.ontw, vast: true })}><${Ico} n="plus"/>Observatie toevoegen</button>
       <button type="button" className=${K.tweede} onClick=${() => zoekAanpak(d)}><${Ico} n="lightbulb"/>Zoek een aanpak</button>
       <button type="button" className=${K.tweede} onClick=${() => exporteerDossier(d)}><${Ico} n="clipboard-copy"/>Exporteer MDO-samenvatting</button></div></${Band}>
     <div className="space-y-10"><${WatKomtTerug} d=${d}/>
+      ${!lopend.length && html`<section><h2 className=${K.h2}>Lopende interventies</h2><p className="mt-1 text-zacht">Er loopt nu niets. Tik bovenaan op Zoek een aanpak voor een voorstel dat bij deze observaties past.</p></section>`}
       ${lopend.length > 0 && html`<section><h2 className=${K.h2 + ' mb-4'}>Lopende interventies</h2><div className="grid lg:grid-cols-2 gap-5 items-start">${lopend.map(kaart)}</div></section>`}
       <${Tijdlijn} ...${{ d, noteer, verwijderObs }}/>
       ${rest.length > 0 && html`<details><summary className="min-h-11 flex items-center cursor-pointer text-hoofd font-bold underline underline-offset-4">Vroegere interventies (${rest.length})</summary><div className="grid lg:grid-cols-2 gap-5 items-start mt-3">${rest.map(kaart)}</div></details>`}</div>
     <div className="flex flex-wrap gap-2 mt-10 pt-5 border-t border-lijn"><button type="button" className=${K.stil} onClick=${() => toonDossier(d)}><${Ico} n="file-text"/>Overzicht voor MDO</button>
-      <button type="button" className=${K.stil} onClick=${() => setNaam(d.naam)}><${Ico} n="pencil-line"/>Naam aanpassen</button>
+      <button type="button" className=${K.stil} onClick=${() => { setLeegNaam(false); setNaam(d.naam); }}><${Ico} n="pencil-line"/>Naam aanpassen</button>
       <button type="button" className=${K.stil + ' !text-fout'} onClick=${() => verwijderDossier(d)}><${Ico} n="trash-2"/>Alles van ${d.niveau === 'kind' ? 'dit kind' : d.niveau === 'klas' ? 'deze klas' : 'deze school'} verwijderen</button></div>
-    ${naam !== null && html`<${Venster} titel="Naam aanpassen" sluit=${() => setNaam(null)}><form className="space-y-4" onSubmit=${e => { e.preventDefault(); if (!naam.trim()) return; const n = naam.trim(); setNaam(null); if (n !== d.naam) hernoem(d, n); }}>
-      <div><label className=${K.label} htmlFor="nieuwe-naam">Naam of omschrijving</label><input id="nieuwe-naam" className=${K.veld} value=${naam} maxLength="80" onChange=${e => setNaam(e.target.value)}/><p className="text-sm text-zacht mt-1">Handig bij een nieuw schooljaar. Alle observaties en interventies gaan mee.</p></div>
+    ${naam !== null && html`<${Venster} titel="Naam aanpassen" sluit=${() => setNaam(null)}><form className="space-y-4" onSubmit=${e => { e.preventDefault(); if (!naam.trim()) { setLeegNaam(true); document.getElementById('nieuwe-naam').focus(); return; } const n = naam.trim(); setNaam(null); if (n !== d.naam) hernoem(d, n); }}>
+      <div><label className=${K.label} htmlFor="nieuwe-naam">Naam of omschrijving</label><input id="nieuwe-naam" className=${K.veld} value=${naam} maxLength="80" aria-invalid=${leegNaam} aria-describedby=${leegNaam ? 'naam-fout' : undefined} onChange=${e => { setNaam(e.target.value); setLeegNaam(false); }}/><div role="alert" id="naam-fout">${leegNaam && html`<p className="mt-1 text-fout font-bold">Vul een naam of omschrijving in.</p>`}</div><p className="text-sm text-zacht mt-1">Handig bij een nieuw schooljaar. Alle observaties en interventies gaan mee.</p></div>
       ${botst && html`<p className="rounded-knop bg-letopzacht text-letop px-4 py-3">Er is al iets bewaard voor ${botst.naam}. Beide worden samengevoegd.</p>`}
-      <button className=${K.hoofd} disabled=${!naam.trim()}><${Ico} n="check"/>Naam bewaren</button></form></${Venster}>`}</div>`;
+      <button className=${K.hoofd}><${Ico} n="check"/>Naam bewaren</button></form></${Venster}>`}</div>`;
 }
 
 /* ---------- MDO-samenvatting per kind, klas of school ---------- */
@@ -170,8 +172,7 @@ function dossierTekst(d) {
 /* ---------- Tab 3 ---------- */
 function Kennisbank({ kennis, setKennis, ...x }) {
   return html`<div><${Band}><h1 className=${K.h1}>Kennisbank & literatuur</h1><p className="mt-2 text-lg max-w-[60ch]">${kennis === 'kaders' ? 'De kaders achter de voorstellen, zodat iedereen op het overleg hetzelfde bedoelt.' : kennis === 'situaties' ? 'Herkenbare situaties, uitgewerkt van de eerste dag tot na twee weken.' : kennis === 'materiaal' ? 'Didactisch materiaal om zelf te maken, met links naar wat al bestaat.' : 'Onderzoek, boeken, tijdschriften en richtlijnen om op verder te bouwen.'}</p>
-    <div className="mt-5 bg-kaart inline-flex flex-wrap rounded-knop border border-rand p-1 gap-1" role="group" aria-label="Weergave">${[['kaders', 'graduation-cap', `Kaders (${KADERS.length})`], ['situaties', 'message-circle', `Situaties (${SITUATIES_LIJST.length})`], ['materiaal', 'blocks', `Materiaal (${Object.keys(MATERIAAL).length})`], ['bronnen', 'library', `Bronnen (${BRONNEN.length})`]].map(([id, icoon, naam]) => html`
-      <button type="button" key=${id} aria-pressed=${kennis === id} onClick=${() => setKennis(id)} className=${'min-h-11 px-4 rounded-lg inline-flex items-center gap-2 ' + (kennis === id ? 'bg-hoofdzacht font-bold' : 'hover:bg-hoofdzacht')}><${Ico} n=${icoon} m=${18} c="text-hoofd"/>${naam}</button>`)}</div></${Band}>
+    <${Weergave} naast nu=${kennis} kies=${setKennis} opties=${[['kaders', 'graduation-cap', `Kaders (${KADERS.length})`], ['situaties', 'message-circle', `Situaties (${SITUATIES_LIJST.length})`], ['materiaal', 'blocks', `Materiaal (${Object.keys(MATERIAAL).length})`], ['bronnen', 'library', `Bronnen (${BRONNEN.length})`]]}/></${Band}>
     ${kennis === 'situaties' ? html`<${Situaties} ...${x}/>` : kennis === 'materiaal' ? html`<${Materiaalkast}/>` : kennis === 'kaders' ? html`<${Kaders} ...${x}/>` : html`<${Bibliotheek} ...${x}/>`}</div>`;
 }
 
@@ -184,7 +185,7 @@ function Materiaalkast() {
   return html`<div><div className="grid sm:grid-cols-2 gap-4 max-w-3xl"><div><label className=${K.label} htmlFor="matzoek">Zoek materiaal</label><input id="matzoek" type="search" className=${K.veld} value=${zoek} onChange=${e => { setZoek(e.target.value); setAantal(12); }} placeholder="Bijvoorbeeld: wachten"/></div>
       <${ThemaKeuze} id="matthema" waarde=${thema} kies=${t => { setThema(t); setAantal(12); }}/></div>
     <p className="text-sm text-zacht mt-3 mb-4" aria-live="polite">${lijst.length} van ${Object.keys(MATERIAAL).length} materialen</p>
-    ${!lijst.length && html`<div className=${K.kaart + ' p-6 max-w-xl'}><p className="mb-3">Geen materiaal gevonden. Probeer een korter woord.</p><button type="button" className=${K.tweede} onClick=${() => { setZoek(''); setThema(''); }}>Toon alles</button></div>`}
+    ${!lijst.length && html`<${Leeg} icoon="search" titel="Geen materiaal gevonden" knop=${html`<button type="button" className=${K.tweede} onClick=${() => { setZoek(''); setThema(''); }}>Toon alles</button>`}><p>Probeer een korter woord${thema && ' of kies een ander thema'}.</p></${Leeg}>`}
     <ul className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">${lijst.slice(0, aantal).map(m => html`<li key=${m.id} className=${K.kaart + ' p-5 mat'}><${Tegel} n=${m.icoon} m=${28} maat="w-14 h-14" kl=${KLEURGROEP[groepVan(thema || TAG[MAT_BIJ[m.id][0]].domein)]}/><h2 className="kop text-lg mt-3">${m.naam}</h2><p className="mt-1">${m.wat}</p><p className="mt-2 text-sm text-zacht">${m.maak}</p>${LINKS.some(l => l.m.includes(m.id)) && html`<details className="mt-2"><summary className="min-h-11 flex items-center cursor-pointer text-hoofd font-bold underline underline-offset-4">Kant-en-klaar (${LINKS.filter(l => l.m.includes(m.id)).length})</summary><${LinkLijst} links=${LINKS.filter(l => l.m.includes(m.id))}/></details>`}</li>`)}</ul><p className="mt-6 text-sm text-zacht max-w-[75ch]">${LINKNOOT}</p>
     <${Meer} aantal=${aantal} van=${lijst.length} zet=${setAantal}/></div>`;
 }
@@ -206,7 +207,7 @@ function Bibliotheek({ doel }) {
       <div><label className=${K.label} htmlFor="bronsoort">Soort</label><select id="bronsoort" className=${K.veld} value=${soort} onChange=${filter(setSoort)}><option value="">Alle soorten</option>${Object.entries(SOORTEN).map(([id, n]) => html`<option key=${id} value=${id}>${n} (${BRONNEN.filter(b => b.soort === id).length})</option>`)}</select></div>
       <${ThemaKeuze} id="bronthema" waarde=${thema} kies=${t => { setThema(t); setEnkel(false); setAantal(12); }}/></div>
     <p className="text-sm text-zacht mb-5 flex flex-wrap items-center gap-x-3 min-h-11"><span aria-live="polite">${lijst.length} van ${BRONNEN.length} bronnen</span>${(zoek || soort || thema || (een && enkel)) && html`<button type="button" className=${K.stil + ' text-sm'} onClick=${wis}><${Ico} n="rotate-ccw" m=${16}/>Toon alle bronnen</button>`}</p>
-    ${!lijst.length && html`<p className=${K.kaart + ' p-6 max-w-xl'}>Geen bron gevonden. Probeer een korter woord of kies een ander thema.</p>`}
+    ${!lijst.length && html`<${Leeg} icoon="search" titel="Geen bron gevonden"><p>Probeer een korter woord of kies een ander thema. Of tik hierboven op Toon alle bronnen.</p></${Leeg}>`}
     <ul className="space-y-4">${lijst.slice(0, aantal).map(b => { const bij = [...new Set(BRON_BIJ[b.id] || [])], link = bronLink(b); return html`<li key=${b.id} id=${'bron-' + b.id} className=${K.kaart + ' p-5 sm:p-6'}>
       <p className="text-sm text-zacht"><strong className="text-inkt">${SOORTEN[b.soort]}</strong>${b.jaar && ', ' + b.jaar}</p>
       <h2 className="kop text-lg mt-1 break-words" lang=${b.taal || undefined}>${b.titel}</h2>
@@ -225,9 +226,9 @@ function Kaders({ doel, zoek, setZoek, naarBron }) {
   useEffect(() => { if (!doel) return; const el = document.getElementById('kader-' + doel.id); if (el) { el.open = true; el.scrollIntoView({ block: 'start' }); el.querySelector('summary').focus({ preventScroll: true }); } }, [doel]);
   return html`<div>
     <div className="mb-6 max-w-xl"><label className=${K.label + ' flex items-center gap-2'} htmlFor="zoek"><${Ico} n="search" m=${18}/>Zoek een kader of begrip</label>
-      <input id="zoek" type="search" className=${K.veld} value=${zoek} onChange=${e => setZoek(e.target.value)} placeholder="Bijvoorbeeld: werkgeheugen of GC-verslag"/>
+      <input id="zoek" type="search" className=${K.veld} value=${zoek} onChange=${e => setZoek(e.target.value)} placeholder="Bijvoorbeeld: werkgeheugen"/>
       <p className="text-sm text-zacht mt-2" aria-live="polite">${lijst.length} van ${KADERS.length} kaders</p></div>
-    ${!lijst.length && html`<div className=${K.kaart + ' p-8 max-w-xl'}><p className="mb-4">Geen kader gevonden voor “${zoek}”. Probeer een korter woord.</p><button type="button" className=${K.tweede} onClick=${() => setZoek('')}>Zoekopdracht wissen</button></div>`}
+    ${!lijst.length && html`<${Leeg} icoon="search" titel="Geen kader gevonden" knop=${html`<button type="button" className=${K.tweede} onClick=${() => setZoek('')}>Zoekopdracht wissen</button>`}><p>Niets gevonden voor “${zoek}”. Probeer een korter woord.</p></${Leeg}>`}
     <div className="grid lg:grid-cols-2 gap-4 items-start">${lijst.map(k => html`<details key=${k.id} id=${'kader-' + k.id} className=${K.kaart + ' voorstel scroll-mt-32'}>
       <summary className="p-5 sm:p-6 cursor-pointer flex gap-4 items-start justify-between rounded-kaart"><span><span className="kop text-lg block">${k.naam}</span><span className="block mt-1">${k.kern}</span></span>
         <span className="pijl shrink-0 mt-1 text-hoofd" aria-hidden="true"><${Ico} n="chevron-down" m=${24}/></span></summary>
