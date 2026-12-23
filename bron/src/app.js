@@ -519,38 +519,40 @@ function Mdo({ bladen, tekst, sluit, meld }) {
 
 /* ---------- Back-up ---------- */
 function Backup({ meld }) {
-  const [dl, setDl] = useState(null), [items, setItems] = useState(null), inArtifact = !!window.claude?.use, bezig = useRef(false);
+  const [dl, setDl] = useState(null), [items, setItems] = useState(null), [dicht, setDicht] = useState(null), veilig = Opslag.beveiligd(), inArtifact = !!window.claude?.use, bezig = useRef(false);
   useEffect(() => { let leeft = true; inArtifact && claude.use('downloads').then(d => leeft && setDl(d), () => {}); return () => { leeft = false; }; }, []);
   const bewaar = async () => {
-    const naam = `zorgkompas-backup-${vandaag()}.json`, data = Opslag.backup();
+    const naam = `zorgkompas-backup-${vandaag()}.json`, veiligNu = veilig;
     try {
+      const data = await Opslag.backup();
       if (dl) await dl.save({ filename: naam, data });
       else { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' })); a.download = naam; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
-      meld('Back-up aangeboden. Bewaar het bestand op een beveiligde plek, niet enkel op dit toestel.');
+      meld(veiligNu ? 'Back-up aangeboden, versleuteld met je wachtwoord.' : 'Back-up aangeboden. Bewaar het bestand op een beveiligde plek, niet enkel op dit toestel.');
     } catch (e) { meld(e?.code === 'declined' ? 'Back-up niet opgeslagen' : 'Een back-up opslaan lukt hier niet.'); }
   };
   const kies = async e => {
     const best = e.target.files[0]; e.target.value = '';
     if (!best) return;
-    try { bezig.current = false; setItems(Opslag.leesBackup(await best.text())); } catch { meld('Dit is geen leesbare back-up van ZorgKompas. Kies een ander bestand.'); }
+    let tekst = ''; try { bezig.current = false; tekst = await best.text(); setItems(await Opslag.leesBackup(tekst)); } catch (e) { if (e.code === 'vraag') setDicht(tekst); else meld('Dit is geen leesbare back-up van ZorgKompas. Kies een ander bestand.'); }
   };
-  const zetTerug = vervangen => { if (bezig.current) return; bezig.current = true; const r = Opslag.zetTerug(items, vervangen); setItems(null); meld(r.gelukt ? 'Back-up teruggezet' : 'Back-up ingelezen, maar nog niet opgeslagen', r.terug); };
+  const zetTerug = async vervangen => { if (bezig.current) return; bezig.current = true; const r = Opslag.zetTerug(items, vervangen); setItems(null); meld(await r.gelukt ? 'Back-up teruggezet' : 'Back-up ingelezen, maar nog niet opgeslagen', r.terug); };
   return html`<section className="mt-12 pt-6 border-t border-lijn max-w-3xl"><h2 className="font-bold text-lg">Back-up</h2>
-    <p className="text-zacht mt-1 mb-3">Je trajecten en observaties staan enkel in deze browser. Collega’s zien ze niet, en wie de browsergegevens wist, is ze kwijt.</p>
+    <p className="text-zacht mt-1 mb-3">Je trajecten en observaties staan enkel in deze browser. Collega’s zien ze niet, en wie de browsergegevens wist, is ze kwijt.${veilig ? ' Een back-up is versleuteld met je wachtwoord van dat moment.' : ' Een back-up zonder wachtwoord kan iedereen lezen die het bestand heeft.'}</p>
     <div className="flex flex-wrap gap-2">${(dl || !inArtifact) && html`<button type="button" className=${K.tweede} onClick=${bewaar}><${Ico} n="download"/>Back-up opslaan</button>`}
       <label className=${K.tweede + ' cursor-pointer bestand'}><${Ico} n="upload"/>Back-up terugzetten<input id="backup-bestand" type="file" accept=".json,application/json" className="sr-only" onChange=${kies}/></label></div>
-    ${items && html`<${Venster} titel="Back-up terugzetten" sluit=${() => setItems(null)}><p className="mb-5">Deze back-up bevat ${meervoud(items.filter(i => !i.verwijderd && i.data.soort !== 'observatie').length, 'traject', 'trajecten')} en ${meervoud(items.filter(i => !i.verwijderd && i.data.soort === 'observatie').length, 'observatie', 'observaties')}. Samenvoegen behoudt wat hier al staat en neemt telkens de laatste wijziging. Vervangen verwijdert wat niet in de back-up zit.</p>
+    ${dicht && html`<${Venster} titel="Beveiligde back-up" sluit=${() => setDicht(null)}><${WachtwoordForm} velden=${[['nu', 'Wachtwoord van deze back-up']]} knop="Openen" doe=${async ({ nu }) => { const l = await Opslag.leesBackup(dicht, nu); setDicht(null); setItems(l); }}/></${Venster}>`}
+    ${items && html`<${Venster} titel="Back-up terugzetten" sluit=${() => setItems(null)}><p className="mb-5">Deze back-up bevat ${meervoud(items.filter(i => !i.verwijderd && i.data.soort !== 'observatie').length, 'traject', 'trajecten')} en ${meervoud(items.filter(i => !i.verwijderd && i.data.soort === 'observatie').length, 'observatie', 'observaties')}. Samenvoegen behoudt wat hier al staat en neemt telkens de laatste wijziging. Vervangen verwijdert wat niet in de back-up zit.</p>${!veilig && Slot.kan() && html`<p className="mb-5 rounded-knop bg-letopzacht text-letop px-4 py-3">Op dit toestel is nog geen wachtwoord ingesteld. Wat je terugzet, staat hier dus leesbaar.</p>`}
       <div className="flex flex-wrap gap-2"><button type="button" className=${K.hoofd} onClick=${() => zetTerug(false)}>Samenvoegen</button><button type="button" className=${K.tweede} onClick=${() => zetTerug(true)}>Alles vervangen</button></div></${Venster}>`}</section>`;
 }
 
 /* ---------- App ---------- */
-function App({ begin }) {
+function App({ begin, vergrendel }) {
   const naamUitHash = () => TABS[location.hash.slice(1)] ? location.hash.slice(1) : 'observatie';
   const [tab, setTab] = useState(naamUitHash);
   const [ui, setUi] = useState(() => netjes(begin?.ui));
   const [reflecteer, setReflecteer] = useState(null);
   const [mdo, setMdo] = useState(null);
-  const [melding, setMelding] = useState(null);
+  const [melding, setMelding] = useState(() => begin?.melding || null), [slotVenster, setSlotVenster] = useState('');
   const [doel, setDoel] = useState(null), [zoek, setZoek] = useState(''), [kennis, setKennis] = useState('kaders');
   const [weergave, setWeergave] = useState('trajecten'), [dossier, setDossierRuw] = useState(null);
   useSyncExternalStore(Opslag.volg, Opslag.foto);
@@ -560,7 +562,7 @@ function App({ begin }) {
   const zet = x => setUi(u => ({ ...u, ...(x.niveau && x.niveau !== u.niveau && !('voorNaam' in x) ? { voorNaam: '' } : {}), ...x }));
   const setDossier = s => { setDossierRuw(s); if (s) setWeergave('dossiers'); scrollTo(0, 0); };
 
-  useEffect(() => { Opslag.zetUi(ui); window.claude?.hot?.snapshot?.(() => ({ ui })); }, [ui]);
+  useEffect(() => { Opslag.zetUi(ui); window.claude?.hot?.snapshot?.(() => Opslag.beveiligd() ? {} : { ui }); }, [ui]);
   // tweede tik van een dubbele tik telt niet als het scherm intussen veranderd is
   useEffect(() => {
     let vorig = null;
@@ -571,20 +573,31 @@ function App({ begin }) {
   useEffect(() => { if (!melding) return; const t = setTimeout(() => setMelding(null), melding.terug ? 9000 : 5000); return () => clearTimeout(t); }, [melding]);
   useEffect(() => { if (status !== 'fout') return; const t = setInterval(() => Opslag.opnieuw(), 5000); return () => clearInterval(t); }, [status]);
 
+  const sluitAf = async () => { if (!await vergrendel()) meld('Nog niet alles is opgeslagen. We proberen het opnieuw.'); };
+  // een kwartier niets gedaan: vergrendelen
+  useEffect(() => {
+    if (!Opslag.beveiligd()) return;
+    let laatst = Date.now(); const leeft = () => { laatst = Date.now(); }, kijk = () => Date.now() - laatst > 15 * 60000 && vergrendel(), wat = ['pointerdown', 'keydown', 'wheel', 'touchmove'];
+    const eerst = e => { if (Date.now() - laatst > 15 * 60000) { e.preventDefault(); e.stopPropagation(); kijk(); } else leeft(); };
+    wat.forEach(w => addEventListener(w, eerst, { capture: true, passive: false })); document.addEventListener('visibilitychange', kijk); const t = setInterval(kijk, 15000);
+    return () => { wat.forEach(w => removeEventListener(w, eerst, { capture: true })); document.removeEventListener('visibilitychange', kijk); clearInterval(t); };
+  }, [Opslag.beveiligd()]);
   const ga = naam => { setTab(naam); if (location.hash !== '#' + naam) location.hash = naam; scrollTo(0, 0); };
   const meld = (tekst, terug) => setMelding({ tekst, terug, id: Math.random() });
+  // pas zeggen dat het bewaard is als het zo is; met een wachtwoord duurt dat even
+  const naBewaren = async (rs, tekst, terug) => { const ok = (await Promise.all(rs.map(r => r.gelukt))).every(Boolean); meld(ok || Opslag.status() === 'geen' ? tekst : 'Nog niet opgeslagen. We proberen het opnieuw.', terug); };
   const bewaar = (t, tekst, naTerug) => {
     const r = Opslag.zet(t.id, t);
-    if (tekst) meld(r.gelukt || status === 'geen' ? tekst : 'Nog niet opgeslagen. We proberen het opnieuw.', () => { r.terug(); naTerug?.(); });
+    if (tekst) naBewaren([r], tekst, () => { r.terug(); naTerug?.(); });
   };
-  const verwijder = t => { const r = Opslag.verwijder(t.id); meld(`${t.naam} verwijderd`, r.terug); };
+  const verwijder = t => { const r = Opslag.verwijder(t.id); naBewaren([r], `${t.naam} verwijderd`, r.terug); };
   const start = s => {
     const { vervangt, ...rest } = s, id = nieuwId('t');
     const oud = lijst.find(t => t.id === vervangt);
     const a = Opslag.zet(id, { ...rest, id, naam: s.naam.trim(), doel: s.doel.trim(), start: vandaag(), status: 'actief', eerder: oud ? [...(oud.eerder || []), oud.interventie] : [], aanpassingen: [], reflecties: [] });
     const b = oud && Opslag.zet(oud.id, { ...oud, status: 'vervangen' });
     zet({ start: null, voorNaam: '' }); setReflecteer(null); if (!oud) { setDossier(null); setWeergave('trajecten'); } ga('trajecten');
-    meld(a.gelukt || status === 'geen' ? `${INT[s.interventie].titel} gestart` : 'Nog niet opgeslagen. We proberen het opnieuw.', () => { a.terug(); b && b.terug(); });
+    naBewaren(b ? [a, b] : [a], `${INT[s.interventie].titel} gestart`, () => { a.terug(); b && b.terug(); });
   };
   const naarKader = id => { setZoek(''); setKennis('kaders'); setDoel({ id }); ga('kennisbank'); };
   const naarBron = id => { setKennis('bronnen'); setDoel({ bron: id }); ga('kennisbank'); };
@@ -596,7 +609,7 @@ function App({ begin }) {
   };
   const samen = (acties, tekst) => { // meerdere wijzigingen met één keer ongedaan maken
     const rs = acties.map(f => f());
-    meld(rs.every(r => r.gelukt) || status === 'geen' ? tekst : 'Nog niet opgeslagen. We proberen het opnieuw.', () => rs.slice().reverse().forEach(r => r.terug()));
+    naBewaren(rs, tekst, () => rs.slice().reverse().forEach(r => r.terug()));
   };
   const noteer = o => zet({ obs: { naam: '', niveau: 'kind', type: ui.type, bt: btVan(ui), rol: ui.rol, datum: vandaag(), situatie: '', tags: [], vaak: {}, notitie: '', domein: ui.domein, ...o } });
   const bewaarObs = ({ vast, uitWizard, domein, ...o }) => {
@@ -629,16 +642,17 @@ function App({ begin }) {
   return html`<div className="min-h-full">
     <header className="balk sticky top-0 z-10 bg-balk text-white"><div className="mx-auto max-w-6xl px-4 sm:px-6 flex flex-wrap items-center gap-x-8 sm:min-h-[4.5rem]">
       <div className="flex items-center gap-3 py-2"><${Merk}/><span className="kop leading-tight"><span className="text-lg sm:text-xl">ZorgKompas</span> <span className="block text-sm font-normal">Lager Onderwijs</span></span></div>
-      <nav aria-label="Hoofdnavigatie" className="w-full md:w-auto md:ml-auto"><ul className="grid grid-cols-[1fr_auto_1fr] md:flex gap-1 pb-2 md:pb-0">${Object.entries(TABS).map(([id, [lang, kort]]) => html`<li key=${id}>
+      ${Opslag.beveiligd() && html`<button type="button" className="ml-auto md:order-last md:-ml-4 min-h-11 px-3 rounded-knop inline-flex items-center gap-2 hover:bg-white/15" onClick=${sluitAf}><${Ico} n="lock" m=${18}/><span className="max-[400px]:sr-only">Vergrendel</span></button>`}<nav aria-label="Hoofdnavigatie" className="w-full md:w-auto md:ml-auto"><ul className="grid grid-cols-[1fr_auto_1fr] md:flex gap-1 pb-2 md:pb-0">${Object.entries(TABS).map(([id, [lang, kort]]) => html`<li key=${id}>
         <a href=${'#' + id} aria-current=${tab === id ? 'page' : undefined} onClick=${e => { e.preventDefault(); if (id === 'trajecten') { setReflecteer(null); setDossier(null); } id === 'kennisbank' && setDoel(null); ga(id); }}
           className=${'flex items-center justify-center gap-1.5 min-h-11 px-2 sm:px-4 rounded-knop text-center ' + (tab === id ? 'bg-white text-balk font-bold' : 'text-white hover:bg-white/15')}>
           <${Ico} n=${TABICOON[id]} m=${18} c="hidden sm:block"/><span className="hidden sm:inline">${lang}</span><span className="sm:hidden">${kort}</span>${id === 'trajecten' && aanDeBeurt > 0 && html`<span className="rounded-full bg-letopvol text-black text-sm font-bold min-w-6 h-6 px-1.5 grid place-items-center" aria-label=${meervoud(aanDeBeurt, 'reflectie', 'reflecties') + ' aan de beurt'}>${aanDeBeurt}</span>`}</a></li>`)}</ul></nav></div></header>
     <main className="mx-auto max-w-6xl px-4 sm:px-6 py-8 sm:py-10">
       ${status === 'geen' && html`<p role="alert" className="mb-6 rounded-knop bg-letopzacht text-letop font-bold px-4 py-3">Deze browser laat niet toe om gegevens te bewaren. Wat je invult, verdwijnt als je de pagina sluit.</p>`}
-      ${status === 'fout' && html`<div role="alert" className="mb-6 rounded-knop bg-foutzacht text-fout px-4 py-3 flex flex-wrap items-center gap-3"><strong>Je laatste wijziging is nog niet opgeslagen. Laat deze pagina open of maak een back-up.</strong><button type="button" className=${K.tweede} onClick=${() => Opslag.opnieuw() && meld('Alles is opgeslagen')}>Opnieuw proberen</button></div>`}
+      ${status === 'fout' && html`<div role="alert" className="mb-6 rounded-knop bg-foutzacht text-fout px-4 py-3 flex flex-wrap items-center gap-3"><strong>Je laatste wijziging is nog niet opgeslagen. Laat deze pagina open of maak een back-up.</strong><button type="button" className=${K.tweede} onClick=${async () => { if (await Opslag.opnieuw()) meld('Alles is opgeslagen'); }}>Opnieuw proberen</button></div>`}
       ${Opslag.onleesbaar() > 0 && html`<p role="alert" className="mb-6 rounded-knop bg-letopzacht text-letop px-4 py-3">${meervoud(Opslag.onleesbaar(), 'traject kan', 'trajecten kunnen')} niet gelezen worden. Er is niets overschreven. Zet een back-up terug als je er een hebt.</p>`}
+      ${tab === 'trajecten' && status !== 'geen' && Slot.kan() && !Opslag.beveiligd() && [...lijst, ...Opslag.observaties()].some(x => !x.voorbeeld) && html`<div className="mb-6 rounded-knop bg-letopzacht text-letop px-4 py-3 flex flex-wrap items-center gap-3"><strong className="flex-1 basis-60">Je notities zijn nog niet beveiligd met een wachtwoord.</strong><button type="button" className=${K.tweede} onClick=${() => setSlotVenster('nieuw')}><${Ico} n="lock" m=${18}/>Wachtwoord instellen</button></div>`}
       ${tab === 'observatie' && html`<${Observatie} ...${{ ui, zet, naarKader, naarBron, naarSituaties, noteer }}/>`}
-      ${tab === 'trajecten' && html`<${Trajecten} ...${{ lijst, dossiers, ui, zet, reflecteer, setReflecteer, bewaar, verwijder, naarKader, naarBron, exporteer, weergave, setWeergave, dossier, setDossier, noteer, verwijderObs, verwijderDossier, hernoem, zoekAanpak, exporteerDossier }} toonDossier=${d => setMdo({ dossier: d.sleutel })} toonMdo=${setMdo} backup=${html`<${Backup} meld=${meld}/>`} naarNieuw=${() => { zet({ ...LEEG, formulieren: ui.formulieren }); ga('observatie'); }}/>`}
+      ${tab === 'trajecten' && html`<${Trajecten} ...${{ lijst, dossiers, ui, zet, reflecteer, setReflecteer, bewaar, verwijder, naarKader, naarBron, exporteer, weergave, setWeergave, dossier, setDossier, noteer, verwijderObs, verwijderDossier, hernoem, zoekAanpak, exporteerDossier }} toonDossier=${d => setMdo({ dossier: d.sleutel })} toonMdo=${setMdo} backup=${html`<div><${Beveiliging} open=${setSlotVenster}/><${Backup} meld=${meld}/></div>`} naarNieuw=${() => { zet({ ...LEEG, formulieren: ui.formulieren }); ga('observatie'); }}/>`}
       ${tab === 'kennisbank' && html`<${Kennisbank} ...${{ doel, zoek, setZoek, kennis, setKennis, naarBron, naarKader, gebruik }}/>`}
     </main>
     <footer className="mx-auto max-w-6xl px-4 sm:px-6 pb-28 text-sm text-zacht"><${Installeren}/><p className="border-t border-lijn pt-5 max-w-[80ch]">De voorstellen komen uit een vaste, ingebouwde kennisbank. Ze ondersteunen je overleg en vervangen geen diagnostiek of advies van het CLB.</p></footer>
@@ -646,6 +660,7 @@ function App({ begin }) {
     ${ui.obs && html`<${ObsVenster} o=${ui.obs} zet=${zet} klaar=${bewaarObs} dossiers=${dossiers}/>`}
     <datalist id="namen">${dossiers.filter(d => d.niveau === (ui.start || ui.obs || ui).niveau).map(d => html`<option key=${d.sleutel} value=${d.naam}/>`)}</datalist>
     ${bladen.length > 0 && html`<${Mdo} bladen=${bladen} tekst=${mdoDossier ? dossierTekst(mdoDossier) : mdoTekst(mdoLijst)} sluit=${() => setMdo(null)} meld=${meld}/>`}
+    ${slotVenster && html`<${SlotVenster} soort=${slotVenster} sluit=${() => setSlotVenster('')} meld=${meld}/>`}
     <${Melding} melding=${melding} sluit=${() => setMelding(null)}/>
   </div>`;
 }

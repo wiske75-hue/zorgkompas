@@ -2,7 +2,7 @@
 <html lang="nl-BE">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rtc/MTTBWvR6E3md5cVi4ZOrRrqwKmej+mVd+UPzJ0I=' 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-ejF3bgS9Sv3g1DCBd9JvN3cW/PfkvXC+WQdG1qpZTwg=' 'sha256-wc2JHvN/eeRKpcPEhjj9YZ6hnw8LtFMmw8Csoy/AeBM='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rtc/MTTBWvR6E3md5cVi4ZOrRrqwKmej+mVd+UPzJ0I=' 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-ejF3bgS9Sv3g1DCBd9JvN3cW/PfkvXC+WQdG1qpZTwg=' 'sha256-m/5xb9xHJxqjGTrBqR2+eFHkiahBhKeqbbmf36ZCrDQ='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#2E6F65">
@@ -703,6 +703,10 @@ video {
   margin-left: 1rem;
 }
 
+.ml-auto {
+  margin-left: auto;
+}
+
 .mt-0\.5 {
   margin-top: 0.125rem;
 }
@@ -825,6 +829,10 @@ video {
 
 .min-h-11 {
   min-height: 2.75rem;
+}
+
+.min-h-\[4\.5rem\] {
+  min-height: 4.5rem;
 }
 
 .min-h-full {
@@ -953,6 +961,10 @@ video {
 
 .shrink-0 {
   flex-shrink: 0;
+}
+
+.basis-60 {
+  flex-basis: 15rem;
 }
 
 .transform {
@@ -1670,6 +1682,10 @@ video {
   text-underline-offset: 4px;
 }
 
+.accent-\[var\(--hoofd\)\] {
+  accent-color: var(--hoofd);
+}
+
 .accent-hoofd {
   accent-color: var(--hoofd);
 }
@@ -2009,6 +2025,20 @@ input::placeholder,textarea::placeholder{
   opacity: 0.5;
 }
 
+@media (max-width: 400px) {
+  .max-\[400px\]\:sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+}
+
 @media (min-width: 420px) {
   .min-\[420px\]\:grid-cols-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2113,6 +2143,11 @@ input::placeholder,textarea::placeholder{
     padding-bottom: 2.5rem;
   }
 
+  .sm\:py-12 {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+
   .sm\:py-6 {
     padding-top: 1.5rem;
     padding-bottom: 1.5rem;
@@ -2161,8 +2196,16 @@ input::placeholder,textarea::placeholder{
 }
 
 @media (min-width: 768px) {
+  .md\:order-last {
+    order: 9999;
+  }
+
   .md\:col-start-2 {
     grid-column-start: 2;
+  }
+
+  .md\:-ml-4 {
+    margin-left: -1rem;
   }
 
   .md\:ml-auto {
@@ -2569,6 +2612,9 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
 /* ---------- Iconen uit lucide-react 0.544.0 (ISC-licentie, Lucide Contributors) ----------
    Gemaakt met haal-iconen.js: enkel wat de app gebruikt, in plaats van 560 kB voor alle iconen. */
 const ICONEN = {
+  'lock': [["rect",{"width":"18","height":"11","x":"3","y":"11","rx":"2","ry":"2","key":"1w4ew1"}],["path",{"d":"M7 11V7a5 5 0 0 1 10 0v4","key":"fwvmzm"}]],
+  'eye': [["path",{"d":"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0","key":"1nclc0"}],["circle",{"cx":"12","cy":"12","r":"3","key":"1v7zrd"}]],
+  'eye-off': [["path",{"d":"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49","key":"ct8e1f"}],["path",{"d":"M14.084 14.158a3 3 0 0 1-4.242-4.242","key":"151rxh"}],["path",{"d":"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143","key":"13bj9a"}],["path",{"d":"m2 2 20 20","key":"1ooewy"}]],
   'brain': [["path",{"d":"M12 18V5","key":"adv99a"}],["path",{"d":"M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4","key":"1e3is1"}],["path",{"d":"M17.598 6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5","key":"1gqd8o"}],["path",{"d":"M17.997 5.125a4 4 0 0 1 2.526 5.77","key":"iwvgf7"}],["path",{"d":"M18 18a4 4 0 0 0 2-7.464","key":"efp6ie"}],["path",{"d":"M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517","key":"1gq6am"}],["path",{"d":"M6 18a4 4 0 0 1-2-7.464","key":"k1g0md"}],["path",{"d":"M6.003 5.125a4 4 0 0 0-2.526 5.77","key":"q97ue3"}]],
   'ear': [["path",{"d":"M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0","key":"1dfaln"}],["path",{"d":"M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4","key":"1qnva7"}]],
   'book-open': [["path",{"d":"M12 7v14","key":"1akyts"}],["path",{"d":"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z","key":"ruj8y"}]],
@@ -5941,10 +5987,47 @@ const bronLink = b => b.doi ? 'https://doi.org/' + b.doi : b.url || '';
 const verwijzing = b => `${b.aut}${b.jaar ? ` (${b.jaar})` : ''}. ${b.titel}${/[.?!]$/.test(b.titel) ? '' : '.'} ${b.tijd}${b.vol ? `, ${b.vol}${b.nr ? `(${b.nr})` : ''}` : ''}${b.pag ? `, ${b.pag}` : ''}.${bronLink(b) ? ' ' + bronLink(b) : ''}`;
 const SOORTEN = { meta: 'Meta-analyse', overzicht: 'Overzichtsartikel', studie: 'Losse studie', richtlijn: 'Richtlijn', rapport: 'Rapport of gids', boek: 'Boek', tijdschrift: 'Tijdschrift', website: 'Website', decreet: 'Decreet' };
 
+/* ---------- Slot: versleutelen met een wachtwoord (WebCrypto, geen eigen cijferkunst) ----------
+   Een willekeurige sleutel (AES-GCM 256) versleutelt de notities. Het wachtwoord versleutelt enkel die sleutel
+   (PBKDF2-SHA-256). Zo kan het wachtwoord wijzigen zonder alle notities te herschrijven.
+   Het wachtwoord en de sleutel worden nooit bewaard: ze bestaan enkel zolang de app open is. */
+const Slot = (() => {
+  const RONDES = 600000, enc = new TextEncoder(), dec = new TextDecoder(), s = () => crypto.subtle, AES = { name: 'AES-GCM', length: 256 };
+  const b64 = b => { let t = ''; for (const x of new Uint8Array(b)) t += String.fromCharCode(x); return btoa(t); };
+  const bytes = t => Uint8Array.from(atob(t), c => c.charCodeAt(0)), toeval = n => crypto.getRandomValues(new Uint8Array(n));
+  const fout = code => Object.assign(new Error(code), { code });
+  const uitWoord = async (ww, zout, rondes) => s().deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: zout, iterations: rondes }, await s().importKey('raw', enc.encode(ww.normalize('NFC')), 'PBKDF2', false, ['deriveKey']), AES, false, ['wrapKey', 'unwrapKey']);
+  return {
+    kan: () => !!globalThis.crypto?.subtle,
+    nieuweSleutel: () => s().generateKey(AES, true, ['encrypt', 'decrypt']),
+    async maakKop(ww, sleutel) {
+      const zout = toeval(16), iv = toeval(12), kek = await uitWoord(ww, zout, RONDES);
+      return { v: 1, rondes: RONDES, zout: b64(zout), iv: b64(iv), sleutel: b64(await s().wrapKey('raw', sleutel, kek, { name: 'AES-GCM', iv })) };
+    },
+    /* geeft de sleutel, of een fout met code 'kapot' (kop onleesbaar) of 'wachtwoord' (past niet) */
+    async ontsluit(kop, ww) {
+      let zout, iv, dicht;
+      try { if (kop.v !== 1 || !(kop.rondes >= 100000 && kop.rondes <= 5000000)) throw 0; zout = bytes(kop.zout); iv = bytes(kop.iv); dicht = bytes(kop.sleutel); if (iv.length !== 12 || dicht.length !== 48) throw 0; } catch { throw fout('kapot'); }
+      const kek = await uitWoord(ww, zout, kop.rondes);
+      try { return await s().unwrapKey('raw', dicht, kek, { name: 'AES-GCM', iv }, AES, true, ['encrypt', 'decrypt']); } catch { throw fout('wachtwoord'); }
+    },
+    isDicht: t => typeof t === 'string' && t.startsWith('zk1.'),
+    /* naam gaat mee in de controle: een versleutelde tekst past enkel op zijn eigen plaats */
+    async dicht(sleutel, naam, tekst) { const iv = toeval(12); return `zk1.${b64(iv)}.${b64(await s().encrypt({ name: 'AES-GCM', iv, additionalData: enc.encode(naam) }, sleutel, enc.encode(tekst)))}`; },
+    async open(sleutel, naam, t) { const [, iv, ct] = t.split('.'); return dec.decode(await s().decrypt({ name: 'AES-GCM', iv: bytes(iv), additionalData: enc.encode(naam) }, sleutel, bytes(ct))); },
+  };
+})();
+/* Wat is er mis met dit nieuwe wachtwoord? Leeg = goed. */
+const zwak = w => { const k = w.trim().toLowerCase();
+  return k.length < 10 ? 'Kies minstens 10 tekens. Drie of vier losse woorden werken goed.'
+    : new Set(k).size < 5 || /^(wachtwoord|zorgkompas|password|welkom)[\W\d]*$/.test(k) || '01234567890123456789'.includes(k) || /^(azerty|qwerty)/.test(k) ? 'Dit wachtwoord is te gemakkelijk te raden. Kies drie of vier losse woorden.' : ''; };
+
 /* ---------- Opslag: schermen wijzigen trajecten enkel via deze functies ----------
    Elk traject en elke losse observatie (data.soort === 'observatie') staat apart:
-   zorgkompas:traject:<id> = { id, data, gewijzigd, verwijderd } */
-const PRE = 'zorgkompas:', TPRE = PRE + 'traject:';
+   zorgkompas:traject:<id> = { id, data, gewijzigd, verwijderd }
+   Met een wachtwoord (zorgkompas:slot bestaat) staan trajecten en invoer versleuteld. Schrijven duurt dan even:
+   'gelukt' is dan een belofte. Zeg pas dat iets bewaard is als die uitkomt. */
+const PRE = 'zorgkompas:', TPRE = PRE + 'traject:', SLOTPLEK = PRE + 'slot', INVOER = PRE + 'invoer';
 
 const Opslag = (() => {
   let items = {};            // id -> item, ook verwijderde
@@ -5953,25 +6036,40 @@ const Opslag = (() => {
   let onleesbaar = 0;
   const luisteraars = new Set();
   const meld = () => luisteraars.forEach(f => f());
+  const zetStatus = nieuw => { if (status !== nieuw) { status = nieuw; items = { ...items }; meld(); } }; // nieuw object: het scherm tekent opnieuw
+  let sleutel = null, kop = null;   // enkel gevuld als het slot open is
+  let rij = Promise.resolve();      // versleuteld schrijven gebeurt één voor één
+  let herstart = () => {}, luistert = false;
 
-  function lees() {
-    onleesbaar = 0;
-    try {
-      const nieuw = {};
-      for (let i = 0; i < localStorage.length; i++) {
-        const k = localStorage.key(i);
-        if (!k.startsWith(TPRE)) continue;
-        try {
-          const it = JSON.parse(localStorage.getItem(k));
-          if (!geldig(it)) throw 0;
-          nieuw[it.id] = it;
-        } catch { onleesbaar++; }  // laten staan, nooit overschrijven
-      }
-      for (const id of wacht) if (items[id]) nieuw[id] = items[id];
-      items = nieuw;
-      return true;
-    } catch { status = 'geen'; return false; }
+  const heeftSlot = () => { try { return localStorage.getItem(SLOTPLEK) !== null; } catch { return false; } };
+  const plekken = () => { const uit = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(TPRE) || k === INVOER) uit.push(k); } return uit; };
+  function verwerk(teksten) {
+    const nieuw = {}; onleesbaar = 0;
+    for (const t of teksten) try { const it = JSON.parse(t); if (!geldig(it)) throw 0; nieuw[it.id] = it; } catch { onleesbaar++; } // laten staan, nooit overschrijven
+    for (const [id, it] of Object.entries(items)) if (wacht.has(id) || (nieuw[id] && it.gewijzigd > nieuw[id].gewijzigd)) nieuw[id] = it;
+    items = nieuw;
   }
+  function lees() {
+    try { verwerk(plekken().filter(k => k !== INVOER).map(k => localStorage.getItem(k))); return true; }
+    catch { status = 'geen'; return false; }
+  }
+  async function leesDicht() {
+    const d = sleutel, t = await Promise.all(plekken().filter(k => k !== INVOER).map(async k => { const r = localStorage.getItem(k); try { return Slot.isDicht(r) ? await Slot.open(d, k, r) : r; } catch { return ''; } }));
+    if (sleutel === d) verwerk(t);
+  }
+  /* Zet alle teksten om. Eerst alles berekenen, dan in één keer schrijven; lukt dat niet, dan komt alles terug zoals het was. */
+  async function zetOm(maak, voor, na) {
+    for (let poging = 0; poging < 5; poging++) {
+      const oud = plekken().map(k => [k, localStorage.getItem(k)]), nieuw = await Promise.all(oud.map(async ([k, t]) => [k, await maak(k, t)]));
+      if (plekken().length !== oud.length || oud.some(([k, t]) => localStorage.getItem(k) !== t)) continue; // intussen gewijzigd: opnieuw
+      const slot = localStorage.getItem(SLOTPLEK);
+      try { voor(); nieuw.forEach(([k, t]) => localStorage.setItem(k, t)); na(); return; }
+      catch (e) { nieuw.forEach(([k]) => localStorage.removeItem(k)); if (slot === null) localStorage.removeItem(SLOTPLEK); else localStorage.setItem(SLOTPLEK, slot); oud.forEach(([k, t]) => localStorage.setItem(k, t)); throw e; }
+    }
+    throw new Error('bezet');
+  }
+  const maakDicht = d => async (k, t) => { if (Slot.isDicht(t)) return t; const uit = await Slot.dicht(d, k, t); if (await Slot.open(d, k, uit) !== t) throw new Error('controle'); return uit; };
+  const vergeet = () => { sleutel = null; kop = null; items = {}; wacht = new Set(); onleesbaar = 0; status = 'ok'; };
   const isDatum = d => /^\d{4}-\d\d-\d\d$/.test(d);
   const wieOk = d => NIVEAUS[d.niveau] && TYPES[d.type] && (!d.bt || BUTYPES[d.bt]) && ROLLEN[d.rol] && AUTISME[d.ass || ''] && ['lft', 'ontw'].every(v => d[v] === undefined || d[v] === '' || (typeof d[v] === 'number' && jaren(d[v], v) !== null)) && typeof d.naam === 'string' && (d.beeld === undefined || (d.beeld && typeof d.beeld === 'object')) && (d.sit === undefined || typeof d.sit === 'string') && Array.isArray(d.tags) && d.tags.every(t => TAG[t]);
   const geldig = it => it && typeof it.id === 'string' && /^[\w-]+$/.test(it.id) && typeof it.gewijzigd === 'number' &&
@@ -5980,11 +6078,25 @@ const Opslag = (() => {
 
   function schrijf() {
     if (status === 'geen') return false;
+    if (sleutel) return rij = rij.then(schrijfDicht);
     try {
+      if (heeftSlot()) { herstart(); return false; } // in een ander tabblad vergrendeld: nooit leesbaar wegschrijven
       for (const id of [...wacht]) { localStorage.setItem(TPRE + id, JSON.stringify(items[id])); wacht.delete(id); }
-      status = 'ok';
+      zetStatus('ok');
       return true;
-    } catch { status = 'fout'; return false; }
+    } catch { zetStatus('fout'); return false; }
+  }
+  async function schrijfDicht() {
+    const d = sleutel; if (!d) return false;
+    try {
+      for (const id of [...wacht]) {
+        const it = items[id], t = await Slot.dicht(d, TPRE + id, JSON.stringify(it));
+        if (sleutel !== d || localStorage.getItem(SLOTPLEK) !== kop) throw 0;
+        if (items[id] !== it) continue; // er is al een nieuwere versie, die volgt
+        localStorage.setItem(TPRE + id, t); wacht.delete(id);
+      }
+      zetStatus('ok'); return true;
+    } catch { if (sleutel === d) zetStatus('fout'); return false; }
   }
   function zet(id, data, verwijderd = false) {
     const vorig = items[id];
@@ -5994,32 +6106,85 @@ const Opslag = (() => {
     meld();
     return { gelukt, terug: () => { vorig && !vorig.verwijderd ? zet(id, vorig.data) : zet(id, vorig?.data ?? data, true); } };
   }
-  function start(voorbeelden) {
-    if (lees()) {
-      try {
-        if (!localStorage.getItem(PRE + 'gestart')) {
-          if (!Object.keys(items).length && !onleesbaar) voorbeelden().forEach(v => zet(v.id, v));
-          localStorage.setItem(PRE + 'gestart', '1');
-        }
-        // wat vroeger verwijderd is, bewaren we enkel nog als merk, zonder de gegevens
-        for (const it of Object.values(items)) if (it.verwijderd && it.data) { const { data, ...merk } = it; items[it.id] = merk; localStorage.setItem(TPRE + it.id, JSON.stringify(merk)); }
-      } catch { status = 'fout'; }
-    }
-    if (status === 'geen') voorbeelden().forEach(v => { items[v.id] = { id: v.id, data: v, gewijzigd: 1 }; });
-    addEventListener('storage', e => { if (!e.key || e.key.startsWith(TPRE)) { lees(); meld(); } });
+  function begin(voorbeelden) {
+    try {
+      if (!localStorage.getItem(PRE + 'gestart')) {
+        if (!Object.keys(items).length && !onleesbaar) voorbeelden().forEach(v => zet(v.id, v));
+        localStorage.setItem(PRE + 'gestart', '1');
+      }
+      // wat vroeger verwijderd is, bewaren we enkel nog als merk, zonder de gegevens
+      for (const it of Object.values(items)) if (it.verwijderd && it.data) { const { data, ...merk } = it; items[it.id] = merk; wacht.add(it.id); }
+      if (wacht.size) return schrijf();
+    } catch { status = 'fout'; }
   }
+  function luister() {
+    if (luistert) return; luistert = true;
+    addEventListener('storage', async e => {
+      if (e.key === SLOTPLEK || !e.key) { if (heeftSlot() || sleutel) { vergeet(); herstart(); } else { lees(); meld(); } return; }
+      if (!e.key.startsWith(TPRE)) return;
+      if (sleutel) await leesDicht(); else if (heeftSlot()) return; else lees();
+      meld();
+    });
+    addEventListener('beforeunload', e => { if (sleutel && wacht.size) e.preventDefault(); });
+  }
+  function start(voorbeelden) {
+    vergeet();
+    if (lees()) begin(voorbeelden);
+    if (status === 'geen') voorbeelden().forEach(v => { items[v.id] = { id: v.id, data: v, gewijzigd: 1 }; });
+    luister();
+  }
+  async function ontgrendel(ww, voorbeelden) {
+    const k = localStorage.getItem(SLOTPLEK); let uit; try { uit = JSON.parse(k); } catch {}
+    const d = await Slot.ontsluit(uit || {}, ww);
+    vergeet(); sleutel = d; kop = k;
+    try { await zetOm(maakDicht(d), () => {}, () => {}); } catch {} // enkel als een vorige omzetting onderbroken was
+    await leesDicht(); await begin(voorbeelden); luister();
+  }
+  async function beveilig(ww) {
+    await schrijf(); if (wacht.size || status !== 'ok') throw new Error('eerst bewaren');
+    const d = await Slot.nieuweSleutel(), k = JSON.stringify(await Slot.maakKop(ww, d));
+    await Slot.ontsluit(JSON.parse(k), ww); // past het wachtwoord echt, voor we iets omzetten?
+    await zetOm(maakDicht(d), () => localStorage.setItem(SLOTPLEK, k), () => { sleutel = d; kop = k; });
+    items = { ...items }; meld();
+  }
+  async function wijzig(oud, ww) { const d = await Slot.ontsluit(JSON.parse(kop), oud), k = JSON.stringify(await Slot.maakKop(ww, d)); await Slot.ontsluit(JSON.parse(k), ww); localStorage.setItem(SLOTPLEK, k); kop = k; }
+  async function haalWeg(ww) {
+    const d = await Slot.ontsluit(JSON.parse(kop), ww); await schrijf(); if (wacht.size) throw new Error('eerst bewaren');
+    await zetOm(async (k, t) => { try { return Slot.isDicht(t) ? await Slot.open(d, k, t) : t; } catch { return t; } }, () => {}, () => { localStorage.removeItem(SLOTPLEK); sleutel = null; kop = null; });
+    items = { ...items }; meld();
+  }
+  /* geeft false als er nog iets niet bewaard is: dan blijft de app open */
+  async function vergrendel() { if (!sleutel) return true; await schrijf(); await rij; if (wacht.size) return false; vergeet(); return true; }
+  function wisAlles() {
+    const oud = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(PRE)) oud.push([k, localStorage.getItem(k)]); }
+    oud.forEach(([k]) => localStorage.removeItem(k)); vergeet();
+    return () => { Object.keys(localStorage).filter(k => k.startsWith(PRE)).forEach(k => localStorage.removeItem(k)); oud.forEach(([k, t]) => localStorage.setItem(k, t)); vergeet(); };
+  }
+  let laatsteUi = null, uiWacht = false;
+  async function schrijfUi() { uiWacht = false; const d = sleutel; if (!d) return; try { const t = await Slot.dicht(d, INVOER, JSON.stringify(laatsteUi)); if (sleutel === d && localStorage.getItem(SLOTPLEK) === kop) localStorage.setItem(INVOER, t); } catch {} }
   return {
-    start, zet,
+    start, zet, heeftSlot, ontgrendel, beveilig, wijzig, haalWeg, vergrendel, wisAlles,
+    bijHerstart: f => { herstart = f; }, beveiligd: () => !!sleutel,
     volg: f => (luisteraars.add(f), () => luisteraars.delete(f)),
     foto: () => items,
     lijst: () => Object.values(items).filter(i => !i.verwijderd && i.data.soort !== 'observatie').map(i => i.data),
     observaties: () => Object.values(items).filter(i => !i.verwijderd && i.data.soort === 'observatie').map(i => i.data),
     status: () => status, onleesbaar: () => onleesbaar,
-    opnieuw: () => { const ok = schrijf(); meld(); return ok; },
+    opnieuw: () => schrijf(),
     verwijder: id => zet(id, items[id].data, true),
-    backup: () => JSON.stringify({ app: 'ZorgKompas', versie: 1, gemaakt: new Date().toISOString(), items: Object.values(items).map(({ data, ...i }) => i.verwijderd ? i : { ...i, data }) }, null, 1),
-    leesBackup(tekst) {
-      const b = JSON.parse(tekst);
+    async backup() {
+      const b = { app: 'ZorgKompas', versie: 1, gemaakt: new Date().toISOString(), items: Object.values(items).map(({ data, ...i }) => i.verwijderd ? i : { ...i, data }) };
+      return JSON.stringify(sleutel ? { app: b.app, versie: 2, gemaakt: b.gemaakt, slot: JSON.parse(kop), inhoud: await Slot.dicht(sleutel, 'backup', JSON.stringify(b)) } : b, null, 1);
+    },
+    /* fout met code 'vraag' (er is een wachtwoord nodig) of 'wachtwoord' (het past niet) */
+    async leesBackup(tekst, ww) {
+      let b = JSON.parse(tekst);
+      if (b?.app === 'ZorgKompas' && b.versie === 2) {
+        const met = async d => JSON.parse(await Slot.open(d, 'backup', b.inhoud)); let uit = null;
+        if (sleutel) try { uit = await met(sleutel); } catch {}
+        if (!uit) { if (!ww) throw Object.assign(new Error('vraag'), { code: 'vraag' }); uit = await met(await Slot.ontsluit(b.slot, ww)); }
+        b = uit;
+      }
       if (b?.app !== 'ZorgKompas' || !Array.isArray(b.items) || !b.items.every(geldig)) throw new Error('ongeldig');
       return b.items;
     },
@@ -6034,10 +6199,13 @@ const Opslag = (() => {
         terug.push(zet(n.id, n.data, !!n.verwijderd));
       }
       if (vervangen) for (const o of Object.values(voor)) if (!o.verwijderd && !ids.has(o.id)) terug.push(zet(o.id, o.data, true));
-      return { gelukt: terug.every(t => t.gelukt), terug: () => terug.forEach(t => t.terug()) };
+      return { gelukt: Promise.all(terug.map(t => t.gelukt)).then(l => l.every(Boolean)), terug: () => terug.forEach(t => t.terug()) };
     },
-    leesUi: () => { try { return JSON.parse(localStorage.getItem(PRE + 'invoer')) || null; } catch { return null; } },
-    zetUi: ui => { try { localStorage.setItem(PRE + 'invoer', JSON.stringify(ui)); } catch {} },
+    async leesUi() { try { const t = localStorage.getItem(INVOER); return JSON.parse(sleutel && Slot.isDicht(t) ? await Slot.open(sleutel, INVOER, t) : t) || null; } catch { return null; } },
+    zetUi(ui) {
+      if (sleutel) { laatsteUi = ui; if (!uiWacht) { uiWacht = true; rij = rij.then(schrijfUi); } return; }
+      try { if (!heeftSlot()) localStorage.setItem(INVOER, JSON.stringify(ui)); } catch {}
+    },
   };
 })();
 
@@ -6581,38 +6749,40 @@ function Mdo({ bladen, tekst, sluit, meld }) {
 
 /* ---------- Back-up ---------- */
 function Backup({ meld }) {
-  const [dl, setDl] = useState(null), [items, setItems] = useState(null), inArtifact = !!window.claude?.use, bezig = useRef(false);
+  const [dl, setDl] = useState(null), [items, setItems] = useState(null), [dicht, setDicht] = useState(null), veilig = Opslag.beveiligd(), inArtifact = !!window.claude?.use, bezig = useRef(false);
   useEffect(() => { let leeft = true; inArtifact && claude.use('downloads').then(d => leeft && setDl(d), () => {}); return () => { leeft = false; }; }, []);
   const bewaar = async () => {
-    const naam = `zorgkompas-backup-${vandaag()}.json`, data = Opslag.backup();
+    const naam = `zorgkompas-backup-${vandaag()}.json`, veiligNu = veilig;
     try {
+      const data = await Opslag.backup();
       if (dl) await dl.save({ filename: naam, data });
       else { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' })); a.download = naam; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
-      meld('Back-up aangeboden. Bewaar het bestand op een beveiligde plek, niet enkel op dit toestel.');
+      meld(veiligNu ? 'Back-up aangeboden, versleuteld met je wachtwoord.' : 'Back-up aangeboden. Bewaar het bestand op een beveiligde plek, niet enkel op dit toestel.');
     } catch (e) { meld(e?.code === 'declined' ? 'Back-up niet opgeslagen' : 'Een back-up opslaan lukt hier niet.'); }
   };
   const kies = async e => {
     const best = e.target.files[0]; e.target.value = '';
     if (!best) return;
-    try { bezig.current = false; setItems(Opslag.leesBackup(await best.text())); } catch { meld('Dit is geen leesbare back-up van ZorgKompas. Kies een ander bestand.'); }
+    let tekst = ''; try { bezig.current = false; tekst = await best.text(); setItems(await Opslag.leesBackup(tekst)); } catch (e) { if (e.code === 'vraag') setDicht(tekst); else meld('Dit is geen leesbare back-up van ZorgKompas. Kies een ander bestand.'); }
   };
-  const zetTerug = vervangen => { if (bezig.current) return; bezig.current = true; const r = Opslag.zetTerug(items, vervangen); setItems(null); meld(r.gelukt ? 'Back-up teruggezet' : 'Back-up ingelezen, maar nog niet opgeslagen', r.terug); };
+  const zetTerug = async vervangen => { if (bezig.current) return; bezig.current = true; const r = Opslag.zetTerug(items, vervangen); setItems(null); meld(await r.gelukt ? 'Back-up teruggezet' : 'Back-up ingelezen, maar nog niet opgeslagen', r.terug); };
   return html`<section className="mt-12 pt-6 border-t border-lijn max-w-3xl"><h2 className="font-bold text-lg">Back-up</h2>
-    <p className="text-zacht mt-1 mb-3">Je trajecten en observaties staan enkel in deze browser. Collega’s zien ze niet, en wie de browsergegevens wist, is ze kwijt.</p>
+    <p className="text-zacht mt-1 mb-3">Je trajecten en observaties staan enkel in deze browser. Collega’s zien ze niet, en wie de browsergegevens wist, is ze kwijt.${veilig ? ' Een back-up is versleuteld met je wachtwoord van dat moment.' : ' Een back-up zonder wachtwoord kan iedereen lezen die het bestand heeft.'}</p>
     <div className="flex flex-wrap gap-2">${(dl || !inArtifact) && html`<button type="button" className=${K.tweede} onClick=${bewaar}><${Ico} n="download"/>Back-up opslaan</button>`}
       <label className=${K.tweede + ' cursor-pointer bestand'}><${Ico} n="upload"/>Back-up terugzetten<input id="backup-bestand" type="file" accept=".json,application/json" className="sr-only" onChange=${kies}/></label></div>
-    ${items && html`<${Venster} titel="Back-up terugzetten" sluit=${() => setItems(null)}><p className="mb-5">Deze back-up bevat ${meervoud(items.filter(i => !i.verwijderd && i.data.soort !== 'observatie').length, 'traject', 'trajecten')} en ${meervoud(items.filter(i => !i.verwijderd && i.data.soort === 'observatie').length, 'observatie', 'observaties')}. Samenvoegen behoudt wat hier al staat en neemt telkens de laatste wijziging. Vervangen verwijdert wat niet in de back-up zit.</p>
+    ${dicht && html`<${Venster} titel="Beveiligde back-up" sluit=${() => setDicht(null)}><${WachtwoordForm} velden=${[['nu', 'Wachtwoord van deze back-up']]} knop="Openen" doe=${async ({ nu }) => { const l = await Opslag.leesBackup(dicht, nu); setDicht(null); setItems(l); }}/></${Venster}>`}
+    ${items && html`<${Venster} titel="Back-up terugzetten" sluit=${() => setItems(null)}><p className="mb-5">Deze back-up bevat ${meervoud(items.filter(i => !i.verwijderd && i.data.soort !== 'observatie').length, 'traject', 'trajecten')} en ${meervoud(items.filter(i => !i.verwijderd && i.data.soort === 'observatie').length, 'observatie', 'observaties')}. Samenvoegen behoudt wat hier al staat en neemt telkens de laatste wijziging. Vervangen verwijdert wat niet in de back-up zit.</p>${!veilig && Slot.kan() && html`<p className="mb-5 rounded-knop bg-letopzacht text-letop px-4 py-3">Op dit toestel is nog geen wachtwoord ingesteld. Wat je terugzet, staat hier dus leesbaar.</p>`}
       <div className="flex flex-wrap gap-2"><button type="button" className=${K.hoofd} onClick=${() => zetTerug(false)}>Samenvoegen</button><button type="button" className=${K.tweede} onClick=${() => zetTerug(true)}>Alles vervangen</button></div></${Venster}>`}</section>`;
 }
 
 /* ---------- App ---------- */
-function App({ begin }) {
+function App({ begin, vergrendel }) {
   const naamUitHash = () => TABS[location.hash.slice(1)] ? location.hash.slice(1) : 'observatie';
   const [tab, setTab] = useState(naamUitHash);
   const [ui, setUi] = useState(() => netjes(begin?.ui));
   const [reflecteer, setReflecteer] = useState(null);
   const [mdo, setMdo] = useState(null);
-  const [melding, setMelding] = useState(null);
+  const [melding, setMelding] = useState(() => begin?.melding || null), [slotVenster, setSlotVenster] = useState('');
   const [doel, setDoel] = useState(null), [zoek, setZoek] = useState(''), [kennis, setKennis] = useState('kaders');
   const [weergave, setWeergave] = useState('trajecten'), [dossier, setDossierRuw] = useState(null);
   useSyncExternalStore(Opslag.volg, Opslag.foto);
@@ -6622,7 +6792,7 @@ function App({ begin }) {
   const zet = x => setUi(u => ({ ...u, ...(x.niveau && x.niveau !== u.niveau && !('voorNaam' in x) ? { voorNaam: '' } : {}), ...x }));
   const setDossier = s => { setDossierRuw(s); if (s) setWeergave('dossiers'); scrollTo(0, 0); };
 
-  useEffect(() => { Opslag.zetUi(ui); window.claude?.hot?.snapshot?.(() => ({ ui })); }, [ui]);
+  useEffect(() => { Opslag.zetUi(ui); window.claude?.hot?.snapshot?.(() => Opslag.beveiligd() ? {} : { ui }); }, [ui]);
   // tweede tik van een dubbele tik telt niet als het scherm intussen veranderd is
   useEffect(() => {
     let vorig = null;
@@ -6633,20 +6803,31 @@ function App({ begin }) {
   useEffect(() => { if (!melding) return; const t = setTimeout(() => setMelding(null), melding.terug ? 9000 : 5000); return () => clearTimeout(t); }, [melding]);
   useEffect(() => { if (status !== 'fout') return; const t = setInterval(() => Opslag.opnieuw(), 5000); return () => clearInterval(t); }, [status]);
 
+  const sluitAf = async () => { if (!await vergrendel()) meld('Nog niet alles is opgeslagen. We proberen het opnieuw.'); };
+  // een kwartier niets gedaan: vergrendelen
+  useEffect(() => {
+    if (!Opslag.beveiligd()) return;
+    let laatst = Date.now(); const leeft = () => { laatst = Date.now(); }, kijk = () => Date.now() - laatst > 15 * 60000 && vergrendel(), wat = ['pointerdown', 'keydown', 'wheel', 'touchmove'];
+    const eerst = e => { if (Date.now() - laatst > 15 * 60000) { e.preventDefault(); e.stopPropagation(); kijk(); } else leeft(); };
+    wat.forEach(w => addEventListener(w, eerst, { capture: true, passive: false })); document.addEventListener('visibilitychange', kijk); const t = setInterval(kijk, 15000);
+    return () => { wat.forEach(w => removeEventListener(w, eerst, { capture: true })); document.removeEventListener('visibilitychange', kijk); clearInterval(t); };
+  }, [Opslag.beveiligd()]);
   const ga = naam => { setTab(naam); if (location.hash !== '#' + naam) location.hash = naam; scrollTo(0, 0); };
   const meld = (tekst, terug) => setMelding({ tekst, terug, id: Math.random() });
+  // pas zeggen dat het bewaard is als het zo is; met een wachtwoord duurt dat even
+  const naBewaren = async (rs, tekst, terug) => { const ok = (await Promise.all(rs.map(r => r.gelukt))).every(Boolean); meld(ok || Opslag.status() === 'geen' ? tekst : 'Nog niet opgeslagen. We proberen het opnieuw.', terug); };
   const bewaar = (t, tekst, naTerug) => {
     const r = Opslag.zet(t.id, t);
-    if (tekst) meld(r.gelukt || status === 'geen' ? tekst : 'Nog niet opgeslagen. We proberen het opnieuw.', () => { r.terug(); naTerug?.(); });
+    if (tekst) naBewaren([r], tekst, () => { r.terug(); naTerug?.(); });
   };
-  const verwijder = t => { const r = Opslag.verwijder(t.id); meld(`${t.naam} verwijderd`, r.terug); };
+  const verwijder = t => { const r = Opslag.verwijder(t.id); naBewaren([r], `${t.naam} verwijderd`, r.terug); };
   const start = s => {
     const { vervangt, ...rest } = s, id = nieuwId('t');
     const oud = lijst.find(t => t.id === vervangt);
     const a = Opslag.zet(id, { ...rest, id, naam: s.naam.trim(), doel: s.doel.trim(), start: vandaag(), status: 'actief', eerder: oud ? [...(oud.eerder || []), oud.interventie] : [], aanpassingen: [], reflecties: [] });
     const b = oud && Opslag.zet(oud.id, { ...oud, status: 'vervangen' });
     zet({ start: null, voorNaam: '' }); setReflecteer(null); if (!oud) { setDossier(null); setWeergave('trajecten'); } ga('trajecten');
-    meld(a.gelukt || status === 'geen' ? `${INT[s.interventie].titel} gestart` : 'Nog niet opgeslagen. We proberen het opnieuw.', () => { a.terug(); b && b.terug(); });
+    naBewaren(b ? [a, b] : [a], `${INT[s.interventie].titel} gestart`, () => { a.terug(); b && b.terug(); });
   };
   const naarKader = id => { setZoek(''); setKennis('kaders'); setDoel({ id }); ga('kennisbank'); };
   const naarBron = id => { setKennis('bronnen'); setDoel({ bron: id }); ga('kennisbank'); };
@@ -6658,7 +6839,7 @@ function App({ begin }) {
   };
   const samen = (acties, tekst) => { // meerdere wijzigingen met één keer ongedaan maken
     const rs = acties.map(f => f());
-    meld(rs.every(r => r.gelukt) || status === 'geen' ? tekst : 'Nog niet opgeslagen. We proberen het opnieuw.', () => rs.slice().reverse().forEach(r => r.terug()));
+    naBewaren(rs, tekst, () => rs.slice().reverse().forEach(r => r.terug()));
   };
   const noteer = o => zet({ obs: { naam: '', niveau: 'kind', type: ui.type, bt: btVan(ui), rol: ui.rol, datum: vandaag(), situatie: '', tags: [], vaak: {}, notitie: '', domein: ui.domein, ...o } });
   const bewaarObs = ({ vast, uitWizard, domein, ...o }) => {
@@ -6691,16 +6872,17 @@ function App({ begin }) {
   return html`<div className="min-h-full">
     <header className="balk sticky top-0 z-10 bg-balk text-white"><div className="mx-auto max-w-6xl px-4 sm:px-6 flex flex-wrap items-center gap-x-8 sm:min-h-[4.5rem]">
       <div className="flex items-center gap-3 py-2"><${Merk}/><span className="kop leading-tight"><span className="text-lg sm:text-xl">ZorgKompas</span> <span className="block text-sm font-normal">Lager Onderwijs</span></span></div>
-      <nav aria-label="Hoofdnavigatie" className="w-full md:w-auto md:ml-auto"><ul className="grid grid-cols-[1fr_auto_1fr] md:flex gap-1 pb-2 md:pb-0">${Object.entries(TABS).map(([id, [lang, kort]]) => html`<li key=${id}>
+      ${Opslag.beveiligd() && html`<button type="button" className="ml-auto md:order-last md:-ml-4 min-h-11 px-3 rounded-knop inline-flex items-center gap-2 hover:bg-white/15" onClick=${sluitAf}><${Ico} n="lock" m=${18}/><span className="max-[400px]:sr-only">Vergrendel</span></button>`}<nav aria-label="Hoofdnavigatie" className="w-full md:w-auto md:ml-auto"><ul className="grid grid-cols-[1fr_auto_1fr] md:flex gap-1 pb-2 md:pb-0">${Object.entries(TABS).map(([id, [lang, kort]]) => html`<li key=${id}>
         <a href=${'#' + id} aria-current=${tab === id ? 'page' : undefined} onClick=${e => { e.preventDefault(); if (id === 'trajecten') { setReflecteer(null); setDossier(null); } id === 'kennisbank' && setDoel(null); ga(id); }}
           className=${'flex items-center justify-center gap-1.5 min-h-11 px-2 sm:px-4 rounded-knop text-center ' + (tab === id ? 'bg-white text-balk font-bold' : 'text-white hover:bg-white/15')}>
           <${Ico} n=${TABICOON[id]} m=${18} c="hidden sm:block"/><span className="hidden sm:inline">${lang}</span><span className="sm:hidden">${kort}</span>${id === 'trajecten' && aanDeBeurt > 0 && html`<span className="rounded-full bg-letopvol text-black text-sm font-bold min-w-6 h-6 px-1.5 grid place-items-center" aria-label=${meervoud(aanDeBeurt, 'reflectie', 'reflecties') + ' aan de beurt'}>${aanDeBeurt}</span>`}</a></li>`)}</ul></nav></div></header>
     <main className="mx-auto max-w-6xl px-4 sm:px-6 py-8 sm:py-10">
       ${status === 'geen' && html`<p role="alert" className="mb-6 rounded-knop bg-letopzacht text-letop font-bold px-4 py-3">Deze browser laat niet toe om gegevens te bewaren. Wat je invult, verdwijnt als je de pagina sluit.</p>`}
-      ${status === 'fout' && html`<div role="alert" className="mb-6 rounded-knop bg-foutzacht text-fout px-4 py-3 flex flex-wrap items-center gap-3"><strong>Je laatste wijziging is nog niet opgeslagen. Laat deze pagina open of maak een back-up.</strong><button type="button" className=${K.tweede} onClick=${() => Opslag.opnieuw() && meld('Alles is opgeslagen')}>Opnieuw proberen</button></div>`}
+      ${status === 'fout' && html`<div role="alert" className="mb-6 rounded-knop bg-foutzacht text-fout px-4 py-3 flex flex-wrap items-center gap-3"><strong>Je laatste wijziging is nog niet opgeslagen. Laat deze pagina open of maak een back-up.</strong><button type="button" className=${K.tweede} onClick=${async () => { if (await Opslag.opnieuw()) meld('Alles is opgeslagen'); }}>Opnieuw proberen</button></div>`}
       ${Opslag.onleesbaar() > 0 && html`<p role="alert" className="mb-6 rounded-knop bg-letopzacht text-letop px-4 py-3">${meervoud(Opslag.onleesbaar(), 'traject kan', 'trajecten kunnen')} niet gelezen worden. Er is niets overschreven. Zet een back-up terug als je er een hebt.</p>`}
+      ${tab === 'trajecten' && status !== 'geen' && Slot.kan() && !Opslag.beveiligd() && [...lijst, ...Opslag.observaties()].some(x => !x.voorbeeld) && html`<div className="mb-6 rounded-knop bg-letopzacht text-letop px-4 py-3 flex flex-wrap items-center gap-3"><strong className="flex-1 basis-60">Je notities zijn nog niet beveiligd met een wachtwoord.</strong><button type="button" className=${K.tweede} onClick=${() => setSlotVenster('nieuw')}><${Ico} n="lock" m=${18}/>Wachtwoord instellen</button></div>`}
       ${tab === 'observatie' && html`<${Observatie} ...${{ ui, zet, naarKader, naarBron, naarSituaties, noteer }}/>`}
-      ${tab === 'trajecten' && html`<${Trajecten} ...${{ lijst, dossiers, ui, zet, reflecteer, setReflecteer, bewaar, verwijder, naarKader, naarBron, exporteer, weergave, setWeergave, dossier, setDossier, noteer, verwijderObs, verwijderDossier, hernoem, zoekAanpak, exporteerDossier }} toonDossier=${d => setMdo({ dossier: d.sleutel })} toonMdo=${setMdo} backup=${html`<${Backup} meld=${meld}/>`} naarNieuw=${() => { zet({ ...LEEG, formulieren: ui.formulieren }); ga('observatie'); }}/>`}
+      ${tab === 'trajecten' && html`<${Trajecten} ...${{ lijst, dossiers, ui, zet, reflecteer, setReflecteer, bewaar, verwijder, naarKader, naarBron, exporteer, weergave, setWeergave, dossier, setDossier, noteer, verwijderObs, verwijderDossier, hernoem, zoekAanpak, exporteerDossier }} toonDossier=${d => setMdo({ dossier: d.sleutel })} toonMdo=${setMdo} backup=${html`<div><${Beveiliging} open=${setSlotVenster}/><${Backup} meld=${meld}/></div>`} naarNieuw=${() => { zet({ ...LEEG, formulieren: ui.formulieren }); ga('observatie'); }}/>`}
       ${tab === 'kennisbank' && html`<${Kennisbank} ...${{ doel, zoek, setZoek, kennis, setKennis, naarBron, naarKader, gebruik }}/>`}
     </main>
     <footer className="mx-auto max-w-6xl px-4 sm:px-6 pb-28 text-sm text-zacht"><${Installeren}/><p className="border-t border-lijn pt-5 max-w-[80ch]">De voorstellen komen uit een vaste, ingebouwde kennisbank. Ze ondersteunen je overleg en vervangen geen diagnostiek of advies van het CLB.</p></footer>
@@ -6708,6 +6890,7 @@ function App({ begin }) {
     ${ui.obs && html`<${ObsVenster} o=${ui.obs} zet=${zet} klaar=${bewaarObs} dossiers=${dossiers}/>`}
     <datalist id="namen">${dossiers.filter(d => d.niveau === (ui.start || ui.obs || ui).niveau).map(d => html`<option key=${d.sleutel} value=${d.naam}/>`)}</datalist>
     ${bladen.length > 0 && html`<${Mdo} bladen=${bladen} tekst=${mdoDossier ? dossierTekst(mdoDossier) : mdoTekst(mdoLijst)} sluit=${() => setMdo(null)} meld=${meld}/>`}
+    ${slotVenster && html`<${SlotVenster} soort=${slotVenster} sluit=${() => setSlotVenster('')} meld=${meld}/>`}
     <${Melding} melding=${melding} sluit=${() => setMelding(null)}/>
   </div>`;
 }
@@ -7063,6 +7246,58 @@ function Situaties({ gebruik, naarKader }) {
         <button type="button" className=${K.hoofd + ' mt-5'} onClick=${() => gebruik(s)}><${Ico} n="arrow-right"/>Vertrek van deze situatie</button></div></details>`)}</div></div>`;
 }
 
+/* ---------- Schermen voor het wachtwoord ---------- */
+/* velden: [id, naam, hulp?]. 'nieuw' en 'nog' horen samen. doe(waarden) mag een fout gooien met code 'wachtwoord'. */
+function WachtwoordForm({ velden, knop, icoon = 'lock', doe, extra, children }) {
+  const [w, setW] = useState({}), [zie, setZie] = useState(false), [fout, setFout] = useState(null), [bezig, setBezig] = useState(false), ref = useRef(), slot = useRef(false);
+  useEffect(() => { ref.current.querySelector('input:not([hidden])').focus(); }, []); // na het openen van het venster
+  const naar = (id, tekst) => { setFout({ id, tekst }); requestAnimationFrame(() => ref.current?.querySelector('#ww-' + id)?.focus()); };
+  const klaar = async e => {
+    e.preventDefault(); if (slot.current) return;
+    for (const [id] of velden) { if (!w[id]) return naar(id, 'Vul dit wachtwoord in.'); const z = id === 'nieuw' && zwak(w.nieuw); if (z) return naar(id, z); }
+    if (w.nieuw !== undefined) { if (w.nieuw !== w.nog) return naar('nog', 'De twee wachtwoorden zijn niet gelijk.'); }
+    slot.current = true; setBezig(true); setFout(null);
+    try { await doe(w); } catch (f) { f.code === 'wachtwoord' ? naar('nu', 'Dit wachtwoord klopt niet.') : naar(velden[0][0], f.code === 'kapot' ? 'De beveiliging is beschadigd. Er is niets overschreven. Zet een back-up terug als je er een hebt.' : 'Dit lukte niet. Er is niets gewijzigd. Probeer opnieuw.'); }
+    slot.current = false; setBezig(false);
+  };
+  return html`<form ref=${ref} onSubmit=${klaar} className="space-y-4"><input type="text" name="gebruiker" autoComplete="username" value="ZorgKompas" readOnly hidden/>
+    ${children}${velden.map(([id, naam, hulp]) => html`<div key=${id}><label className=${K.label} htmlFor=${'ww-' + id}>${naam}</label>${hulp && html`<p id=${'wh-' + id} className="text-sm text-zacht mb-1">${hulp}</p>`}
+      <input id=${'ww-' + id} type=${zie ? 'text' : 'password'} className=${K.veld} value=${w[id] || ''} autoComplete=${id === 'nu' ? 'current-password' : 'new-password'} autoCapitalize="none" spellCheck="false" aria-invalid=${fout?.id === id} aria-describedby=${fout?.id === id ? 'ww-fout' : hulp ? 'wh-' + id : undefined} onChange=${e => setW({ ...w, [id]: e.target.value })}/></div>`)}
+    <button type="button" className=${K.stil + ' -ml-2'} aria-pressed=${zie} onClick=${() => setZie(!zie)}><${Ico} n=${zie ? 'eye-off' : 'eye'} m=${18}/>${zie ? 'Verberg wachtwoord' : 'Toon wachtwoord'}</button>
+    <div role="alert" id="ww-fout">${fout && html`<p className="rounded-knop bg-foutzacht text-fout font-bold px-4 py-3">${fout.tekst}</p>`}</div>${extra}
+    <button className=${K.hoofd} aria-disabled=${bezig}><${Ico} n=${icoon}/>${bezig ? 'Even geduld' : knop}</button></form>`;
+}
+
+const NIEUWVELD = [['nieuw', 'Nieuw wachtwoord', 'Minstens 10 tekens. Drie of vier losse woorden zijn sterk en goed te onthouden.'], ['nog', 'Herhaal het wachtwoord']];
+function SlotVenster({ soort, sluit, meld }) {
+  const klaar = tekst => { sluit(); meld(tekst); };
+  if (soort === 'nieuw') return html`<${Venster} titel="Wachtwoord instellen" sluit=${sluit}><${WachtwoordForm} velden=${NIEUWVELD} knop="Wachtwoord instellen" doe=${async w => { await Opslag.beveilig(w.nieuw); klaar('Wachtwoord ingesteld. Je notities zijn nu versleuteld.'); }}
+    extra=${html`<p className="rounded-knop bg-letopzacht text-letop px-4 py-3"><strong>Schrijf het op een veilige plek op.</strong> Niemand kan het herstellen. Vergeet je het, dan ben je je notities kwijt.</p>`}/></${Venster}>`;
+  if (soort === 'wijzig') return html`<${Venster} titel="Wachtwoord wijzigen" sluit=${sluit}><${WachtwoordForm} velden=${[['nu', 'Huidig wachtwoord'], ...NIEUWVELD]} knop="Wachtwoord wijzigen" doe=${async w => { await Opslag.wijzig(w.nu, w.nieuw); klaar('Wachtwoord gewijzigd'); }}
+    extra=${html`<p className="text-zacht">Oude back-ups houden hun oude wachtwoord.</p>`}/></${Venster}>`;
+  return html`<${Venster} titel="Wachtwoord weghalen" sluit=${sluit}><${WachtwoordForm} velden=${[['nu', 'Huidig wachtwoord']]} knop="Wachtwoord weghalen" doe=${async w => { await Opslag.haalWeg(w.nu); klaar('Wachtwoord weggehaald. Je notities zijn weer leesbaar op dit toestel.'); }}>
+    <p>Je notities blijven staan, maar iedereen die deze browser kan gebruiken, kan ze dan lezen.</p></${WachtwoordForm}></${Venster}>`;
+}
+
+function Beveiliging({ open }) {
+  const aan = Opslag.beveiligd();
+  return html`<section className="mt-12 pt-6 border-t border-lijn max-w-3xl"><h2 className="font-bold text-lg">Beveiliging</h2>
+    <p className="text-zacht mt-1 mb-3">${!Slot.kan() ? 'Deze browser kan geen notities versleutelen. Schrijf hier niets over echte leerlingen.' : aan ? 'Je notities zijn versleuteld op dit toestel. Na een kwartier zonder activiteit of als je de app sluit, heb je je wachtwoord weer nodig. Back-ups van vóór het wachtwoord zijn niet versleuteld: wis die.' : 'Je notities staan leesbaar op dit toestel. Met een wachtwoord worden ze versleuteld, ook in je back-ups.'}</p>
+    ${Slot.kan() && Opslag.status() !== 'geen' && html`<div className="flex flex-wrap gap-2">${aan ? html`<button type="button" className=${K.tweede} onClick=${() => open('wijzig')}><${Ico} n="pencil-line"/>Wachtwoord wijzigen</button><button type="button" className=${K.stil} onClick=${() => open('weg')}>Wachtwoord weghalen</button>`
+      : html`<button type="button" className=${K.tweede} onClick=${() => open('nieuw')}><${Ico} n="lock"/>Wachtwoord instellen</button>`}</div>`}</section>`;
+}
+
+function Slotscherm({ open, wis }) {
+  const [zeker, setZeker] = useState(false);
+  return html`<div className="min-h-full"><header className="bg-balk text-white"><div className="mx-auto max-w-6xl px-4 sm:px-6 flex items-center gap-3 min-h-[4.5rem]"><${Merk}/><span className="kop leading-tight"><span className="text-lg sm:text-xl">ZorgKompas</span> <span className="block text-sm font-normal">Lager Onderwijs</span></span></div></header>
+    <main className="mx-auto max-w-xl px-4 sm:px-6 py-8 sm:py-12"><div className=${K.kaart + ' p-5 sm:p-8'}><h1 className=${K.h1}>ZorgKompas is vergrendeld</h1><p className="mt-2 mb-6">Geef je wachtwoord om verder te werken.</p>
+      <${WachtwoordForm} velden=${[['nu', 'Wachtwoord']]} knop="Ontgrendelen" doe=${({ nu }) => open(nu)}/></div>
+      <details className="mt-6"><summary className="min-h-11 flex items-center cursor-pointer text-hoofd font-bold underline underline-offset-4">Wachtwoord vergeten?</summary>
+        <p>Niemand kan je wachtwoord herstellen, ook de maker van de app niet. Je kan enkel opnieuw beginnen. Heb je een back-up waarvan je het wachtwoord kent, dan zet je die daarna terug.</p>
+        <label className="mt-3 min-h-11 flex items-center gap-3"><input type="checkbox" className="w-5 h-5 shrink-0 accent-[var(--hoofd)]" checked=${zeker} onChange=${e => setZeker(e.target.checked)}/>Ik begrijp dat mijn notities op dit toestel verdwijnen.</label>
+        ${zeker && html`<button type="button" className=${K.tweede + ' mt-2'} onClick=${wis}><${Ico} n="trash-2"/>Wis alles en begin opnieuw</button>`}</details></main></div>`;
+}
+
 /* ---------- Op je toestel zetten: enkel in de zelfstandige versie ---------- */
 let vraagInstallatie = null;
 if (window.ZELFSTANDIG) {
@@ -7083,10 +7318,16 @@ function Installeren() {
 }
 
 /* ---------- Start ---------- */
-function startApp(data) {
-  Opslag.start(voorbeeldTrajecten);
-  ReactDOM.createRoot(document.getElementById('app')).render(html`<${App} begin=${data?.ui ? data : { ui: Opslag.leesUi() }}/>`);
+let wortel = null, keer = 0;
+async function startApp(data, extra = {}) {
+  wortel ||= ReactDOM.createRoot(document.getElementById('app'));
+  const toon = async uiVast => { const ui = uiVast || await Opslag.leesUi(); wortel.render(html`<${App} key=${++keer} begin=${{ ui, ...extra }} vergrendel=${vergrendel}/>`); };
+  Opslag.bijHerstart(() => startApp());
+  if (Opslag.heeftSlot()) return wortel.render(html`<${Slotscherm} key=${++keer} open=${async ww => { await Opslag.ontgrendel(ww, voorbeeldTrajecten); await toon(); }}
+    wis=${() => { const terug = Opslag.wisAlles(); startApp(null, { melding: { tekst: 'Alles gewist', terug: () => { terug(); startApp(); } } }); }}/>`);
+  Opslag.start(voorbeeldTrajecten); await toon(data?.ui);
 }
+async function vergrendel() { if (!await Opslag.vergrendel()) return false; await startApp(); scrollTo(0, 0); return true; }
 if (window.claude?.hot?.ready) window.claude.hot.ready(startApp); else startApp(window.claude?.hot?.data);
 
 }

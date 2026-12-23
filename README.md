@@ -7,7 +7,9 @@ De voorstellen ondersteunen je overleg. Ze vervangen geen diagnostiek of advies 
 ## Privacy
 
 - Wat je invult, blijft in de browser van je eigen toestel. Het komt niet in deze map en niet op een server.
-- De notities op je toestel zijn niet versleuteld. Vul geen echte leerlingen in zonder akkoord van je school.
+- Stel een wachtwoord in bij Trajecten & opvolging. Dan zijn je notities en back-ups versleuteld (AES-GCM, sleutel uit je wachtwoord met PBKDF2). Zonder wachtwoord staan ze leesbaar op je toestel.
+- Een vergeten wachtwoord kan niemand herstellen.
+- Vul geen echte leerlingen in zonder akkoord van je school.
 - **Zet nooit back-ups, namen of gegevens van leerlingen in deze map. Ze is openbaar.**
 
 ## Online zetten

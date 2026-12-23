@@ -1,6 +1,6 @@
 const v = n => `var(--${n})`;
 const namen = 'balk hoofd hoofdsterk hoofdzacht ophoofd grond kaart inkt zacht lijn rand kind kindzacht klas klaszacht school schoolzacht letop letopzacht fout foutzacht leren lerenzacht werken werkenzacht voelen voelenzacht lichaam lichaamzacht'.split(' ');
-module.exports = { content: ['./app.js', './app-opvolging.js', './app-beeld.js', './installeren.js', './data.js', './sjabloon.html'],
+module.exports = { content: ['./app.js', './app-opvolging.js', './app-beeld.js', './installeren.js', './app-slot.js', './start.js', './data.js', './sjabloon.html'],
   theme: { extend: {
     colors: { ...Object.fromEntries(namen.map(n => [n, v(n)])), letopvol: '#F5C26B' },
     borderRadius: { knop: '10px', kaart: '18px', tag: '22px' },
