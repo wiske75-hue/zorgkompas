@@ -20,6 +20,7 @@ body{margin:0;background:var(--grond);color:var(--inkt);font:16px/1.6 "Atkinson 
 .kop{font-family:Andika,"Trebuchet MS",Verdana,sans-serif;font-weight:700;line-height:1.25;text-wrap:balance}
 :focus-visible{outline:3px solid var(--hoofd);outline-offset:2px}
 .band{background:var(--band);box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax);transition:background-color .2s,box-shadow .2s}
+main>.mb-6~div>.band,main>.mb-6~div>div>.band{margin-top:0} /* onder een melding: niet eroverheen schuiven */
 .bg-balk :focus-visible{outline-color:#fff}
 .keuze:has(:checked){border-color:var(--hoofd);background:var(--hoofdzacht)}
 .keuze-niveau:has(:focus-visible),.schaal:has(:focus-visible),.vaak:has(:focus-visible),.bestand:has(:focus-visible){outline:3px solid var(--hoofd);outline-offset:2px}

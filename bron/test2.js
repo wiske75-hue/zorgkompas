@@ -88,6 +88,7 @@ const B = 'https://zk.test/'; let fouten = 0; const ok = (n, c, x = '') => { if 
     await knop(p, /Start interventie & plan/).first().click(); ok(N('naam staat al ingevuld'), await p.inputValue('#start-naam') === 'R., vijfde leerjaar' && await p.getByText('Komt bij wat al bewaard is').isVisible());
     await p.fill('#start-doel', 'Blijft in de klas.'); await knop(p, 'Start interventie', { exact: true }).click(); await p.locator('article', { hasText: 'R., vijfde' }).getByRole('button', { name: 'Alle observaties bekijken' }).click(); await p.getByText('2 observaties en 1 interventie').waitFor(); ok(N('interventie hoort bij hetzelfde kind'), true);
     // voorbeeld en MDO
+    await p.locator('article details > summary').first().click();
     ok(N('eerste stap staat in het traject'), (await p.locator('article').first().innerText(), await p.locator('article details').first().evaluate(e => e.textContent)).includes('Spreek één vaste plek en een pasje af'));
     await knop(p, 'Terug naar het overzicht').click(); await knop(p, /N\., tweede leerjaar/).click(); await foto('6-voorbeeld');
     ok(N('datum staat boven zijn kolom'), await p.evaluate(() => { const x = s => [...document.querySelectorAll(s)].map(e => Math.round(e.getBoundingClientRect().x)); const k = x('[role=columnheader]:not(.sr-only)'); return k.length === 4 && x('[role=cell]').every((v, n) => v === k[n % 4]); }));

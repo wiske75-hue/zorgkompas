@@ -1,8 +1,9 @@
 /* ---------- Observaties kiezen: groep, domein, observatie ---------- */
+const zoekTag = zoekIn(t => TAG[t].naam + ' ' + DOMEINEN[TAG[t].domein].naam);
 function TagKiezer({ tags, kies, domein, zetDomein }) {
   const [zoek, setZoek] = useState('');
-  const groep = groepVan(domein), woorden = plat(zoek).split(' ').filter(Boolean), alle = Object.keys(TAG);
-  const gevonden = woorden.length ? alle.filter(t => woorden.every(w => plat(TAG[t].naam + ' ' + DOMEINEN[TAG[t].domein].naam).includes(w))) : null;
+  const groep = groepVan(domein), woorden = zoekwoorden(zoek), alle = Object.keys(TAG);
+  const gevonden = woorden.length ? alle.filter(t => zoekTag(t, woorden)) : null;
   const tel = ds => tags.filter(t => ds.includes(TAG[t].domein)).length;
   const bol = n => n > 0 && html`<span className="rounded-full bg-hoofd text-ophoofd text-sm font-bold min-w-6 h-6 px-1.5 grid place-items-center" aria-label=${n + ' gekozen'}>${n}</span>`;
   const knop = id => { const aan = tags.includes(id); return html`<button type="button" key=${id} aria-pressed=${aan} onClick=${() => kies(id)}
@@ -72,7 +73,7 @@ function ObsVenster({ o, zet, klaar, dossiers }) {
 const telling = d => [d.observaties.length && meervoud(d.observaties.length, 'observatie', 'observaties'), d.trajecten.length && meervoud(d.trajecten.length, 'interventie', 'interventies')].filter(Boolean).join(' en ');
 function Dossiers({ dossiers, setDossier, noteer }) {
   const [zoek, setZoek] = useState('');
-  const lijst = dossiers.filter(d => plat(d.naam).includes(plat(zoek)));
+  const naam = plat(zoek), lijst = dossiers.filter(d => plat(d.naam).includes(naam));
   const nieuw = html`<button type="button" className=${K.hoofd} onClick=${() => noteer({})}><${Ico} n="plus"/>Observatie toevoegen</button>`;
   if (!dossiers.length) return html`<div className=${K.kaart + ' p-8 max-w-2xl'}><p className="text-lg font-bold">Er is nog niets bewaard.</p><p className="mt-1 mb-4">Noteer een eerste observatie. Bij de volgende zie je hier wat terugkomt en wat verandert.</p>${nieuw}</div>`;
   return html`<div><div className="flex flex-wrap items-end justify-between gap-4 mb-6">${dossiers.length > 5 ? html`<div className="w-full max-w-sm"><label className=${K.label} htmlFor="dossierzoek">Zoek op naam</label><input id="dossierzoek" type="search" className=${K.veld} value=${zoek} onChange=${e => setZoek(e.target.value)}/><p className="text-sm text-zacht mt-1" aria-live="polite">${lijst.length} van ${dossiers.length}</p></div>` : html`<p className="text-zacht max-w-[50ch]">Alles over hetzelfde kind of dezelfde klas staat samen, op naam.</p>`}${nieuw}</div>
@@ -81,7 +82,7 @@ function Dossiers({ dossiers, setDossier, noteer }) {
       <span className="text-sm text-zacht mt-2">${top ? `Vaakst gezien: ${TAG[top.tag].naam.toLowerCase()}, ${top.gezien} keer.` : `Laatst bijgewerkt op ${datum(d.laatst)}.`}</span></button></li>`; })}</ul></div>`;
 }
 
-const kort = s => new Date(s + 'T00:00').toLocaleDateString('nl-BE', { day: 'numeric', month: 'short' });
+const kort = maakDatum({ day: 'numeric', month: 'short' });
 /* Tabel: rijen zijn observaties, kolommen de laatste zes momenten */
 function WatKomtTerug({ d }) {
   const [alles, setAlles] = useState(false);
@@ -176,24 +177,26 @@ function Kennisbank({ kennis, setKennis, ...x }) {
 
 const MAT_BIJ = {}; // materiaal -> observaties waar het bij helpt
 for (const t of Object.keys(TAG)) for (const m of GERICHT[t].mat) (MAT_BIJ[m.id] ||= []).push(t);
+const zoekMateriaal = zoekIn(m => [m.naam, m.wat, m.maak, ...LINKS.filter(l => l.m.includes(m.id)).map(l => l.naam + ' ' + l.site), ...MAT_BIJ[m.id].map(t => TAG[t].naam)].join(' '));
 function Materiaalkast() {
-  const [zoek, setZoek] = useState(''), [thema, setThema] = useState(''), [aantal, setAantal] = useState(12), woorden = plat(zoek).split(' ').filter(Boolean);
-  const lijst = Object.values(MATERIAAL).filter(m => (!thema || MAT_BIJ[m.id].some(t => TAG[t].domein === thema)) && woorden.every(w => plat([m.naam, m.wat, m.maak, ...LINKS.filter(l => l.m.includes(m.id)).map(l => l.naam + ' ' + l.site), ...MAT_BIJ[m.id].map(t => TAG[t].naam)].join(' ')).includes(w)));
+  const [zoek, setZoek] = useState(''), [thema, setThema] = useState(''), [aantal, setAantal] = useState(12), woorden = zoekwoorden(zoek);
+  const lijst = Object.values(MATERIAAL).filter(m => (!thema || MAT_BIJ[m.id].some(t => TAG[t].domein === thema)) && zoekMateriaal(m, woorden));
   return html`<div><div className="grid sm:grid-cols-2 gap-4 max-w-3xl"><div><label className=${K.label} htmlFor="matzoek">Zoek materiaal</label><input id="matzoek" type="search" className=${K.veld} value=${zoek} onChange=${e => { setZoek(e.target.value); setAantal(12); }} placeholder="Bijvoorbeeld: wachten"/></div>
-      <div><label className=${K.label} htmlFor="matthema">Thema</label><select id="matthema" className=${K.veld} value=${thema} onChange=${e => { setThema(e.target.value); setAantal(12); }}><option value="">Alle thema’s</option>${Object.values(GROEPEN).map(g => html`<optgroup key=${g.naam} label=${g.naam}>${g.d.map(d => html`<option key=${d} value=${d}>${DOMEINEN[d].naam}</option>`)}</optgroup>`)}</select></div></div>
+      <${ThemaKeuze} id="matthema" waarde=${thema} kies=${t => { setThema(t); setAantal(12); }}/></div>
     <p className="text-sm text-zacht mt-3 mb-4" aria-live="polite">${lijst.length} van ${Object.keys(MATERIAAL).length} materialen</p>
     ${!lijst.length && html`<div className=${K.kaart + ' p-6 max-w-xl'}><p className="mb-3">Geen materiaal gevonden. Probeer een korter woord.</p><button type="button" className=${K.tweede} onClick=${() => { setZoek(''); setThema(''); }}>Toon alles</button></div>`}
     <ul className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">${lijst.slice(0, aantal).map(m => html`<li key=${m.id} className=${K.kaart + ' p-5 mat'}><${Tegel} n=${m.icoon} m=${28} maat="w-14 h-14" kl=${KLEURGROEP[groepVan(thema || TAG[MAT_BIJ[m.id][0]].domein)]}/><h2 className="kop text-lg mt-3">${m.naam}</h2><p className="mt-1">${m.wat}</p><p className="mt-2 text-sm text-zacht">${m.maak}</p>${LINKS.some(l => l.m.includes(m.id)) && html`<details className="mt-2"><summary className="min-h-11 flex items-center cursor-pointer text-hoofd font-bold underline underline-offset-4">Kant-en-klaar (${LINKS.filter(l => l.m.includes(m.id)).length})</summary><${LinkLijst} links=${LINKS.filter(l => l.m.includes(m.id))}/></details>`}</li>`)}</ul><p className="mt-6 text-sm text-zacht max-w-[75ch]">${LINKNOOT}</p>
-    ${lijst.length > aantal && html`<button type="button" className=${K.tweede + ' mt-6'} onClick=${() => setAantal(aantal + 24)}><${Ico} n="plus"/>Toon meer (${aantal} van ${lijst.length} getoond)</button>`}</div>`;
+    <${Meer} aantal=${aantal} van=${lijst.length} zet=${setAantal}/></div>`;
 }
 
+const zoekBron = zoekIn(b => [b.aut, b.jaar, b.titel, b.tijd, b.kern, SOORTEN[b.soort], ...(b.d || []).map(d => DOMEINEN[d].naam)].join(' '));
 function Bibliotheek({ doel }) {
   const [zoek, setZoek] = useState(''), [soort, setSoort] = useState(''), [thema, setThema] = useState(''), [aantal, setAantal] = useState(12), [klaar, setKlaar] = useState('');
   const een = doel?.bron && BRONNEN.find(b => b.id === doel.bron), [enkel, setEnkel] = useState(true);
   useEffect(() => { setEnkel(true); if (doel?.bron) { setZoek(''); setSoort(''); setThema(''); } }, [doel]);
-  const woorden = plat(zoek).split(' ').filter(Boolean);
+  const woorden = zoekwoorden(zoek);
   const lijst = een && enkel ? [een] : BRONNEN.filter(b => (!soort || b.soort === soort) && (!thema || (b.d || []).includes(thema)) &&
-    woorden.every(w => plat([b.aut, b.jaar, b.titel, b.tijd, b.kern, SOORTEN[b.soort], ...(b.d || []).map(d => DOMEINEN[d].naam)].join(' ')).includes(w)));
+    zoekBron(b, woorden));
   const wis = () => { setZoek(''); setSoort(''); setThema(''); setEnkel(false); setAantal(12); };
   const filter = f => e => { f(e.target.value); setEnkel(false); setAantal(12); };
   const kopieer = async b => { try { await navigator.clipboard.writeText(verwijzing(b)); setKlaar(b.id); } catch { setKlaar('fout' + b.id); } };
@@ -201,7 +204,7 @@ function Bibliotheek({ doel }) {
     <div className="grid sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr] gap-4 mb-3">
       <div className="sm:col-span-2 lg:col-span-1"><label className=${K.label + ' flex items-center gap-2'} htmlFor="bronzoek"><${Ico} n="search" m=${18}/>Zoek een bron</label><input id="bronzoek" type="search" className=${K.veld} value=${zoek} onChange=${filter(setZoek)} placeholder="Auteur, titel of onderwerp"/></div>
       <div><label className=${K.label} htmlFor="bronsoort">Soort</label><select id="bronsoort" className=${K.veld} value=${soort} onChange=${filter(setSoort)}><option value="">Alle soorten</option>${Object.entries(SOORTEN).map(([id, n]) => html`<option key=${id} value=${id}>${n} (${BRONNEN.filter(b => b.soort === id).length})</option>`)}</select></div>
-      <div><label className=${K.label} htmlFor="bronthema">Thema</label><select id="bronthema" className=${K.veld} value=${thema} onChange=${filter(setThema)}><option value="">Alle thema’s</option>${Object.values(GROEPEN).map(g => html`<optgroup key=${g.naam} label=${g.naam}>${g.d.map(d => html`<option key=${d} value=${d}>${DOMEINEN[d].naam}</option>`)}</optgroup>`)}</select></div></div>
+      <${ThemaKeuze} id="bronthema" waarde=${thema} kies=${t => { setThema(t); setEnkel(false); setAantal(12); }}/></div>
     <p className="text-sm text-zacht mb-5 flex flex-wrap items-center gap-x-3 min-h-11"><span aria-live="polite">${lijst.length} van ${BRONNEN.length} bronnen</span>${(zoek || soort || thema || (een && enkel)) && html`<button type="button" className=${K.stil + ' text-sm'} onClick=${wis}><${Ico} n="rotate-ccw" m=${16}/>Toon alle bronnen</button>`}</p>
     ${!lijst.length && html`<p className=${K.kaart + ' p-6 max-w-xl'}>Geen bron gevonden. Probeer een korter woord of kies een ander thema.</p>`}
     <ul className="space-y-4">${lijst.slice(0, aantal).map(b => { const bij = [...new Set(BRON_BIJ[b.id] || [])], link = bronLink(b); return html`<li key=${b.id} id=${'bron-' + b.id} className=${K.kaart + ' p-5 sm:p-6'}>
@@ -212,14 +215,13 @@ function Bibliotheek({ doel }) {
       ${bij.length > 0 && html`<p className="text-sm text-zacht mt-2">Gebruikt bij: ${bij.map(i => INT[i].titel).join(', ')}.</p>`}
       <div className="flex flex-wrap gap-x-3 mt-2 -ml-2">${link && html`<a className=${K.stil + ' text-sm'} href=${link} target="_blank" rel="noopener noreferrer"><${Ico} n="external-link" m=${16}/>${b.doi ? 'Naar het artikel' : 'Naar de website'}</a>`}
         <button type="button" className=${K.stil + ' text-sm'} onClick=${() => kopieer(b)}><${Ico} n=${klaar === b.id ? 'check' : 'clipboard-copy'} m=${16}/><span aria-live="polite">${klaar === b.id ? 'Verwijzing gekopieerd' : klaar === 'fout' + b.id ? 'Kopiëren is hier geblokkeerd' : 'Kopieer verwijzing'}</span></button></div></li>`; })}</ul>
-    ${lijst.length > aantal && html`<button type="button" className=${K.tweede + ' mt-6'} onClick=${() => setAantal(aantal + 24)}><${Ico} n="plus"/>Toon meer (${aantal} van ${lijst.length} getoond)</button>`}
+    <${Meer} aantal=${aantal} van=${lijst.length} zet=${setAantal}/>
     <p className="mt-8 text-sm text-zacht max-w-[75ch]">Bij ${BRONNEN.filter(b => b.na === 'crossref').length} bronnen zijn auteurs, titel, jaar en tijdschrift vergeleken met Crossref, het register van wetenschappelijke publicaties. De andere zijn teruggevonden op het web. De korte omschrijvingen zijn eigen samenvattingen. Lees de bron zelf voor je er een beslissing op steunt. Voor sommige artikels is een abonnement nodig.</p></div>`;
 }
 
-
+const zoekKader = zoekIn(k => [k.naam, k.kern, ...k.praktijk, k.zeg, k.zoek, k.bron].join(' '));
 function Kaders({ doel, zoek, setZoek, naarBron }) {
-  const woorden = plat(zoek).split(/\s+/).filter(Boolean);
-  const lijst = KADERS.filter(k => { const t = plat([k.naam, k.kern, ...k.praktijk, k.zeg, k.zoek, k.bron].join(' ')); return woorden.every(w => t.includes(w)); });
+  const woorden = zoekwoorden(zoek), lijst = KADERS.filter(k => zoekKader(k, woorden));
   useEffect(() => { if (!doel) return; const el = document.getElementById('kader-' + doel.id); if (el) { el.open = true; el.scrollIntoView({ block: 'start' }); el.querySelector('summary').focus({ preventScroll: true }); } }, [doel]);
   return html`<div>
     <div className="mb-6 max-w-xl"><label className=${K.label + ' flex items-center gap-2'} htmlFor="zoek"><${Ico} n="search" m=${18}/>Zoek een kader of begrip</label>

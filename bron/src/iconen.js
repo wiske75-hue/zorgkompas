@@ -1,4 +1,4 @@
-/* ---------- Iconen uit lucide-react 0.544.0 (ISC-licentie, Lucide Contributors) ----------
+/*! ---------- Iconen uit lucide-react 0.544.0 (ISC-licentie, Lucide Contributors) ----------
    Gemaakt met haal-iconen.js: enkel wat de app gebruikt, in plaats van 560 kB voor alle iconen. */
 const ICONEN = {
   'lock': [["rect",{"width":"18","height":"11","x":"3","y":"11","rx":"2","ry":"2","key":"1w4ew1"}],["path",{"d":"M7 11V7a5 5 0 0 1 10 0v4","key":"fwvmzm"}]],

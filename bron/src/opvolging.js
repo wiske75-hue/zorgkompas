@@ -1,6 +1,9 @@
 /* ---------- Opvolging: trajecten en losse observaties samen per kind, klas of school ----------
    Er wordt niets extra bewaard: wie dezelfde naam en hetzelfde niveau heeft, hoort samen. */
 const plat = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
+/* Zoeken: elk woord moet voorkomen. De doorzoekbare tekst wordt één keer per item gemaakt en onthouden. */
+const zoekwoorden = s => plat(s).split(' ').filter(Boolean);
+const zoekIn = tekstVan => { const klaar = new Map(); return (x, woorden) => { if (!woorden.length) return true; let t = klaar.get(x); if (t === undefined) klaar.set(x, t = plat(tekstVan(x))); return woorden.every(w => t.includes(w)); }; };
 const sleutelVan = x => x.niveau + '|' + plat(x.naam);
 const SITUATIES = { instructie: 'Tijdens de uitleg', zelfstandig: 'Zelfstandig werk', groep: 'Groepswerk of kring', overgang: 'Overgang tussen lessen', speelplaats: 'Speelplaats', refter: 'Refter of opvang', turnen: 'Turnles of zwemmen', aankomst: 'Begin of einde van de dag', therapie: 'Therapie of zorgmoment', thuis: 'Thuis, volgens de ouders', heledag: 'De hele dag door' };
 

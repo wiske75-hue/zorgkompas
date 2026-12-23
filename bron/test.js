@@ -84,8 +84,8 @@ let fouten = 0; const ok = (n, c, x = '') => { if (!c) fouten++; console.log((c 
   await knop(p, 'Ongedaan maken').click(); ok('ongedaan maken zet alles terug', await knop(p, 'Vervangen (0)').isVisible() && await p.locator('article').count() === 3);
   const k2 = p.locator('article', { hasText: 'M., derde' }); await k2.getByRole('button', { name: 'Reflecteer & stuur bij' }).click();
   await p.check('#uitvoering-deels'); await p.check('#effect-3'); await p.check('#haalbaar-4'); await knop(p, 'Te weinig tijd').click(); await knop(p, 'Toon vervolgadvies').click(); await p.screenshot({ path: uit + '/8-aanpassen.png', fullPage: true });
-  await knop(p, 'Voeg bijsturing toe').click(); ok('bijsturing in verloop', await k2.locator('text=Bijgestuurd').count() === 2);
-  await k2.locator('summary').click(); await k2.getByRole('button', { name: 'Traject verwijderen' }).click(); ok('verwijderd', await p.locator('article').count() === 2);
+  await knop(p, 'Voeg bijsturing toe').click(); await k2.getByText('Stappen en verloop').click(); ok('bijsturing in verloop', await k2.locator('text=Bijgestuurd').count() === 2);
+  await k2.getByRole('button', { name: 'Traject verwijderen' }).click(); ok('verwijderd', await p.locator('article').count() === 2);
   await knop(p, 'Ongedaan maken').click(); ok('terug na ongedaan maken', await p.locator('article').count() === 3);
   // MDO
   await p.context().grantPermissions(['clipboard-read', 'clipboard-write']);

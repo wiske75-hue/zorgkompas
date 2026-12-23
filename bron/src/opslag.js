@@ -33,12 +33,13 @@ const Opslag = (() => {
   let wacht = new Set();     // ids die nog niet bewaard zijn
   let status = 'ok';         // ok | geen (opslag niet beschikbaar) | fout (schrijven mislukt)
   let onleesbaar = 0;
+  let groep = null;          // bezig met samen(): schrijven en melden gebeurt op het einde
   const luisteraars = new Set();
   const meld = () => luisteraars.forEach(f => f());
   const zetStatus = nieuw => { if (status !== nieuw) { status = nieuw; items = { ...items }; meld(); } }; // nieuw object: het scherm tekent opnieuw
   let sleutel = null, kop = null;   // enkel gevuld als het slot open is
   let rij = Promise.resolve();      // versleuteld schrijven gebeurt één voor één
-  let herstart = () => {}, luistert = false, blijf = false;
+  let herstart = () => {}, luistert = false, blijf = false, leesStraks = 0;
 
   const heeftSlot = () => { try { return localStorage.getItem(SLOTPLEK) !== null; } catch { return false; } };
   const plekken = () => { const uit = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(TPRE) || k === INVOER) uit.push(k); } return uit; };
@@ -94,12 +95,18 @@ const Opslag = (() => {
     } catch { if (sleutel === d) zetStatus('fout'); return false; }
   }
   function zet(id, data, verwijderd = false) {
-    const vorig = items[id];
-    items = { ...items, [id]: { id, data, gewijzigd: Math.max(Date.now(), (vorig?.gewijzigd || 0) + 1), ...(verwijderd ? { verwijderd: true } : {}) } };
+    const vorig = items[id], g = groep, nieuw = { id, data, gewijzigd: Math.max(Date.now(), (vorig?.gewijzigd || 0) + 1), ...(verwijderd ? { verwijderd: true } : {}) };
+    if (g) items[id] = nieuw; else items = { ...items, [id]: nieuw };
     wacht.add(id);
-    const gelukt = schrijf();
-    meld();
-    return { gelukt, terug: () => { vorig && !vorig.verwijderd ? zet(id, vorig.data) : zet(id, vorig?.data ?? data, true); } };
+    const gelukt = g ? null : schrijf();
+    if (!g) meld();
+    return { get gelukt() { return g ? g.gelukt : gelukt; }, terug: () => { vorig && !vorig.verwijderd ? zet(id, vorig.data) : zet(id, vorig?.data ?? data, true); } };
+  }
+  /* Veel wijzigingen na elkaar: één keer schrijven en één keer het scherm bijwerken */
+  function samen(f) {
+    if (groep) return f();
+    const g = groep = {}; items = { ...items };
+    try { return f(); } finally { groep = null; g.gelukt = schrijf(); meld(); }
   }
   function begin(voorbeelden) {
     try {
@@ -117,8 +124,8 @@ const Opslag = (() => {
     addEventListener('storage', async e => {
       if (e.key === SLOTPLEK || !e.key) { if (heeftSlot() || sleutel) { vergeet(); herstart(); } else { lees(); meld(); } return; }
       if (!e.key.startsWith(TPRE)) return;
-      if (sleutel) await leesDicht(); else if (heeftSlot()) return; else lees();
-      meld();
+      // een ander tabblad kan er honderden na elkaar schrijven: één keer lezen volstaat
+      clearTimeout(leesStraks); leesStraks = setTimeout(async () => { if (sleutel) await leesDicht(); else if (heeftSlot()) return; else lees(); meld(); }, 40);
     });
     addEventListener('beforeunload', e => { if (sleutel && wacht.size) e.preventDefault(); });
   }
@@ -172,7 +179,7 @@ const Opslag = (() => {
   let laatsteUi = null, uiWacht = false;
   async function schrijfUi() { uiWacht = false; const d = sleutel; if (!d) return; try { const t = await Slot.dicht(d, INVOER, JSON.stringify(laatsteUi)); if (sleutel === d && localStorage.getItem(SLOTPLEK) === kop) localStorage.setItem(INVOER, t); } catch {} }
   return {
-    start, zet, heeftSlot, ontgrendel, openVanzelf, zetBlijf, beveilig, wijzig, haalWeg, vergrendel, wisAlles,
+    start, zet, samen, heeftSlot, ontgrendel, openVanzelf, zetBlijf, beveilig, wijzig, haalWeg, vergrendel, wisAlles,
     bijHerstart: f => { herstart = f; }, beveiligd: () => !!sleutel, blijft: () => blijf, wilBlijven: () => { try { return localStorage.getItem(PRE + 'blijf') === '1'; } catch { return false; } },
     volg: f => (luisteraars.add(f), () => luisteraars.delete(f)),
     foto: () => items,
@@ -203,14 +210,14 @@ const Opslag = (() => {
     zetTerug(nieuw, vervangen) {
       const voor = items, ids = new Set(nieuw.map(n => n.id));
       const terug = [];
-      for (const n of nieuw) {
+      samen(() => { for (const n of nieuw) {
         const oud = voor[n.id];
         if (!vervangen && oud && oud.gewijzigd >= n.gewijzigd) continue;
         if (!oud && n.verwijderd) continue;
         terug.push(zet(n.id, n.data, !!n.verwijderd));
       }
-      if (vervangen) for (const o of Object.values(voor)) if (!o.verwijderd && !ids.has(o.id)) terug.push(zet(o.id, o.data, true));
-      return { gelukt: Promise.all(terug.map(t => t.gelukt)).then(l => l.every(Boolean)), terug: () => terug.forEach(t => t.terug()) };
+      if (vervangen) for (const o of Object.values(voor)) if (!o.verwijderd && !ids.has(o.id)) terug.push(zet(o.id, o.data, true)); });
+      return { gelukt: Promise.all(terug.map(t => t.gelukt)).then(l => l.every(Boolean)), terug: () => samen(() => terug.forEach(t => t.terug())) };
     },
     async leesUi() { try { const t = localStorage.getItem(INVOER); return JSON.parse(sleutel && Slot.isDicht(t) ? await Slot.open(sleutel, INVOER, t) : t) || null; } catch { return null; } },
     zetUi(ui) {

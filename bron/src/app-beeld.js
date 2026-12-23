@@ -87,9 +87,10 @@ function KantEnKlaar({ tags, x }) {
 }
 
 /* Kennisbank: alle uitgewerkte situaties */
+const zoekSituatie = zoekIn(s => [s.naam, s.zin, s.advies, SITUATIES[s.waar], ...s.tags.map(t => TAG[t].naam), ...s.bt.map(b => 'type ' + b.slice(1))].join(' '));
 function Situaties({ gebruik, naarKader }) {
-  const [zoek, setZoek] = useState(''), [niv, setNiv] = useState(''), woorden = plat(zoek).split(' ').filter(Boolean);
-  const l = SITUATIES_LIJST.filter(s => (!niv || s.niv.includes(niv)) && woorden.every(w => plat([s.naam, s.zin, s.advies, SITUATIES[s.waar], ...s.tags.map(t => TAG[t].naam), ...s.bt.map(b => 'type ' + b.slice(1))].join(' ')).includes(w)));
+  const [zoek, setZoek] = useState(''), [niv, setNiv] = useState(''), woorden = zoekwoorden(zoek);
+  const l = SITUATIES_LIJST.filter(s => (!niv || s.niv.includes(niv)) && zoekSituatie(s, woorden));
   return html`<div><div className="grid sm:grid-cols-2 gap-4 max-w-3xl"><div><label className=${K.label} htmlFor="sitzoek">Zoek een situatie</label><input id="sitzoek" type="search" className=${K.veld} value=${zoek} onChange=${e => setZoek(e.target.value)} placeholder="Bijvoorbeeld: refter"/></div>
       <div><label className=${K.label} htmlFor="sitniveau">Niveau</label><select id="sitniveau" className=${K.veld} value=${niv} onChange=${e => setNiv(e.target.value)}><option value="">Alle niveaus</option>${Object.entries(NIVEAUS).map(([id, n]) => html`<option key=${id} value=${id}>${n.naam}</option>`)}</select></div></div>
     <p className="text-sm text-zacht mt-3 mb-4" aria-live="polite">${l.length} van ${SITUATIES_LIJST.length} situaties</p>

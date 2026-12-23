@@ -99,5 +99,6 @@ function bepaalAdvies(traject, f) {
 const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const vandaag = () => iso(new Date());
 const plusDagen = n => { const d = new Date(); d.setDate(d.getDate() + n); return iso(d); };
-const datum = s => new Date(s + 'T00:00').toLocaleDateString('nl-BE', { day: 'numeric', month: 'long', year: 'numeric' });
+const maakDatum = opties => { const f = new Intl.DateTimeFormat('nl-BE', opties); return s => f.format(new Date(s + 'T00:00')); }; // één keer maken: dat is het trage deel
+const datum = maakDatum({ day: 'numeric', month: 'long', year: 'numeric' });
 const dagenTot = s => Math.round((new Date(s + 'T00:00') - new Date(vandaag() + 'T00:00')) / 864e5);
