@@ -32,22 +32,24 @@ const LEEG = { stap: 1, type: 'gewoon', bt: '', ass: '', lft: '', ontw: '', nive
 const LEEGFORM = { uitvoering: '', effectScore: 0, haalbaar: 0, toelichting: '', tekst: '', drempels: [] };
 
 function netjes(u) { // bewaarde invoer kan van een oudere versie zijn
-  const r = { ...LEEG, ...(u && typeof u === 'object' ? u : {}) };
-  if (!TYPES[r.type]) r.type = LEEG.type;
-  if (!BUTYPES[r.bt]) r.bt = '';
-  if (!AUTISME[r.ass]) r.ass = '';
+  const r = { ...LEEG }; if (isObj(u)) for (const k in LEEG) if (Object.hasOwn(u, k)) r[k] = u[k]; // enkel bekende velden
+  for (const v of ['tekst', 'voorNaam', 'sit']) if (!isTekst(r[v])) r[v] = '';
+  if (!heeft(TYPES, r.type)) r.type = LEEG.type;
+  if (!heeft(BUTYPES, r.bt)) r.bt = '';
+  if (!heeft(AUTISME, r.ass)) r.ass = '';
   for (const v of ['lft', 'ontw']) if (typeof r[v] !== 'string' && typeof r[v] !== 'number') r[v] = '';
-  if (!NIVEAUS[r.niveau]) r.niveau = LEEG.niveau;
-  if (!ROLLEN[r.rol]) r.rol = LEEG.rol;
-  if (!DOMEINEN[r.domein]) r.domein = LEEG.domein;
-  r.tags = (Array.isArray(r.tags) ? r.tags : []).filter(t => TAG[t]);
-  r.uitTekst = (Array.isArray(r.uitTekst) ? r.uitTekst : []).filter(t => TAG[t]);
+  if (!heeft(NIVEAUS, r.niveau)) r.niveau = LEEG.niveau;
+  if (!heeft(ROLLEN, r.rol)) r.rol = LEEG.rol;
+  if (!heeft(DOMEINEN, r.domein)) r.domein = LEEG.domein;
+  r.tags = (Array.isArray(r.tags) ? r.tags : []).filter(isTag);
+  r.uitTekst = (Array.isArray(r.uitTekst) ? r.uitTekst : []).filter(isTag);
+  if (!isObj(r.herkend) || !isHerkend(r.herkend)) r.herkend = {};
   r.beeld = schoonBeeld(r.beeld, r.niveau);
-  if (!SITUATIE[r.sit]) r.sit = '';
+  if (!heeft(SITUATIE, r.sit)) r.sit = '';
   if (![1, 2, 3, 4].includes(r.stap) || (r.stap > 2 && !r.tags.length && !r.uitTekst.length)) r.stap = 1;
-  if (r.start && !INT[r.start.interventie]) r.start = null;
-  if (r.obs && !(NIVEAUS[r.obs.niveau] && Array.isArray(r.obs.tags) && r.obs.tags.every(t => TAG[t]) && r.obs.vaak)) r.obs = null;
-  r.formulieren = r.formulieren && typeof r.formulieren === 'object' ? r.formulieren : {};
+  if (r.start && !(isObj(r.start) && heeft(INT, r.start.interventie) && isWie(r.start) && isTekst(r.start.doel) && isTekst(r.start.reflectie, 20))) r.start = null;
+  if (r.obs && !(isObj(r.obs) && isWie(r.obs) && isObj(r.obs.vaak) && isTekst(r.obs.notitie) && isTekst(r.obs.datum, 20) && magTekst(r.obs.situatie, 40) && heeft(DOMEINEN, r.obs.domein))) r.obs = null;
+  r.formulieren = isObj(r.formulieren) ? Object.fromEntries(Object.entries(r.formulieren).filter(([k, f]) => isId(k) && isObj(f) && isOordeel(f) && (!f.uitvoering || heeft(UITVOERING, f.uitvoering)))) : {};
   return r;
 }
 
@@ -230,7 +232,7 @@ function Stap2({ ui, zet, noteer, naarSituaties }) {
         <button type="button" className="min-h-11 min-w-11 grid place-items-center rounded-knop hover:bg-kaart" aria-label=${TAG[t].naam + ' weghalen'} onClick=${() => zet({ tags: wissel(ui.tags, t) })}><${Ico} n="x" m=${18}/></button></li>`)}</ul></div>`}
       <label className=${K.label} htmlFor="observatie">Beschrijf wat je concreet ziet</label>
       <p id="obs-hulp" className="text-zacht text-sm mb-2">Wat gebeurt er precies? De rest vragen we in de volgende stap. Gebruik geen volledige namen.</p>
-      <textarea id="observatie" aria-describedby="obs-hulp" rows="5" className=${K.veld} value=${ui.tekst} onChange=${e => { setFout(''); zet({ tekst: e.target.value }); }}
+      <textarea id="observatie" maxLength="4000" aria-describedby="obs-hulp" rows="5" className=${K.veld} value=${ui.tekst} onChange=${e => { setFout(''); zet({ tekst: e.target.value }); }}
         placeholder="Bijvoorbeeld: na de speeltijd duurt het lang voor M. begint. M. vraagt telkens opnieuw wat de opdracht is."/>
       ${ERNST.test(ui.tekst) && html`<${Ernstig}/>`}
       ${herkend.length > 0 && html`<div className="mt-4"><p className="text-sm text-zacht mb-2">Misschien past dit bij je tekst. Tik om toe te voegen.</p>
@@ -326,7 +328,7 @@ function StartVenster({ s, zet, klaar, dossiers }) {
     e.preventDefault();
     if (bezig.current) return;
     if (!s.naam.trim() || !s.doel.trim() || !s.reflectie) return setFout('Vul in voor wie dit is, wat je wil bereiken en wanneer je reflecteert.');
-    if (s.reflectie < vandaag()) return setFout('Kies een reflectiedatum vanaf vandaag.');
+    if (!isDatum(s.reflectie) || s.reflectie < vandaag()) return setFout('Kies een reflectiedatum vanaf vandaag.');
     bezig.current = true;
     klaar(s);
   };
@@ -437,7 +439,7 @@ function Reflectie({ t, ui, zet, bewaar, zetStart, resultaat, setReflecteer, naa
         ${opMaat(alt.id, t) && html`<p className="mb-5 rounded-knop bg-hoofdzacht px-4 py-3"><strong>Voor ${typeNaam(t)}:</strong> ${opMaat(alt.id, t)}</p>`}
         <div className="grid md:grid-cols-2 gap-7"><div><h3 className="font-bold mb-3">Wat te doen</h3><${Stappen} i=${alt}/></div><div><h3 className="font-bold mb-3">Waarom dit werkt</h3><${Onderbouwing} i=${alt} naarKader=${naarKader} naarBron=${naarBron}/></div></div></section>`}
       <div className="mt-6"><label className=${K.label} htmlFor="volgende">Volgende reflectie</label>
-        <input id="volgende" type="date" min=${vandaag()} className=${K.veld + ' !w-auto'} value=${t.reflectie} onChange=${e => e.target.value && bewaar({ ...t, reflectie: e.target.value })}/></div>
+        <input id="volgende" type="date" min=${vandaag()} className=${K.veld + ' !w-auto'} value=${t.reflectie} onChange=${e => isDatum(e.target.value) && bewaar({ ...t, reflectie: e.target.value })}/></div>
       <div className="flex flex-wrap gap-2 mt-6">
         ${a.soort === 'behouden' && html`<button type="button" className=${K.hoofd} onClick=${eens(() => { bewaar({ ...t, status: 'geborgd' }, `${t.naam} staat bij Geborgd`); setReflecteer(null); })}><${Ico} n="shield-check"/>Zet bij Geborgd</button>`}
         ${a.soort === 'aanpassen' && html`<button type="button" className=${K.hoofd} onClick=${eens(() => { bewaar({ ...t, aanpassingen: [...t.aanpassingen, ...a.tips.map(x => ({ datum: vandaag(), tekst: x.tekst }))] }, 'Bijsturing toegevoegd aan het traject'); setReflecteer(null); })}><${Ico} n="plus"/>Voeg bijsturing toe</button>`}
@@ -454,9 +456,9 @@ function Reflectie({ t, ui, zet, bewaar, zetStart, resultaat, setReflecteer, naa
           <${Schaal} naam="effect" legende=${`Effect op ${wie}`} waarde=${f.effectScore} kies=${effectScore => w({ effectScore })} kleuren=${KLEUR_EFFECT}/>
           <${Schaal} naam="haalbaar" legende="Haalbaarheid voor het team" waarde=${f.haalbaar} kies=${haalbaar => w({ haalbaar })} kleuren=${KLEUR_EFFECT}/></div>
         <div><label className=${K.label} htmlFor="toelichting">Waaraan zie je het effect? <span className="font-normal text-zacht">Mag leeg blijven.</span></label>
-          <textarea id="toelichting" rows="1" className=${K.veld} value=${f.toelichting} onChange=${e => w({ toelichting: e.target.value })}/></div></section>
+          <textarea id="toelichting" maxLength="2000" rows="1" className=${K.veld} value=${f.toelichting} onChange=${e => w({ toelichting: e.target.value })}/></div></section>
       <section className=${K.kaart + ' p-5 sm:p-8'}><label className=${K.label} htmlFor="drempels">Welke drempels of successen zag je in de praktijk? <span className="font-normal text-zacht">Mag leeg blijven.</span></label>
-        <textarea id="drempels" rows="2" className=${K.veld} value=${f.tekst} onChange=${e => w({ tekst: e.target.value })} placeholder="Bijvoorbeeld: op dagen met een vervanger viel het weg."/>
+        <textarea id="drempels" maxLength="2000" rows="2" className=${K.veld} value=${f.tekst} onChange=${e => w({ tekst: e.target.value })} placeholder="Bijvoorbeeld: op dagen met een vervanger viel het weg."/>
         <p className="mt-4 mb-2" id="drempel-label">Was dit een drempel? <span className="text-zacht">Kies er hooguit twee.</span></p>
         <div className="flex flex-wrap gap-2" role="group" aria-labelledby="drempel-label">${Object.entries(DREMPELS).map(([id, d]) => { const aan = f.drempels.includes(id); return html`
           <button type="button" key=${id} aria-pressed=${aan} disabled=${!aan && f.drempels.length >= 2} onClick=${() => w({ drempels: wissel(f.drempels, id) })}
@@ -573,15 +575,15 @@ function App({ begin, vergrendel }) {
   useEffect(() => { if (!melding) return; const t = setTimeout(() => setMelding(null), melding.terug ? 9000 : 5000); return () => clearTimeout(t); }, [melding]);
   useEffect(() => { if (status !== 'fout') return; const t = setInterval(() => Opslag.opnieuw(), 5000); return () => clearInterval(t); }, [status]);
 
-  const sluitAf = async () => { if (!await vergrendel()) meld('Nog niet alles is opgeslagen. We proberen het opnieuw.'); };
+  const sluitAf = async () => { if (!await vergrendel(true)) meld('Nog niet alles is opgeslagen. We proberen het opnieuw.'); };
   // een kwartier niets gedaan: vergrendelen
   useEffect(() => {
-    if (!Opslag.beveiligd()) return;
+    if (!Opslag.beveiligd() || Opslag.blijft()) return;
     let laatst = Date.now(); const leeft = () => { laatst = Date.now(); }, kijk = () => Date.now() - laatst > 15 * 60000 && vergrendel(), wat = ['pointerdown', 'keydown', 'wheel', 'touchmove'];
     const eerst = e => { if (Date.now() - laatst > 15 * 60000) { e.preventDefault(); e.stopPropagation(); kijk(); } else leeft(); };
     wat.forEach(w => addEventListener(w, eerst, { capture: true, passive: false })); document.addEventListener('visibilitychange', kijk); const t = setInterval(kijk, 15000);
     return () => { wat.forEach(w => removeEventListener(w, eerst, { capture: true })); document.removeEventListener('visibilitychange', kijk); clearInterval(t); };
-  }, [Opslag.beveiligd()]);
+  }, [Opslag.beveiligd(), Opslag.blijft()]);
   const ga = naam => { setTab(naam); if (location.hash !== '#' + naam) location.hash = naam; scrollTo(0, 0); };
   const meld = (tekst, terug) => setMelding({ tekst, terug, id: Math.random() });
   // pas zeggen dat het bewaard is als het zo is; met een wachtwoord duurt dat even
@@ -652,7 +654,7 @@ function App({ begin, vergrendel }) {
       ${Opslag.onleesbaar() > 0 && html`<p role="alert" className="mb-6 rounded-knop bg-letopzacht text-letop px-4 py-3">${meervoud(Opslag.onleesbaar(), 'traject kan', 'trajecten kunnen')} niet gelezen worden. Er is niets overschreven. Zet een back-up terug als je er een hebt.</p>`}
       ${tab === 'trajecten' && status !== 'geen' && Slot.kan() && !Opslag.beveiligd() && [...lijst, ...Opslag.observaties()].some(x => !x.voorbeeld) && html`<div className="mb-6 rounded-knop bg-letopzacht text-letop px-4 py-3 flex flex-wrap items-center gap-3"><strong className="flex-1 basis-60">Je notities zijn nog niet beveiligd met een wachtwoord.</strong><button type="button" className=${K.tweede} onClick=${() => setSlotVenster('nieuw')}><${Ico} n="lock" m=${18}/>Wachtwoord instellen</button></div>`}
       ${tab === 'observatie' && html`<${Observatie} ...${{ ui, zet, naarKader, naarBron, naarSituaties, noteer }}/>`}
-      ${tab === 'trajecten' && html`<${Trajecten} ...${{ lijst, dossiers, ui, zet, reflecteer, setReflecteer, bewaar, verwijder, naarKader, naarBron, exporteer, weergave, setWeergave, dossier, setDossier, noteer, verwijderObs, verwijderDossier, hernoem, zoekAanpak, exporteerDossier }} toonDossier=${d => setMdo({ dossier: d.sleutel })} toonMdo=${setMdo} backup=${html`<div><${Beveiliging} open=${setSlotVenster}/><${Backup} meld=${meld}/></div>`} naarNieuw=${() => { zet({ ...LEEG, formulieren: ui.formulieren }); ga('observatie'); }}/>`}
+      ${tab === 'trajecten' && html`<${Trajecten} ...${{ lijst, dossiers, ui, zet, reflecteer, setReflecteer, bewaar, verwijder, naarKader, naarBron, exporteer, weergave, setWeergave, dossier, setDossier, noteer, verwijderObs, verwijderDossier, hernoem, zoekAanpak, exporteerDossier }} toonDossier=${d => setMdo({ dossier: d.sleutel })} toonMdo=${setMdo} backup=${html`<div><${Beveiliging} open=${setSlotVenster} meld=${meld}/><${Backup} meld=${meld}/></div>`} naarNieuw=${() => { zet({ ...LEEG, formulieren: ui.formulieren }); ga('observatie'); }}/>`}
       ${tab === 'kennisbank' && html`<${Kennisbank} ...${{ doel, zoek, setZoek, kennis, setKennis, naarBron, naarKader, gebruik }}/>`}
     </main>
     <footer className="mx-auto max-w-6xl px-4 sm:px-6 pb-28 text-sm text-zacht"><${Installeren}/><p className="border-t border-lijn pt-5 max-w-[80ch]">De voorstellen komen uit een vaste, ingebouwde kennisbank. Ze ondersteunen je overleg en vervangen geen diagnostiek of advies van het CLB.</p></footer>

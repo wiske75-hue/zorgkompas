@@ -1,14 +1,21 @@
 /* ---------- Slot: versleutelen met een wachtwoord (WebCrypto, geen eigen cijferkunst) ----------
    Een willekeurige sleutel (AES-GCM 256) versleutelt de notities. Het wachtwoord versleutelt enkel die sleutel
    (PBKDF2-SHA-256). Zo kan het wachtwoord wijzigen zonder alle notities te herschrijven.
-   Het wachtwoord en de sleutel worden nooit bewaard: ze bestaan enkel zolang de app open is. */
+   Het wachtwoord wordt nooit bewaard. De sleutel ook niet, behalve als iemand 'ingelogd blijven' kiest: dan staat ze
+   in IndexedDB als sleutel die de browser wel kan gebruiken maar niet kan tonen (extractable: false). */
 const Slot = (() => {
   const RONDES = 600000, enc = new TextEncoder(), dec = new TextDecoder(), s = () => crypto.subtle, AES = { name: 'AES-GCM', length: 256 };
   const b64 = b => { let t = ''; for (const x of new Uint8Array(b)) t += String.fromCharCode(x); return btoa(t); };
   const bytes = t => Uint8Array.from(atob(t), c => c.charCodeAt(0)), toeval = n => crypto.getRandomValues(new Uint8Array(n));
   const fout = code => Object.assign(new Error(code), { code });
   const uitWoord = async (ww, zout, rondes) => s().deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: zout, iterations: rondes }, await s().importKey('raw', enc.encode(ww.normalize('NFC')), 'PBKDF2', false, ['deriveKey']), AES, false, ['wrapKey', 'unwrapKey']);
+  /* één plek in IndexedDB voor de onthouden sleutel; hoort bij precies één kop */
+  const db = (soort, doe) => new Promise((ja, nee) => { const v = indexedDB.open('zorgkompas-sleutel', 1); v.onupgradeneeded = () => v.result.createObjectStore('s'); v.onerror = () => nee(v.error); v.onblocked = () => nee(new Error('bezet'));
+    v.onsuccess = () => { const d = v.result, t = d.transaction('s', soort), q = doe(t.objectStore('s')); t.oncomplete = () => { d.close(); ja(q.result); }; t.onerror = t.onabort = () => { d.close(); nee(t.error); }; }; });
   return {
+    async onthoud(sleutel, kop) { try { const vast = sleutel.extractable ? await s().importKey('raw', await s().exportKey('raw', sleutel), AES, false, ['encrypt', 'decrypt']) : sleutel; await db('readwrite', o => o.put({ sleutel: vast, kop }, 'open')); return true; } catch { return false; } },
+    async herinner(kop) { try { const r = await db('readonly', o => o.get('open')); return r && r.kop === kop && r.sleutel instanceof CryptoKey ? r.sleutel : null; } catch { return null; } },
+    async vergeetToestel() { try { await db('readwrite', o => o.delete('open')); } catch {} },
     kan: () => !!globalThis.crypto?.subtle,
     nieuweSleutel: () => s().generateKey(AES, true, ['encrypt', 'decrypt']),
     async maakKop(ww, sleutel) {

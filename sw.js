@@ -1,5 +1,5 @@
 // Bewaart de app op het toestel, zodat ze zonder internet werkt. Gemaakt door maak-los.js.
-const CACHE = 'zorgkompas-QF5Qi1yVTZ', DELEN = ['./', 'manifest.webmanifest', 'icoon-192.png', 'icoon-512.png', 'icoon-180.png'];
+const CACHE = 'zorgkompas-DLlbXW8o11', DELEN = ['./', 'manifest.webmanifest', 'icoon-192.png', 'icoon-512.png', 'icoon-180.png'];
 addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(DELEN.map(d => new Request(d, { cache: 'reload' })))).then(() => skipWaiting())));
 // Andere apps op hetzelfde adres hebben hun eigen opslag: enkel die van ZorgKompas opruimen
 addEventListener('activate', e => e.waitUntil(caches.keys().then(l => Promise.all(l.filter(k => k.startsWith('zorgkompas-') && k !== CACHE).map(k => caches.delete(k)))).then(() => clients.claim())));

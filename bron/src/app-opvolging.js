@@ -48,7 +48,7 @@ function ObsVenster({ o, zet, klaar, dossiers }) {
     if (bezig.current) return;
     if (!o.naam.trim()) return setFout('Vul in over wie dit gaat.');
     if (!o.tags.length && !o.notitie.trim()) return setFout('Kies minstens één observatie, of beschrijf wat je ziet.');
-    if (!o.datum || o.datum > vandaag()) return setFout('Kies een datum tot en met vandaag.');
+    if (!isDatum(o.datum) || o.datum > vandaag()) return setFout('Kies een datum tot en met vandaag.');
     bezig.current = true; klaar(o);
   };
   return html`<${Venster} titel=${o.id ? 'Observatie aanpassen' : 'Observatie toevoegen'} sluit=${() => zet({ obs: null })} breed>
@@ -63,7 +63,7 @@ function ObsVenster({ o, zet, klaar, dossiers }) {
         <div className="flex flex-wrap gap-2">${eerder.map(t => html`<button type="button" key=${t} onClick=${() => kies(t)} className="min-h-11 px-4 py-2 rounded-tag border border-dashed border-hoofd text-hoofd text-left inline-flex items-center gap-2 hover:bg-hoofdzacht"><${Ico} n="plus" m=${18}/>${TAG[t].naam}</button>`)}</div></div>`}
       ${o.tags.length > 0 && html`<div><p className="font-bold mb-3">Hoe vaak zie je dit?</p>${o.tags.map(t => html`<${Vaakheid} key=${t} tag=${t} waarde=${o.vaak[t]} zet=${n => w({ vaak: { ...o.vaak, [t]: n } })} weg=${() => kies(t)}/>`)}</div>`}
       <div>${kiezer ? html`<${TagKiezer} tags=${o.tags} kies=${kies} domein=${o.domein} zetDomein=${domein => w({ domein })}/>` : html`<button type="button" className=${K.tweede} onClick=${() => setKiezer(true)}><${Ico} n="plus"/>Andere observatie kiezen</button>`}</div>
-      <div><label className=${K.label} htmlFor="obs-notitie">Wat zag je precies?</label><textarea id="obs-notitie" rows="3" className=${K.veld} value=${o.notitie} onChange=${e => w({ notitie: e.target.value })} placeholder="Wat gebeurde er, wat ging eraan vooraf, wat hielp?"/></div>
+      <div><label className=${K.label} htmlFor="obs-notitie">Wat zag je precies?</label><textarea id="obs-notitie" maxLength="4000" rows="3" className=${K.veld} value=${o.notitie} onChange=${e => w({ notitie: e.target.value })} placeholder="Wat gebeurde er, wat ging eraan vooraf, wat hielp?"/></div>
       <div role="alert">${fout && html`<p className="rounded-knop bg-foutzacht text-fout font-bold px-4 py-3">${fout}</p>`}</div>
       <button className=${K.hoofd}><${Ico} n="check"/>Observatie bewaren</button></form></${Venster}>`;
 }

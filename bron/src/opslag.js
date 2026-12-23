@@ -5,6 +5,29 @@
    'gelukt' is dan een belofte. Zeg pas dat iets bewaard is als die uitkomt. */
 const PRE = 'zorgkompas:', TPRE = PRE + 'traject:', SLOTPLEK = PRE + 'slot', INVOER = PRE + 'invoer';
 
+/* ---------- Invoer nakijken: alles wat uit de opslag of een back-up komt, gaat hier eerst door ---------- */
+const heeft = (o, k) => typeof k === 'string' && Object.hasOwn(o, k); // 'constructor' en co zijn geen geldige keuze
+const isObj = o => !!o && typeof o === 'object' && !Array.isArray(o);
+const isTekst = (t, max = 100000) => typeof t === 'string' && t.length <= max;
+const magTekst = (t, max) => t === undefined || isTekst(t, max);
+const lijstVan = (l, f, max = 1000) => Array.isArray(l) && l.length <= max && l.every(f);
+const magLijst = (l, f) => l === undefined || lijstVan(l, f);
+const isDatum = d => { if (typeof d !== 'string' || !/^\d{4}-\d\d-\d\d$/.test(d)) return false; const x = new Date(d + 'T12:00:00Z'); return !isNaN(x) && x.toISOString().slice(0, 10) === d; };
+const isTag = t => heeft(TAG, t);
+const isHerkend = h => h === undefined || (isObj(h) && Object.entries(h).every(([t, l]) => isTag(t) && lijstVan(l, x => isTekst(x, 1000))));
+const isVaak = v => v === undefined || (isObj(v) && Object.entries(v).every(([t, n]) => isTag(t) && Number.isInteger(n) && n >= 0 && n <= 5));
+const isWaarde = v => v === null || v === undefined || isTekst(v) || typeof v === 'boolean' || Number.isFinite(v) || lijstVan(v, x => isTekst(x, 1000));
+const isWie = d => heeft(NIVEAUS, d.niveau) && heeft(TYPES, d.type) && (!d.bt || heeft(BUTYPES, d.bt)) && heeft(ROLLEN, d.rol) && (!d.ass || heeft(AUTISME, d.ass)) &&
+  ['lft', 'ontw'].every(v => d[v] === undefined || d[v] === '' || (typeof d[v] === 'number' && jaren(d[v], v) !== null)) && isTekst(d.naam, 1000) && lijstVan(d.tags, isTag) &&
+  (d.beeld === undefined || isObj(d.beeld)) && (!d.sit || heeft(SITUATIE, d.sit)) && magTekst(d.sit, 100) && magTekst(d.notitie) && isHerkend(d.herkend) && isVaak(d.vaak);
+const isOordeel = r => ['tekst', 'toelichting', 'advies'].every(v => magTekst(r[v])) && ['effectScore', 'haalbaar'].every(v => r[v] === undefined || (Number.isInteger(r[v]) && r[v] >= 0 && r[v] <= 5)) && magLijst(r.drempels, d => heeft(DREMPELS, d));
+const isId = id => typeof id === 'string' && /^[\w-]{1,100}$/.test(id) && !(id in {});
+const geldigItem = it => isObj(it) && isId(it.id) && Number.isSafeInteger(it.gewijzigd) && it.gewijzigd >= 0 && it.gewijzigd < 1e14 && (it.verwijderd === undefined || typeof it.verwijderd === 'boolean') &&
+  ((it.verwijderd && it.data === undefined) || (isObj(it.data) && it.data.id === it.id && isWie(it.data) && (it.data.soort === 'observatie'
+    ? isDatum(it.data.datum) && (!it.data.situatie || heeft(SITUATIES, it.data.situatie))
+    : it.data.soort === undefined && heeft(INT, it.data.interventie) && isTekst(it.data.doel) && isDatum(it.data.start) && isDatum(it.data.reflectie) && heeft(STATUS, it.data.status) && magLijst(it.data.eerder, i => heeft(INT, i)) &&
+      lijstVan(it.data.aanpassingen, a => isObj(a) && isDatum(a.datum) && isTekst(a.tekst)) && lijstVan(it.data.reflecties, r => isObj(r) && isDatum(r.datum) && Object.values(r).every(isWaarde) && isOordeel(r) && heeft(UITVOERING, r.uitvoering) && heeft(EFFECT, r.effect) && heeft(ADVIES, r.advies)))));
+
 const Opslag = (() => {
   let items = {};            // id -> item, ook verwijderde
   let wacht = new Set();     // ids die nog niet bewaard zijn
@@ -15,7 +38,7 @@ const Opslag = (() => {
   const zetStatus = nieuw => { if (status !== nieuw) { status = nieuw; items = { ...items }; meld(); } }; // nieuw object: het scherm tekent opnieuw
   let sleutel = null, kop = null;   // enkel gevuld als het slot open is
   let rij = Promise.resolve();      // versleuteld schrijven gebeurt één voor één
-  let herstart = () => {}, luistert = false;
+  let herstart = () => {}, luistert = false, blijf = false;
 
   const heeftSlot = () => { try { return localStorage.getItem(SLOTPLEK) !== null; } catch { return false; } };
   const plekken = () => { const uit = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(TPRE) || k === INVOER) uit.push(k); } return uit; };
@@ -45,12 +68,8 @@ const Opslag = (() => {
     throw new Error('bezet');
   }
   const maakDicht = d => async (k, t) => { if (Slot.isDicht(t)) return t; const uit = await Slot.dicht(d, k, t); if (await Slot.open(d, k, uit) !== t) throw new Error('controle'); return uit; };
-  const vergeet = () => { sleutel = null; kop = null; items = {}; wacht = new Set(); onleesbaar = 0; status = 'ok'; };
-  const isDatum = d => /^\d{4}-\d\d-\d\d$/.test(d);
-  const wieOk = d => NIVEAUS[d.niveau] && TYPES[d.type] && (!d.bt || BUTYPES[d.bt]) && ROLLEN[d.rol] && AUTISME[d.ass || ''] && ['lft', 'ontw'].every(v => d[v] === undefined || d[v] === '' || (typeof d[v] === 'number' && jaren(d[v], v) !== null)) && typeof d.naam === 'string' && (d.beeld === undefined || (d.beeld && typeof d.beeld === 'object')) && (d.sit === undefined || typeof d.sit === 'string') && Array.isArray(d.tags) && d.tags.every(t => TAG[t]);
-  const geldig = it => it && typeof it.id === 'string' && /^[\w-]+$/.test(it.id) && typeof it.gewijzigd === 'number' &&
-    (it.verwijderd || (it.data && wieOk(it.data) && (it.data.soort === 'observatie' ? isDatum(it.data.datum) : INT[it.data.interventie] && typeof it.data.doel === 'string' &&
-      isDatum(it.data.start) && isDatum(it.data.reflectie) && Array.isArray(it.data.reflecties) && Array.isArray(it.data.aanpassingen))));
+  const vergeet = () => { blijf = false; sleutel = null; kop = null; items = {}; wacht = new Set(); onleesbaar = 0; status = 'ok'; };
+  const geldig = geldigItem;
 
   function schrijf() {
     if (status === 'geen') return false;
@@ -109,9 +128,22 @@ const Opslag = (() => {
     if (status === 'geen') voorbeelden().forEach(v => { items[v.id] = { id: v.id, data: v, gewijzigd: 1 }; });
     luister();
   }
-  async function ontgrendel(ww, voorbeelden) {
+  /* blijf: de sleutel op dit toestel onthouden, zodat het wachtwoord niet telkens nodig is */
+  async function zetBlijf(aan) {
+    let gelukt = true;
+    if (aan && sleutel) gelukt = await Slot.onthoud(sleutel, kop); else await Slot.vergeetToestel();
+    blijf = aan && gelukt; try { if (blijf) localStorage.setItem(PRE + 'blijf', '1'); else localStorage.removeItem(PRE + 'blijf'); } catch {}
+    items = { ...items }; meld(); return gelukt;
+  }
+  async function ontgrendel(ww, voorbeelden, aan) {
     const k = localStorage.getItem(SLOTPLEK); let uit; try { uit = JSON.parse(k); } catch {}
-    const d = await Slot.ontsluit(uit || {}, ww);
+    await openMet(await Slot.ontsluit(uit || {}, ww), k, voorbeelden); return zetBlijf(!!aan);
+  }
+  async function openVanzelf(voorbeelden) {
+    const k = localStorage.getItem(SLOTPLEK), d = await Slot.herinner(k); if (!d) return false;
+    await openMet(d, k, voorbeelden); blijf = true; return true;
+  }
+  async function openMet(d, k, voorbeelden) {
     vergeet(); sleutel = d; kop = k;
     try { await zetOm(maakDicht(d), () => {}, () => {}); } catch {} // enkel als een vorige omzetting onderbroken was
     await leesDicht(); await begin(voorbeelden); luister();
@@ -123,24 +155,25 @@ const Opslag = (() => {
     await zetOm(maakDicht(d), () => localStorage.setItem(SLOTPLEK, k), () => { sleutel = d; kop = k; });
     items = { ...items }; meld();
   }
-  async function wijzig(oud, ww) { const d = await Slot.ontsluit(JSON.parse(kop), oud), k = JSON.stringify(await Slot.maakKop(ww, d)); await Slot.ontsluit(JSON.parse(k), ww); localStorage.setItem(SLOTPLEK, k); kop = k; }
+  async function wijzig(oud, ww) { const d = await Slot.ontsluit(JSON.parse(kop), oud), k = JSON.stringify(await Slot.maakKop(ww, d)); await Slot.ontsluit(JSON.parse(k), ww); if (blijf) await Slot.onthoud(d, k); localStorage.setItem(SLOTPLEK, k); kop = k; }
   async function haalWeg(ww) {
     const d = await Slot.ontsluit(JSON.parse(kop), ww); await schrijf(); if (wacht.size) throw new Error('eerst bewaren');
     await zetOm(async (k, t) => { try { return Slot.isDicht(t) ? await Slot.open(d, k, t) : t; } catch { return t; } }, () => {}, () => { localStorage.removeItem(SLOTPLEK); sleutel = null; kop = null; });
+    await zetBlijf(false);
     items = { ...items }; meld();
   }
   /* geeft false als er nog iets niet bewaard is: dan blijft de app open */
-  async function vergrendel() { if (!sleutel) return true; await schrijf(); await rij; if (wacht.size) return false; vergeet(); return true; }
+  async function vergrendel() { if (!sleutel) return true; await schrijf(); await rij; if (wacht.size) return false; await Slot.vergeetToestel(); vergeet(); return true; }
   function wisAlles() {
     const oud = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(PRE)) oud.push([k, localStorage.getItem(k)]); }
-    oud.forEach(([k]) => localStorage.removeItem(k)); vergeet();
+    oud.forEach(([k]) => localStorage.removeItem(k)); vergeet(); Slot.vergeetToestel();
     return () => { Object.keys(localStorage).filter(k => k.startsWith(PRE)).forEach(k => localStorage.removeItem(k)); oud.forEach(([k, t]) => localStorage.setItem(k, t)); vergeet(); };
   }
   let laatsteUi = null, uiWacht = false;
   async function schrijfUi() { uiWacht = false; const d = sleutel; if (!d) return; try { const t = await Slot.dicht(d, INVOER, JSON.stringify(laatsteUi)); if (sleutel === d && localStorage.getItem(SLOTPLEK) === kop) localStorage.setItem(INVOER, t); } catch {} }
   return {
-    start, zet, heeftSlot, ontgrendel, beveilig, wijzig, haalWeg, vergrendel, wisAlles,
-    bijHerstart: f => { herstart = f; }, beveiligd: () => !!sleutel,
+    start, zet, heeftSlot, ontgrendel, openVanzelf, zetBlijf, beveilig, wijzig, haalWeg, vergrendel, wisAlles,
+    bijHerstart: f => { herstart = f; }, beveiligd: () => !!sleutel, blijft: () => blijf, wilBlijven: () => { try { return localStorage.getItem(PRE + 'blijf') === '1'; } catch { return false; } },
     volg: f => (luisteraars.add(f), () => luisteraars.delete(f)),
     foto: () => items,
     lijst: () => Object.values(items).filter(i => !i.verwijderd && i.data.soort !== 'observatie').map(i => i.data),
@@ -154,14 +187,16 @@ const Opslag = (() => {
     },
     /* fout met code 'vraag' (er is een wachtwoord nodig) of 'wachtwoord' (het past niet) */
     async leesBackup(tekst, ww) {
+      if (tekst.length > 20e6) throw new Error('te groot');
       let b = JSON.parse(tekst);
       if (b?.app === 'ZorgKompas' && b.versie === 2) {
         const met = async d => JSON.parse(await Slot.open(d, 'backup', b.inhoud)); let uit = null;
+        if (typeof b.inhoud !== 'string' || !Slot.isDicht(b.inhoud)) throw new Error('ongeldig');
         if (sleutel) try { uit = await met(sleutel); } catch {}
         if (!uit) { if (!ww) throw Object.assign(new Error('vraag'), { code: 'vraag' }); uit = await met(await Slot.ontsluit(b.slot, ww)); }
         b = uit;
       }
-      if (b?.app !== 'ZorgKompas' || !Array.isArray(b.items) || !b.items.every(geldig)) throw new Error('ongeldig');
+      if (b?.app !== 'ZorgKompas' || !lijstVan(b.items, geldig, 20000)) throw new Error('ongeldig');
       return b.items;
     },
     /* samenvoegen: de laatste wijziging wint. vervangen: wat niet in de back-up zit, verdwijnt. */

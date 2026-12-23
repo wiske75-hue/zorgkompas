@@ -8,6 +8,7 @@ De voorstellen ondersteunen je overleg. Ze vervangen geen diagnostiek of advies 
 
 - Wat je invult, blijft in de browser van je eigen toestel. Het komt niet in deze map en niet op een server.
 - Stel een wachtwoord in bij Trajecten & opvolging. Dan zijn je notities en back-ups versleuteld (AES-GCM, sleutel uit je wachtwoord met PBKDF2). Zonder wachtwoord staan ze leesbaar op je toestel.
+- Kies je "ingelogd blijven", dan onthoudt de browser een sleutel die niet uitgelezen kan worden. Wie je toestel kan openen, kan dan ook je notities lezen. Doe dit enkel op je eigen toestel.
 - Een vergeten wachtwoord kan niemand herstellen.
 - Vul geen echte leerlingen in zonder akkoord van je school.
 - **Zet nooit back-ups, namen of gegevens van leerlingen in deze map. Ze is openbaar.**
