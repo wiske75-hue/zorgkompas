@@ -1,0 +1,3 @@
+// Tekent de app-icoontjes. Gebruik: node maak-icoon.js (Playwright nodig)
+const { chromium } = require('playwright'); (async () => { const b = await chromium.launch(); for (const n of [180, 192, 512]) { const p = await b.newPage({ viewport: { width: n, height: n } });
+  await p.setContent(`<body style="margin:0"><svg viewBox="0 0 100 100" width="${n}" height="${n}" style="display:block"><rect width="100" height="100" fill="#7A2E55"/><circle cx="50" cy="50" r="31" fill="none" stroke="#FFF" stroke-width="5"/><circle cx="50" cy="50" r="22" fill="#FFF" opacity=".14"/><path d="M63 32 55 55 37 68 45 45Z" fill="#FFD9CC"/></svg>`); await p.screenshot({ path: `los/icoon-${n}.png` }); } await b.close(); })();

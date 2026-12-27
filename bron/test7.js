@@ -14,11 +14,11 @@ const levend = (p, re) => p.evaluate(r => Object.entries(localStorage).filter(([
   try {
     const c = await b.newContext({ viewport: { width: 412, height: 860 } }), p = await c.newPage(), fout = []; for (const x of [p]) { x.on('pageerror', e => fout.push(e.message)); x.on('console', m => m.type() === 'error' && fout.push(m.text())); }
     await p.goto(U); await p.waitForSelector('nav a'); await p.evaluate(() => document.fonts.ready);
-    ok(await p.evaluate(() => document.fonts.check('700 20px Andika') && document.fonts.check('16px "Atkinson Hyperlegible"')), 'letters laden als aparte bestanden');
+    ok(await p.evaluate(() => [...document.fonts].some(f => f.family === 'Nunito' && f.status === 'loaded')), 'letters laden als aparte bestanden');
     ok(!/font\/woff2;base64/.test(fs.readFileSync('site/index.html', 'utf8')) && /font\/woff2;base64/.test(fs.readFileSync('ZorgKompas.html', 'utf8')), 'los bestand heeft de letters nog altijd in zich');
     await p.evaluate(() => navigator.serviceWorker.ready); await p.waitForTimeout(600);
     ok(gevraagd.filter(g => g[0] === '/').slice(1).every(g => g[1]), 'de pagina wordt niet twee keer volledig opgehaald');
-    ok(await p.evaluate(async () => { const n = (await caches.keys())[0], k = await (await caches.open(n)).keys(); return k.filter(x => /woff2/.test(x.url)).length === 4; }), 'letters zitten in de offline voorraad');
+    ok(await p.evaluate(async () => { const n = (await caches.keys())[0], k = await (await caches.open(n)).keys(); return k.filter(x => /woff2/.test(x.url)).length === 1; }), 'letters zitten in de offline voorraad');
     /* tweede tabblad kijkt mee */
     const q = await c.newPage(); q.on('pageerror', e => fout.push(e.message)); await q.goto(U + '#trajecten'); await q.waitForSelector('nav a'); await q.evaluate(() => { window.__n = 0; const o = JSON.parse; JSON.parse = function (...a) { window.__n++; return o.apply(this, a); }; });
     await p.click('nav a[href="#trajecten"]'); const voor = await inOpslag(p, 'traject:');

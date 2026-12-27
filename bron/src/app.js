@@ -3,9 +3,9 @@ const html = htm.bind(React.createElement);
 const { useState, useEffect, useLayoutEffect, useRef, useMemo, useSyncExternalStore } = React;
 
 const K = { // vaste klassen, zodat knoppen en velden overal gelijk zijn
-  hoofd: 'k-hoofd inline-flex items-center justify-center gap-2 min-h-12 px-4 py-2 rounded-knop bg-hoofd text-ophoofd font-bold hover:bg-hoofdsterk disabled:opacity-50',
-  tweede: 'k-tweede inline-flex items-center justify-center gap-2 min-h-12 px-4 py-2 rounded-knop border border-rand bg-kaart text-inkt font-bold hover:bg-hoofdzacht',
-  stil: 'k-stil inline-flex items-center gap-2 min-h-11 px-2 rounded-knop text-hoofd font-bold underline underline-offset-4 hover:bg-hoofdzacht',
+  hoofd: 'k-hoofd inline-flex items-center justify-center gap-2 min-h-12 px-4 py-2 rounded-tag bg-hoofd text-ophoofd font-bold hover:bg-hoofdsterk disabled:opacity-50',
+  tweede: 'k-tweede inline-flex items-center justify-center gap-2 min-h-12 px-4 py-2 rounded-tag border border-rand bg-kaart text-inkt font-bold hover:bg-hoofdzacht',
+  stil: 'k-stil inline-flex items-center gap-2 min-h-11 px-2 rounded-tag text-hoofd font-bold underline underline-offset-4 hover:bg-hoofdzacht',
   kaart: 'bg-kaart rounded-kaart shadow-kaart border border-lijn',
   veld: 'k-veld block w-full min-h-12 rounded-knop border border-rand bg-kaart text-inkt px-3 py-2 text-base',
   label: 'block font-bold mb-1',
@@ -89,7 +89,7 @@ const KLEUR_EFFECT = ['bg-foutzacht text-fout', 'bg-foutzacht text-fout', 'bg-le
 const reflectieTekst = r => `Uitvoering: ${UITVOERING[r.uitvoering].toLowerCase()}. Effect: ${r.effectScore ? `${r.effectScore} op 5, ${SCHAAL.effect[r.effectScore - 1][1].toLowerCase()}` : EFFECT[r.effect].toLowerCase()}.` + (r.haalbaar ? ` Haalbaarheid voor het team: ${r.haalbaar} op 5, ${SCHAAL.haalbaar[r.haalbaar - 1][1].toLowerCase()}.` : '');
 
 function Merk() {
-  return html`<svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" className="shrink-0">
+  return html`<svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" className="shrink-0 text-hoofd">
     <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" strokeWidth="2.5"/>
     <circle cx="20" cy="20" r="11.5" fill="none" stroke="currentColor" strokeWidth="2" opacity=".65"/>
     <path d="M26.5 10.5 22.6 22.6 13.5 29.5 17.4 17.4Z" fill="currentColor"/></svg>`;
@@ -106,7 +106,7 @@ function Keuze({ naam, legende, opties, waarde, kies, hulp }) {
 }
 
 /* Gekleurde band over de volle breedte, bovenaan een scherm */
-const Band = ({ kleur = 'var(--hoofdzacht)', children }) => html`<div className="band -mt-8 sm:-mt-10 pt-6 sm:pt-8 pb-8 sm:pb-10 mb-6 sm:mb-8" style=${{ '--band': kleur }}>${children}</div>`;
+const Band = ({ children }) => html`<div className="band mb-6 sm:mb-8">${children}</div>`;
 /* Icoon in een gekleurd vakje */
 const Tegel = ({ n, m = 24, maat = 'w-12 h-12', kl = 'bg-hoofdzacht text-hoofd' }) => html`<span className=${`${maat} ${kl} shrink-0 rounded-knop grid place-items-center`}><${Ico} n=${n} m=${m}/></span>`;
 /* Leeg scherm: zegt wat hier komt en wat je kan doen */
@@ -127,22 +127,15 @@ const Weergave = ({ opties, nu, kies, naast }) => html`<div className=${'mt-6 bg
   <button type="button" key=${id} aria-pressed=${nu === id} onClick=${() => kies(id)} className=${'min-h-11 px-3 sm:px-4 rounded-lg inline-flex items-center text-left gap-2 ' + (nu === id ? 'bg-hoofdzacht font-bold' : 'hover:bg-hoofdzacht')}><${Ico} n=${icoon} m=${18} c=${'text-hoofd' + (naast ? ' max-[379px]:hidden' : '')}/>${naam}</button>`)}</div>`;
 const SELECTEER = matchMedia('(pointer: coarse)').matches ? 'Hou de tekst ingedrukt en kies Kopiëren.' : 'Druk op Ctrl+C.';
 
-/* Drie ringen als kompas: het kind in de klas in de school */
-function Ringen({ niveau, kies }) {
-  const teken = (n, x, y, m, kleur, dik = 2) => html`<g key=${n + x + y} transform=${`translate(${x - m / 2} ${y - m / 2}) scale(${m / 24})`} fill="none" strokeWidth=${dik} strokeLinecap="round" strokeLinejoin="round" style=${{ stroke: kleur }}>${ICONEN[n].map(([tag, { key, ...p }]) => React.createElement(tag, { key, ...p }))}</g>`;
-  const rond = (n, r, hoeken, m, kleur) => hoeken.map(h => teken(n, 180 + r * Math.cos(h * Math.PI / 180), 180 + r * Math.sin(h * Math.PI / 180), m, kleur));
-  const ring = (id, r, y, extra) => {
-    const aan = niveau === id, k = KLEUR[id], op = aan ? k.op : k.vol;
-    return html`<g key=${id} onClick=${() => kies(id)} className="cursor-pointer ring-g">
-      <circle cx="180" cy="180" r=${r} style=${{ fill: aan ? k.vol : 'var(--kaart)', stroke: k.vol }} strokeWidth="2.5"/>
-      ${extra(op)}<text x="180" y=${y} textAnchor="middle" className="kop" fontSize="21" style=${{ fill: op }}>${NIVEAUS[id].kort}</text></g>`;
-  };
-  return html`<svg viewBox="0 0 360 360" aria-hidden="true" className="w-full max-w-[21rem] mx-auto block">
-    ${[0, 90, 180, 270].map(h => html`<path key=${h} d="M180 0 191 22H169Z" transform=${`rotate(${h} 180 180)`} style=${{ fill: KLEUR[niveau].vol }}/>`)}
-    ${ring('school', 158, 58, k => rond('house', 134, [-38, 0, 38, 90, 142, 180, 218], 24, k))}
-    ${ring('klas', 110, 104, k => rond('user', 88, [-20, 22, 66, 114, 158, 200], 22, k))}
-    ${ring('kind', 62, 212, k => teken('smile', 180, 164, 50, k, 1.7))}</svg>`;
-}
+/* Tekeningen bij kind, klas en school */
+const KINDJES = [['#F2C6A5', '#6B3A2A', 'M-13 5C-14-13 14-13 13 5 9-2 4-4-2-3-7-3-11 0-13 5Z', '#94432F'], ['#8F5F41', '#2B1D22', 'M-13 7C-17-14 17-14 13 7 12-1 8-5 0-5S-12-1-13 7Z', '#1F6B66'], ['#D9A07A', '#B8662C', 'M-14 14C-19-15 19-15 14 14L11 12C12 2 9-3 0-3S-12 2-11 12Z', '#7D4E00']];
+const Kindje = ({ n, x, y, s, trui }) => { const [huid, haar, kapsel, eigen] = KINDJES[n]; return html`<g transform=${`translate(${x} ${y}) scale(${s})`}><path d="M-19 40C-19 23-10 19 0 19S19 23 19 40Z" fill=${trui || eigen}/><circle cy="6" r="13" fill=${huid}/><path d=${kapsel} fill=${haar}/><circle cx="-4.5" cy="6" r="1.5" fill="#2E2029"/><circle cx="4.5" cy="6" r="1.5" fill="#2E2029"/><path d="M-4 11Q0 14.5 4 11" fill="none" stroke="#2E2029" strokeWidth="1.5" strokeLinecap="round"/></g>`; };
+const TEKENING = {
+  kind: () => html`<${Kindje} n=${0} x=${60} y=${28} s=${1.4}/>`,
+  klas: () => html`<g><${Kindje} n=${1} x=${27} y=${42} s=${1.05}/><${Kindje} n=${2} x=${93} y=${42} s=${1.05}/><${Kindje} n=${0} x=${60} y=${34} s=${1.25} trui="#C0604A"/></g>`,
+  school: () => html`<g><path d="M60 10V24" stroke="#6B3A2A" strokeWidth="2.5" strokeLinecap="round"/><path d="M61 10H76L72 14.5 76 19H61Z" fill="#1F6B66"/><path d="M12 48H108V84H12Z" fill="#F0BE5C"/><path d="M38 42 60 23 82 42V84H38Z" fill="#FFF7E6"/><path d="M33 45 60 22 87 45" fill="none" stroke="#94432F" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"/><circle cx="60" cy="46" r="6" fill="#fff" stroke="#6B3A2A" strokeWidth="2"/><path d="M60 43V46H62.5" fill="none" stroke="#6B3A2A" strokeWidth="1.5" strokeLinecap="round"/><path d="M53 84V67A7 7 0 0 1 67 67V84Z" fill="#94432F"/>${[17, 89].map(x => html`<rect key=${x} x=${x} y="57" width="14" height="13" rx="2" fill="#FFF7E6"/>`)}</g>`,
+};
+const Tekening = ({ niveau }) => html`<svg viewBox="0 0 120 84" aria-hidden="true" className="block h-20 md:h-32 max-w-full mx-auto">${TEKENING[niveau]()}</svg>`;
 
 function Venster({ titel, sluit, children, breed }) {
   const ref = useRef();
@@ -180,7 +173,7 @@ function Observatie({ ui, zet, naarKader, naarBron, naarSituaties, noteer }) {
   const effectief = ui.tags.length ? ui.tags : ui.uitTekst;
   const magNaar = n => n < 3 || effectief.length > 0;
   const stappen = ['Context', 'Observatie', 'Beeld', 'Advies'];
-  return html`<div><${Band} kleur=${KLEUR[ui.niveau].zacht}>
+  return html`<div><${Band}>
     <nav aria-label="Stappen" className="mb-6 sm:mb-8"><ol className="grid grid-cols-4 max-w-2xl">${stappen.map((s, n) => { const nu = ui.stap === n + 1, klaar = ui.stap > n + 1; return html`<li key=${s} className="relative">
       ${n > 0 && html`<span aria-hidden="true" className=${'absolute top-[21px] right-1/2 w-full h-0.5 ' + (ui.stap > n ? 'bg-hoofd' : 'bg-rand')}></span>`}
       <button type="button" disabled=${!magNaar(n + 1)} aria-current=${nu ? 'step' : undefined} onClick=${() => zet({ stap: n + 1 })}
@@ -208,24 +201,21 @@ function Stap1({ ui, zet }) {
   const leeftijd = (v, naam, hulp) => html`<div><label className=${K.label} htmlFor=${v}>${naam}</label>
     <div className="flex items-center gap-2"><input id=${v} type="text" inputMode="decimal" autoComplete="off" maxLength="5" className=${K.veld + ' !w-24' + (fout[v] ? ' !border-fout' : '')} value=${ui[v]} aria-invalid=${!!fout[v]} aria-describedby=${v + '-hulp'} onChange=${e => { setFout({ ...fout, [v]: '' }); zet({ [v]: e.target.value }); }}/><span>jaar</span></div>
     <p id=${v + '-hulp'} aria-live="polite" className=${'text-sm mt-1 ' + (fout[v] ? 'text-fout font-bold' : 'text-zacht')}>${fout[v] || hulp}</p></div>`;
-  return html`<div className="grid lg:grid-cols-[1fr_1.15fr] gap-8 lg:gap-12 mt-6 items-start">
-    <div className="space-y-4"><${Ringen} niveau=${ui.niveau} kies=${niveau => zet({ niveau })}/>
-      <fieldset><legend className="sr-only">Niveau</legend><div className="grid grid-cols-3 gap-2">${niveaus.map(([id, n]) => html`
-        <label key=${id} className=${'keuze-niveau relative grid place-items-center text-center rounded-knop min-h-11 px-1 font-bold cursor-pointer border-2 ' + KLEUR[id].chip}
-            style=${{ borderColor: ui.niveau === id ? KLEUR[id].vol : 'transparent' }}>
-          <input type="radio" id=${'niveau-' + id} name="niveau" checked=${ui.niveau === id} onChange=${() => zet({ niveau: id })} className="absolute inset-0 opacity-0 cursor-pointer w-full h-full"/>
-          <span className="inline-flex items-center gap-2"><${Ico} n=${NIVICOON[id]} m=${18}/><span>${n.kort}<span className="hidden sm:inline">niveau</span></span></span></label>`)}</div></fieldset>
-      <p className="text-center" aria-live="polite">${NIVEAUS[ui.niveau].uitleg}</p></div>
-    <form className=${K.kaart + ' p-4 sm:p-6 space-y-8'} noValidate onSubmit=${verder}>
+  return html`<div className="mt-6 space-y-6"><fieldset><legend className="sr-only">Niveau</legend><div className="grid md:grid-cols-3 gap-3 md:gap-6">${niveaus.map(([id, n]) => html`
+      <label key=${id} className="keuze-niveau k-lift relative overflow-hidden bg-kaart rounded-kaart shadow-kaart border-2 cursor-pointer flex md:flex-col items-stretch" style=${{ '--k': KLEUR[id].vol, '--op': KLEUR[id].op }}>
+        <input type="radio" id=${'niveau-' + id} name="niveau" checked=${ui.niveau === id} onChange=${() => zet({ niveau: id })} className="absolute inset-0 z-[1] opacity-0 cursor-pointer w-full h-full"/>
+        <span className="beeld shrink-0 w-28 min-h-24 md:w-full md:min-h-36 pt-2 md:pt-4 self-stretch flex items-end" style=${{ background: KLEUR[id].zacht }}><${Tekening} niveau=${id}/></span>
+        <span className="flex-1 flex items-center gap-3 p-3 md:p-4"><span className="flex-1"><span className="kop text-lg md:text-xl block">${n.kort}</span><span className="block text-sm md:text-base text-zacht">${n.uitleg}</span></span><span className="vink shrink-0 w-6 h-6 rounded-full grid place-items-center" aria-hidden="true"><${Ico} n="check" m=${16}/></span></span></label>`)}</div></fieldset>
+    <form className=${K.kaart + ' p-4 sm:p-6 grid lg:grid-cols-2 gap-6 lg:gap-10 items-start'} noValidate onSubmit=${verder}><div className="space-y-6">
       <${Keuze} naam="type" legende="Onderwijstype" opties=${TYPES} waarde=${ui.type} kies=${type => zet({ type })}/>
       ${ui.type === 'buitengewoon' && html`<div><label className=${K.label} htmlFor="butype">Type</label>
         <select id="butype" aria-describedby="butype-uitleg" className=${K.veld} value=${ui.bt} onChange=${e => zet({ bt: e.target.value })}><option value="">Meerdere types of nog niet bepaald</option>${Object.entries(BUTYPES).map(([id, t]) => html`<option key=${id} value=${id}>${t.naam}</option>`)}</select>
         <p id="butype-uitleg" className="text-sm text-zacht mt-1" aria-live="polite">${ui.bt ? BUTYPES[ui.bt].wie : 'Kies een type voor advies op maat van die leerlingen.'}</p></div>`}
       ${t2 && html`<div className="rounded-kaart bg-hoofdzacht p-4 space-y-6"><${Keuze} naam="ass" legende="Diagnose autisme" opties=${{ met: 'Met', zonder: 'Zonder', '': 'Onbekend' }} waarde=${ui.ass} kies=${ass => zet({ ass })}/>
         <fieldset><legend className="font-bold">${gem ? 'Gemiddelde van de groep' : 'Leeftijd van het kind'} <span className="font-normal text-zacht">Mag leeg blijven.</span></legend><div className="grid min-[420px]:grid-cols-2 gap-4 mt-2">${leeftijd('lft', 'Leeftijd', 'Bijvoorbeeld: 9')}${leeftijd('ontw', 'Ontwikkelingsleeftijd', 'Bijvoorbeeld: 3,5')}</div></fieldset></div>`}
-      <div><label className=${K.label} htmlFor="rol">Jouw rol</label>
+      </div><div className="space-y-6"><div><label className=${K.label} htmlFor="rol">Jouw rol</label>
         <select id="rol" className=${K.veld} value=${ui.rol} onChange=${e => zet({ rol: e.target.value })}>${Object.entries(ROLLEN).map(([id, r]) => html`<option key=${id} value=${id}>${r.naam}</option>`)}</select></div>
-      <button className=${K.hoofd + ' w-full sm:w-auto'}>Naar observaties<${Ico} n="arrow-right"/></button>
+      <button className=${K.hoofd + ' w-full sm:w-auto'}>Naar observaties<${Ico} n="arrow-right"/></button></div>
     </form></div>`;
 }
 
@@ -678,11 +668,11 @@ function App({ begin, vergrendel }) {
   const bladen = mdoDossier ? [{ id: mdoDossier.sleutel, naam: mdoDossier.naam, velden: dossierVelden(mdoDossier) }] : mdoLijst.map(t => ({ id: t.id, naam: t.naam, velden: mdoVelden(t) }));
 
   return html`<div className="min-h-full">
-    <header className="balk sticky top-0 z-10 bg-balk text-white"><div className="mx-auto max-w-6xl px-4 sm:px-6 flex flex-wrap items-center gap-x-8 sm:min-h-[4.5rem]">
+    <header className="balk sticky top-0 z-10 bg-grond border-b border-lijn"><div className="mx-auto max-w-6xl px-4 sm:px-6 flex flex-wrap items-center gap-x-8 sm:min-h-[4.5rem]">
       <div className="flex items-center gap-3 h-14"><${Merk}/><span className="kop leading-tight"><span className="text-lg sm:text-xl">ZorgKompas</span> <span className="block text-sm font-normal">Lager Onderwijs</span></span></div>
-      ${Opslag.beveiligd() && html`<button type="button" className="ml-auto md:order-last md:-ml-4 min-h-11 px-3 rounded-knop inline-flex items-center gap-2 hover:bg-white/15" onClick=${sluitAf}><${Ico} n="lock" m=${18}/><span className="max-[400px]:sr-only">Vergrendel</span></button>`}<nav aria-label="Hoofdnavigatie" className="w-full md:w-auto md:ml-auto"><ul className="grid grid-cols-[1fr_auto_1fr] md:flex gap-1 pb-2 md:pb-0">${Object.entries(TABS).map(([id, [lang, kort]]) => html`<li key=${id}>
+      ${Opslag.beveiligd() && html`<button type="button" className="ml-auto md:order-last md:-ml-4 min-h-11 px-3 rounded-tag inline-flex items-center gap-2 hover:bg-hoofdzacht" onClick=${sluitAf}><${Ico} n="lock" m=${18}/><span className="max-[400px]:sr-only">Vergrendel</span></button>`}<nav aria-label="Hoofdnavigatie" className="w-full md:w-auto md:ml-auto"><ul className="grid grid-cols-[1fr_auto_1fr] md:flex gap-1 pb-2 md:pb-0">${Object.entries(TABS).map(([id, [lang, kort]]) => html`<li key=${id}>
         <a href=${'#' + id} aria-current=${tab === id ? 'page' : undefined} onClick=${e => { e.preventDefault(); if (id === 'trajecten') { setReflecteer(null); setDossier(null); } id === 'kennisbank' && setDoel(null); ga(id); }}
-          className=${'flex items-center justify-center gap-2 min-h-11 px-2 sm:px-4 rounded-knop text-center ' + (tab === id ? 'bg-white text-balk font-bold' : 'text-white hover:bg-white/15')}>
+          className=${'flex items-center justify-center gap-2 min-h-11 px-2 sm:px-4 rounded-tag text-center ' + (tab === id ? 'bg-hoofdzacht text-hoofd font-bold' : 'text-zacht hover:bg-hoofdzacht')}>
           <${Ico} n=${TABICOON[id]} m=${18} c="hidden sm:block"/><span className="hidden sm:inline">${lang}</span><span className="sm:hidden">${kort}</span>${id === 'trajecten' && aanDeBeurt > 0 && html`<span className="rounded-full bg-letopvol text-black text-sm font-bold min-w-6 h-6 px-1.5 grid place-items-center" aria-label=${meervoud(aanDeBeurt, 'reflectie', 'reflecties') + ' aan de beurt'}>${aanDeBeurt}</span>`}</a></li>`)}</ul></nav></div></header>
     <main className="mx-auto max-w-6xl px-4 sm:px-6 py-8 sm:py-10">
       ${offline && html`<p role="status" className="mb-6 rounded-knop bg-hoofdzacht px-4 py-3">Je bent offline. ZorgKompas werkt gewoon verder, enkel links naar andere websites openen niet.</p>`}

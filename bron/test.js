@@ -56,8 +56,8 @@ let fouten = 0; const ok = (n, c, x = '') => { if (!c) fouten++; console.log((c 
 
   // flow
   await p.screenshot({ path: uit + '/1-context.png' });
-  await p.locator('.ring-g text').nth(1).click(); ok('ring kiest klasniveau', await p.locator('#niveau-klas').isChecked());
-  await p.locator('.ring-g text').nth(2).click();
+  await p.locator('.keuze-niveau').nth(1).click(); ok('kaart kiest klasniveau', await p.locator('#niveau-klas').isChecked());
+  await p.locator('.keuze-niveau').nth(0).click();
   await knop(p, 'Naar observaties').click();
   await knop(p, 'Naar beeldvorming').click();
   ok('zonder observatie komt er uitleg', await p.getByText('Kies minstens één observatie, of').isVisible());

@@ -26,4 +26,4 @@ Settings → Pages → Deploy from a branch → `main` en `/ (root)` → Save.
 
 De broncode staat in `bron/src`. `sh bron/maak.sh` bouwt de website in `bron/site`; kopieer die inhoud daarna naar de hoofdmap. De controles staan in `bron/test*.js` en hebben Playwright nodig.
 
-Lettertypes: Andika en Atkinson Hyperlegible, zie `licenties.txt`.
+Lettertype: Nunito, zie `licenties.txt`.

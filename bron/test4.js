@@ -12,7 +12,7 @@ let fouten = 0; const ok = (n, c, x = '') => { if (!c) fouten++; console.log((c 
   const web = async () => {
     const p = await nieuw({ viewport: { width: 412, height: 900 } }); await p.goto(B + 'x'.repeat(0)); await p.waitForSelector('h1');
     await p.evaluate(() => caches.open('andere-app')); await p.evaluate(() => navigator.serviceWorker.ready); await p.waitForFunction(() => navigator.serviceWorker.controller);
-    ok('lettertypes zitten erin', await p.evaluate(async () => { const f = await Promise.all(['400 16px Andika', '700 16px "Atkinson Hyperlegible"'].map(x => document.fonts.load(x))); return f.every(x => x.length === 1 && x[0].status === 'loaded'); }));
+    ok('lettertypes zitten erin', await p.evaluate(async () => { const f = await Promise.all(['400 16px Nunito', '800 16px Nunito'].map(x => document.fonts.load(x))); return f.every(x => x.length === 1 && x[0].status === 'loaded'); }));
     ok('icoon en manifest kloppen', await p.evaluate(async () => { const m = JSON.parse(await (await caches.match('manifest.webmanifest')).text()); return m.display === 'standalone' && m.icons.length === 4; }));
     const cdp = await p.context().newCDPSession(p), inst = await cdp.send('Page.getInstallabilityErrors'); ok('browser vindt de app installeerbaar', !inst.installabilityErrors.filter(e => e.errorId !== 'in-incognito').length, JSON.stringify(inst));
     await invul(p); await p.getByText('ZorgKompas op je toestel zetten').click(); ok('uitleg om te installeren', await p.getByText('Zet op beginscherm').isVisible()); await p.screenshot({ path: uit + '/los-412.png', fullPage: true });

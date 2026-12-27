@@ -127,7 +127,7 @@ function DossierPagina({ d, dossiers, zet, noteer, kaart, setDossier, verwijderO
   useEffect(() => { kop.current.focus({ preventScroll: true }); }, []);
   const lopend = d.trajecten.filter(t => t.status === 'actief'), rest = d.trajecten.filter(t => t.status !== 'actief');
   const botst = naam !== null && naam.trim() && dossiers.find(x => x.sleutel !== d.sleutel && x.sleutel === sleutelVan({ niveau: d.niveau, naam }));
-  return html`<div><${Band} kleur=${KLEUR[d.niveau].zacht}><button type="button" className=${K.stil + ' mb-3 -ml-2'} onClick=${() => setDossier(null)}><${Ico} n="arrow-left"/>Terug naar het overzicht</button>
+  return html`<div><${Band}><button type="button" className=${K.stil + ' mb-3 -ml-2'} onClick=${() => setDossier(null)}><${Ico} n="arrow-left"/>Terug naar het overzicht</button>
     <p className="flex flex-wrap items-center gap-x-3"><strong>${NIVEAUS[d.niveau].naam}</strong>${typeContext(d) && html`<span>${zin(typeContext(d)).slice(0, -1)}</span>`}<span>${telling(d)}</span></p>
     <h1 ref=${kop} tabIndex="-1" className=${K.h1 + ' outline-none break-words mt-2'}>${d.naam}</h1>
     <div className="knoppen flex flex-wrap gap-2 mt-6"><button type="button" className=${K.hoofd} onClick=${() => noteer({ naam: d.naam, niveau: d.niveau, type: d.type, bt: d.bt, ass: d.ass, lft: d.lft, ontw: d.ontw, vast: true })}><${Ico} n="plus"/>Observatie toevoegen</button>
