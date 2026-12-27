@@ -28,7 +28,7 @@ const ADVIES = {
 const STATUS = { actief: 'Actief', geborgd: 'Geborgd', vervangen: 'Vervangen' };
 const TABS = { observatie: ['Observatie & advies', 'Advies'], trajecten: ['Trajecten & opvolging', 'Opvolging'], kennisbank: ['Kennisbank', 'Kennis'] };
 
-const LEEG = { stap: 1, type: 'gewoon', bt: '', ass: '', lft: '', ontw: '', niveau: 'kind', rol: 'leerkracht', tags: [], tekst: '', domein: 'ta', uitTekst: [], formulieren: {}, start: null, obs: null, voorNaam: '', herkend: {}, beeld: LEEGBEELD, sit: '' };
+const LEEG = { stap: 1, type: 'gewoon', bt: '', ass: '', lft: '', ontw: '', lj: '', niveau: 'kind', rol: 'leerkracht', tags: [], tekst: '', domein: 'ta', uitTekst: [], formulieren: {}, start: null, obs: null, voorNaam: '', herkend: {}, beeld: LEEGBEELD, sit: '' };
 const LEEGFORM = { uitvoering: '', effectScore: 0, haalbaar: 0, toelichting: '', tekst: '', drempels: [] };
 
 function netjes(u) { // bewaarde invoer kan van een oudere versie zijn
@@ -37,6 +37,7 @@ function netjes(u) { // bewaarde invoer kan van een oudere versie zijn
   if (!heeft(TYPES, r.type)) r.type = LEEG.type;
   if (!heeft(BUTYPES, r.bt)) r.bt = '';
   if (!heeft(AUTISME, r.ass)) r.ass = '';
+  if (!isTekst(r.lj) || !heeft(LEERJAREN, r.lj)) r.lj = '';
   for (const v of ['lft', 'ontw']) if (typeof r[v] !== 'string' && typeof r[v] !== 'number') r[v] = '';
   if (!heeft(NIVEAUS, r.niveau)) r.niveau = LEEG.niveau;
   if (!heeft(ROLLEN, r.rol)) r.rol = LEEG.rol;
@@ -54,7 +55,7 @@ function netjes(u) { // bewaarde invoer kan van een oudere versie zijn
 }
 
 /* Na 'nieuwe hulpvraag' blijft de context staan. Bij een kind niet: het volgende kind is iemand anders. */
-const behoud = ui => ({ ...LEEG, type: ui.type, bt: ui.bt, rol: ui.rol, niveau: ui.niveau, formulieren: ui.formulieren, ...(ui.niveau === 'kind' ? {} : { ass: ui.ass, lft: ui.lft, ontw: ui.ontw }) });
+const behoud = ui => ({ ...LEEG, type: ui.type, bt: ui.bt, rol: ui.rol, niveau: ui.niveau, formulieren: ui.formulieren, ...(ui.niveau === 'kind' ? {} : { ass: ui.ass, lft: ui.lft, ontw: ui.ontw, lj: ui.lj }) });
 const nieuwId = v => v + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const btVan = x => x.type === 'buitengewoon' && BUTYPES[x.bt] ? x.bt : '';
 const wissel = (lijst, x) => lijst.includes(x) ? lijst.filter(y => y !== x) : [...lijst, x];
@@ -208,6 +209,9 @@ function Stap1({ ui, zet }) {
         <span className="flex-1 flex items-center gap-3 p-3 md:p-4"><span className="flex-1"><span className="kop text-lg md:text-xl block">${n.kort}</span><span className="block text-sm md:text-base text-zacht">${n.uitleg}</span></span><span className="vink shrink-0 w-6 h-6 rounded-full grid place-items-center" aria-hidden="true"><${Ico} n="check" m=${16}/></span></span></label>`)}</div></fieldset>
     <form className=${K.kaart + ' p-4 sm:p-6 grid lg:grid-cols-2 gap-6 lg:gap-10 items-start'} noValidate onSubmit=${verder}><div className="space-y-6">
       <${Keuze} naam="type" legende="Onderwijstype" opties=${TYPES} waarde=${ui.type} kies=${type => zet({ type })}/>
+      ${ui.type === 'gewoon' && html`<div><label className=${K.label} htmlFor="leerjaar">Leerjaar of graad <span className="font-normal text-zacht">Mag leeg blijven.</span></label>
+        <select id="leerjaar" aria-describedby="leerjaar-uitleg" className=${K.veld} value=${ui.lj} onChange=${e => zet({ lj: e.target.value })}><option value="">${ui.niveau === 'school' ? 'Hele school' : 'Niet aangeduid'}</option>${LJGROEP.map(([naam, ids]) => html`<optgroup key=${naam} label=${naam}>${ids.map(id => html`<option key=${id} value=${id}>${id[0] === 'g' ? 'Hele ' + ljNaam(id) : LEERJAREN[id].naam}</option>`)}</optgroup>`)}</select>
+        <p id="leerjaar-uitleg" className="text-sm text-zacht mt-1">Dan passen tips, aanpak en materiaal beter bij de leeftijd.</p></div>`}
       ${ui.type === 'buitengewoon' && html`<div><label className=${K.label} htmlFor="butype">Type</label>
         <select id="butype" aria-describedby="butype-uitleg" className=${K.veld} value=${ui.bt} onChange=${e => zet({ bt: e.target.value })}><option value="">Meerdere types of nog niet bepaald</option>${Object.entries(BUTYPES).map(([id, t]) => html`<option key=${id} value=${id}>${t.naam}</option>`)}</select>
         <p id="butype-uitleg" className="text-sm text-zacht mt-1" aria-live="polite">${ui.bt ? BUTYPES[ui.bt].wie : 'Kies een type voor advies op maat van die leerlingen.'}</p></div>`}
@@ -271,7 +275,7 @@ function OpMaat({ tags, x, zet }) {
   const tips = maatwerk(tags, x), g = doelgroep(x), extra = leeftijdTips(x);
   if (!tips.length) return null;
   const mist = g.t2 && (!x.ass || g.ontw === null);
-  return html`<section className="rounded-kaart bg-balk text-white p-4 sm:p-6 mb-6" aria-labelledby="maat-kop"><h2 id="maat-kop" className="kop text-xl sm:text-2xl">Op maat van ${typeNaam(x)}</h2>
+  return html`<section className="rounded-kaart bg-balk text-white p-4 sm:p-6 mb-6" aria-labelledby="maat-kop"><h2 id="maat-kop" className="kop text-xl sm:text-2xl">Op maat van ${maatNaam(x)}</h2>
     <div className=${'mt-6 grid gap-6 ' + (tips.length > 1 ? 'md:grid-cols-2' : '')}>${tips.map(t => html`<div key=${t.kop} className="flex gap-4"><${Tegel} n=${t.icoon} kl="bg-white/15 text-white"/><div><h3 className="font-bold text-lg">${t.kop}</h3><p className="mt-1 max-w-[70ch]">${t.tekst}</p>${t.ass && html`<p className="mt-2 max-w-[70ch]"><strong>Bij autisme:</strong> ${t.ass}</p>`}</div></div>`)}</div>
     ${extra.length > 0 && html`<dl className="mt-6 pt-4 border-t border-white/30 grid md:grid-cols-2 gap-6">${extra.map(([k, v]) => html`<div key=${k}><dt className="font-bold">${k}</dt><dd>${v}</dd></div>`)}</dl>`}
     ${mist && html`<button type="button" className="balkknop mt-6 -ml-2 inline-flex items-center gap-2 min-h-11 px-2 rounded-knop font-bold underline underline-offset-4 text-left hover:bg-white/15" onClick=${() => zet({ stap: 1 })}><${Ico} n="pencil-line" m=${18}/>${!x.ass ? 'Duid autisme of leeftijd aan voor fijner advies' : 'Vul de ontwikkelingsleeftijd in voor fijner advies'}</button>`}</section>`;
@@ -297,12 +301,13 @@ function Materiaal({ tags, x }) {
 }
 function Stap3({ ui, zet, naarKader, naarBron, tags }) {
   const herkend = ui.herkend || {}, bt = btVan(ui), beeld = schoonBeeld(ui.beeld, ui.niveau), x = { ...ui, ...doelgroepVelden(ui), bt, beeld };
-  const lijst = useMemo(() => zoekVoorstellen(ui.niveau, tags, [], 4, x, herkend), [ui.niveau, tags.join(), bt, ui.ass, ui.ontw, herkend, ui.beeld]);
+  const lijst = useMemo(() => zoekVoorstellen(ui.niveau, tags, [], 4, x, herkend), [ui.niveau, tags.join(), bt, ui.ass, ui.ontw, ui.type, ui.lj, herkend, ui.beeld]);
   const ernstig = [ui.tekst, beeld.stem].some(t => ERNST.test(t)) || tags.some(t => tekens(t, herkend, ui.niveau).some(h => !h.ids.length));
   const plan = uitwerking({ niveau: ui.niveau, tags, x, herkend, tekst: ui.tekst, beeld, eerste: lijst[0].i.id });
   return html`<div>
     <${BeeldKaart} ...${{ beeld, niveau: ui.niveau, zet }}/>
     ${ernstig ? html`<${Ernstig}/>` : html`<${Voorstel} ...${{ plan, tags, eerste: lijst[0].i, naarKader }}/>`}
+    ${!ernstig && html`<${Bril} ...${{ tags, naarKader }}/>`}
     <${OpMaat} ...${{ tags, x, zet }}/>
     <div className="grid lg:grid-cols-[1.25fr_1fr] gap-6 items-start"><${Gericht} ...${{ niveau: ui.niveau, tags, herkend, kies: herkend => zet({ herkend }) }}/><div className="space-y-6"><${Materiaal} ...${{ tags, x }}/><${KantEnKlaar} ...${{ tags, x }}/></div></div>
     <h2 className=${K.h2 + ' mt-10'} aria-live="polite">${meervoud(lijst.length, 'passende interventie', 'passende interventies')}</h2><p className="mt-1 mb-4 text-zacht">${lijst.length > 1 ? 'Het best passende staat bovenaan.' : 'Enkel wat bij je observatie past.'}</p>
@@ -319,6 +324,7 @@ function Stap3({ ui, zet, naarKader, naarBron, tags }) {
           <div className="grid md:grid-cols-2 gap-8 md:gap-10 pt-4 border-t border-lijn">
             <section><h3 className="font-bold text-lg mb-3 flex items-center gap-2"><${Ico} n="list-checks" c="text-hoofd"/>Wat te doen</h3><${Stappen} i=${i}/>
               ${hoog && html`<p className="mt-4 rounded-knop bg-letopzacht text-letop px-4 py-3">Dit vraagt vaak meer dan een ontwikkelingsleeftijd van ${jaarTekst(doelgroep(x).ontw)}. Neem enkel de eerste stap en doe ze samen.</p>`}
+              ${ljNoot(i.id, x) && html`<p className="mt-4 rounded-knop bg-letopzacht text-letop px-4 py-3">${ljNoot(i.id, x)}</p>`}
               ${!opMaat(i.id, x) && html`<p className="mt-4"><strong>${ui.type === 'gewoon' ? 'In het gewoon onderwijs:' : 'In het buitengewoon onderwijs:'}</strong> ${i[ui.type === 'gewoon' ? 'go' : 'bo']}</p>`}
               ${opMaat(i.id, x) && html`<p className="mt-4 rounded-knop bg-hoofdzacht px-4 py-3"><strong>Voor ${typeNaam(x)}:</strong> ${opMaat(i.id, x)}</p>`}</section>
             <section><h3 className="font-bold text-lg mb-3 flex items-center gap-2"><${Ico} n="graduation-cap" c="text-hoofd"/>Waarom dit werkt</h3><${Onderbouwing} i=${i} naarKader=${naarKader} naarBron=${naarBron}/></section></div>
@@ -403,8 +409,8 @@ function TrajectKaart({ t, reflecteer, toonMdo, exporteer, verwijder, bewaar, na
     <details className="mt-4 border-t border-lijn pt-1" onToggle=${toon}><summary onClick=${toon} className="min-h-11 flex items-center cursor-pointer text-hoofd font-bold underline underline-offset-4">Stappen en verloop</summary>${ooit && html`<${TrajectUitleg} ...${{ t, i, toonMdo, verwijder }}/>`}</details></div></article>`;
 }
 function TrajectUitleg({ t, i, toonMdo, verwijder }) {
-  const links = linksVoor(t.tags, t, 3), mat = materiaalVoor(t.tags, t, 4), maat = doelgroep(t).t2 || doelgroep(t).ass ? maatwerk(t.tags, t) : [];
-  return html`      <div className="space-y-6 pt-2 pb-1">${beeldVan(t).length > 0 && html`<div><h3 className="font-bold mb-1">Beeld bij de start</h3><ul className="space-y-1">${beeldVan(t).map((r, n) => html`<li key=${n} className="break-words">${r}</li>`)}</ul></div>`}${SITUATIE[t.sit] && html`<div><h3 className="font-bold mb-2">Voorstel: ${klein(SITUATIE[t.sit].naam)}</h3><${Fasen} stappen=${SITUATIE[t.sit].stappen}/></div>`}${eersteStappen(t.niveau, t.tags, t.herkend).length > 0 && html`<div><h3 className="font-bold mb-1">Doe dit eerst</h3><ul className="space-y-2">${eersteStappen(t.niveau, t.tags, t.herkend).map((e, n) => html`<li key=${n}><span className="block text-sm text-zacht">${TAG[e.tag].naam}${e.zie && ': ' + klein(e.zie)}</span>${e.doe}</li>`)}</ul></div>`}<${Stappen} i=${i}/>${(opMaat(i.id, t) || maat.length > 0) && html`<div><h3 className="font-bold mb-1">Voor ${typeNaam(t)}</h3><ul className="space-y-2">${maat.map(m => html`<li key=${m.kop}>${m.tekst} ${m.ass}</li>`)}${opMaat(i.id, t) && html`<li>${opMaat(i.id, t)}</li>`}</ul></div>`}
+  const links = linksVoor(t.tags, t, 3), mat = materiaalVoor(t.tags, t, 4), maat = doelgroep(t).t2 || doelgroep(t).ass || doelgroep(t).lj ? maatwerk(t.tags, t) : [];
+  return html`      <div className="space-y-6 pt-2 pb-1">${beeldVan(t).length > 0 && html`<div><h3 className="font-bold mb-1">Beeld bij de start</h3><ul className="space-y-1">${beeldVan(t).map((r, n) => html`<li key=${n} className="break-words">${r}</li>`)}</ul></div>`}${SITUATIE[t.sit] && html`<div><h3 className="font-bold mb-2">Voorstel: ${klein(SITUATIE[t.sit].naam)}</h3><${Fasen} stappen=${SITUATIE[t.sit].stappen}/></div>`}${eersteStappen(t.niveau, t.tags, t.herkend).length > 0 && html`<div><h3 className="font-bold mb-1">Doe dit eerst</h3><ul className="space-y-2">${eersteStappen(t.niveau, t.tags, t.herkend).map((e, n) => html`<li key=${n}><span className="block text-sm text-zacht">${TAG[e.tag].naam}${e.zie && ': ' + klein(e.zie)}</span>${e.doe}</li>`)}</ul></div>`}<${Stappen} i=${i}/>${(opMaat(i.id, t) || maat.length > 0) && html`<div><h3 className="font-bold mb-1">Voor ${maatNaam(t)}</h3><ul className="space-y-2">${maat.map(m => html`<li key=${m.kop}>${m.tekst} ${m.ass}</li>`)}${opMaat(i.id, t) && html`<li>${opMaat(i.id, t)}</li>`}</ul></div>`}
         ${mat.length > 0 && html`<div><h3 className="font-bold mb-2">Materiaal</h3><ul className="space-y-2">${mat.map(m => html`<li key=${m.id} className="flex gap-3"><${Ico} n=${m.icoon} c="text-hoofd mt-0.5"/><span>${materiaalRegel(m)}</span></li>`)}</ul>${links.length > 0 && html`<h3 className="font-bold mt-4 mb-1">Kant-en-klaar</h3><${LinkLijst} links=${links}/>`}</div>`}<${Verloop} t=${t}/>
         <div className="flex flex-wrap gap-2"><button type="button" className=${K.stil} onClick=${() => toonMdo([t.id])}><${Ico} n="file-text"/>Overzicht voor MDO</button>
         <button type="button" className=${K.stil + ' !text-fout'} onClick=${() => verwijder(t)}><${Ico} n="trash-2"/>Traject verwijderen</button></div></div>`;
@@ -483,7 +489,7 @@ function Reflectie({ t, ui, zet, bewaar, zetStart, resultaat, setReflecteer, naa
 
 /* ---------- Overzicht voor MDO ---------- */
 const obsNaam = (t, x) => TAG[x].naam + (tekens(x, t.herkend, t.niveau).length ? ': ' + tekens(x, t.herkend, t.niveau).map(h => klein(h.zie)).join('; ') : '');
-const maatRegels = t => { const g = doelgroep(t); return [...(g.t2 || g.ass ? maatwerk(t.tags, t).flatMap(m => [m.tekst, m.ass]) : []), opMaat(t.interventie, t)].filter(Boolean); };
+const maatRegels = t => { const g = doelgroep(t); return [...(g.t2 || g.ass || g.lj ? maatwerk(t.tags, t).flatMap(m => [m.tekst, m.ass]) : []), opMaat(t.interventie, t)].filter(Boolean); };
 const beeldVan = t => t.beeld ? beeldRegels(schoonBeeld(t.beeld, t.niveau), t.niveau) : [];
 const mdoVelden = t => {
   const i = INT[t.interventie];
@@ -491,14 +497,14 @@ const mdoVelden = t => {
     ['Context', `${TYPES[t.type].naam}${typeContext(t) && ', ' + typeContext(t)}, ${NIVEAUS[t.niveau].naam.toLowerCase()}, ingevuld door ${ROLLEN[t.rol].naam.toLowerCase()}`],
     ['Observaties', [...t.tags.map(x => obsNaam(t, x)), ...(t.notitie ? [t.notitie] : [])]], ...(beeldVan(t).length ? [['Beeldvorming', beeldVan(t)]] : []),
     ['Doel', t.doel], ['Interventie', i.titel], ...(eersteStappen(t.niveau, t.tags, t.herkend).length ? [['Eerst doen', eersteStappen(t.niveau, t.tags, t.herkend).map(e => e.doe)]] : []), ['Stappen', i.stappen],
-    ...(maatRegels(t).length ? [['Voor ' + typeNaam(t), maatRegels(t)]] : []), ['Materiaal', [...materiaalVoor(t.tags, t, 4).map(materiaalRegel), ...linksVoor(t.tags, t, 3).map(linkRegel)]], ...(SITUATIE[t.sit] ? [['Voorstel', SITUATIE[t.sit].stappen.map((s, n) => `${FASEN[n]}: ${s}`)]] : []),
+    ...(maatRegels(t).length ? [['Voor ' + maatNaam(t), maatRegels(t)]] : []), ['Materiaal', [...materiaalVoor(t.tags, t, 4).map(materiaalRegel), ...linksVoor(t.tags, t, 3).map(linkRegel)]], ...(SITUATIE[t.sit] ? [['Voorstel', SITUATIE[t.sit].stappen.map((s, n) => `${FASEN[n]}: ${s}`)]] : []),
     ['Onderbouwing', `${i.waarom} (${BEWIJS[i.b]}. Bron: ${i.bron})`],
     ...(t.aanpassingen.length ? [['Bijsturing', t.aanpassingen.map(a => `${datum(a.datum)}: ${a.tekst}`)]] : []),
     ...(t.reflecties.length ? [['Reflecties', t.reflecties.map(r => `${datum(r.datum)}: ${reflectieTekst(r)} ${[r.toelichting, r.tekst].filter(Boolean).join(' ')} Advies: ${ADVIES[r.advies].naam.toLowerCase()}.`)]] : []),
     ['Afspraken op dit MDO', '\n\n\n']];
 };
 /* Gestructureerde tekst voor het leerlingvolgsysteem */
-const mdoTekst = lijst => lijst.map(t => { const i = INT[t.interventie], nt = typeNaam(t); return [
+const mdoTekst = lijst => lijst.map(t => { const i = INT[t.interventie], nt = maatNaam(t); return [
   `MDO-samenvatting: ${t.naam}`,
   `Datum: ${datum(vandaag())}`,
   `Context: ${TYPES[t.type].naam}${typeContext(t) && ', ' + typeContext(t)}, ${NIVEAUS[t.niveau].naam.toLowerCase()}, ingevuld door ${ROLLEN[t.rol].naam.toLowerCase()}`,
@@ -651,7 +657,7 @@ function App({ begin, vergrendel }) {
   const hernoem = (d, naam) => { samen([...d.trajecten, ...d.observaties].map(x => () => Opslag.zet(x.id, { ...x, naam })), 'Naam aangepast'); setDossier(sleutelVan({ niveau: d.niveau, naam })); };
   const zoekAanpak = d => {
     const tags = tagsVoorAdvies(d), obs = [...d.observaties].sort((a, b) => b.datum.localeCompare(a.datum))[0];
-    zet({ ...LEEG, formulieren: ui.formulieren, niveau: d.niveau, type: d.type, bt: d.bt, ass: d.ass, lft: String(d.lft).replace('.', ','), ontw: String(d.ontw).replace('.', ','), rol: ui.rol, tags, tekst: obs?.notitie || '', voorNaam: d.naam, domein: tags.length ? TAG[tags[0]].domein : LEEG.domein, stap: tags.length ? 3 : 2,
+    zet({ ...LEEG, formulieren: ui.formulieren, niveau: d.niveau, type: d.type, bt: d.bt, ass: d.ass, lj: d.lj, lft: String(d.lft).replace('.', ','), ontw: String(d.ontw).replace('.', ','), rol: ui.rol, tags, tekst: obs?.notitie || '', voorNaam: d.naam, domein: tags.length ? TAG[tags[0]].domein : LEEG.domein, stap: tags.length ? 3 : 2,
       sit: d.sit, beeld: { ...schoonBeeld(d.beeld, d.niveau), ...(obs?.situatie ? { waar: [obs.situatie] } : {}) } });
     ga('observatie');
   };

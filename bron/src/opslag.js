@@ -17,7 +17,7 @@ const isTag = t => heeft(TAG, t);
 const isHerkend = h => h === undefined || (isObj(h) && Object.entries(h).every(([t, l]) => isTag(t) && lijstVan(l, x => isTekst(x, 1000))));
 const isVaak = v => v === undefined || (isObj(v) && Object.entries(v).every(([t, n]) => isTag(t) && Number.isInteger(n) && n >= 0 && n <= 5));
 const isWaarde = v => v === null || v === undefined || isTekst(v) || typeof v === 'boolean' || Number.isFinite(v) || lijstVan(v, x => isTekst(x, 1000));
-const isWie = d => heeft(NIVEAUS, d.niveau) && heeft(TYPES, d.type) && (!d.bt || heeft(BUTYPES, d.bt)) && heeft(ROLLEN, d.rol) && (!d.ass || heeft(AUTISME, d.ass)) &&
+const isWie = d => heeft(NIVEAUS, d.niveau) && heeft(TYPES, d.type) && (!d.bt || heeft(BUTYPES, d.bt)) && heeft(ROLLEN, d.rol) && (!d.ass || heeft(AUTISME, d.ass)) && (!d.lj || (isTekst(d.lj, 2) && heeft(LEERJAREN, d.lj))) &&
   ['lft', 'ontw'].every(v => d[v] === undefined || d[v] === '' || (typeof d[v] === 'number' && jaren(d[v], v) !== null)) && isTekst(d.naam, 1000) && lijstVan(d.tags, isTag) &&
   (d.beeld === undefined || isObj(d.beeld)) && (!d.sit || heeft(SITUATIE, d.sit)) && magTekst(d.sit, 100) && magTekst(d.notitie) && isHerkend(d.herkend) && isVaak(d.vaak);
 const isOordeel = r => ['tekst', 'toelichting', 'advies'].every(v => magTekst(r[v])) && ['effectScore', 'haalbaar'].every(v => r[v] === undefined || (Number.isInteger(r[v]) && r[v] >= 0 && r[v] <= 5)) && magLijst(r.drempels, d => heeft(DREMPELS, d));

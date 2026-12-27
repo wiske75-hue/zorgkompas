@@ -22,7 +22,7 @@ let fouten = 0; const ok = (n, c, x = '') => { if (!c) fouten++; console.log((c 
 
   const p = await nieuw();
   // kennis: inhoud klopt
-  const src = ['observaties.js', 'data.js', 'interventies-t2.js', 'interventies2.js', 'materiaal.js', 'gericht.js', 'gericht2.js', 'types.js', 'tips.js', 'doelgroep.js', 'bronnen.js', 'links.js', 'situaties.js', 'beeldvorming.js', 'logica.js', 'opvolging.js'].map(f => fs.readFileSync('src/' + f, 'utf8')).join('\n');
+  const src = ['observaties.js', 'data.js', 'interventies-t2.js', 'interventies2.js', 'materiaal.js', 'gericht.js', 'gericht2.js', 'types.js', 'tips.js', 'doelgroep.js', 'leerjaar.js', 'kaders.js', 'bronnen.js', 'links.js', 'situaties.js', 'beeldvorming.js', 'logica.js', 'opvolging.js'].map(f => fs.readFileSync('src/' + f, 'utf8')).join('\n');
   const L = new Function(src + ';return{INSCHATTING,VOORBEREIDING,HAALBAARHEID,BUTYPES,OMZETTEN,omzetting,INTERVENTIES,INT,TAG,KADER,NIVEAUS,DOMEINEN,DREMPELS,KADERS,zoekVoorstellen,bepaalAdvies,herken,herkenDrempels}')();
   let mis = [];
   for (const n in L.NIVEAUS) for (const t in L.TAG) { const v = L.zoekVoorstellen(n, [t]); if (v.length < 1 || v.length > 4 || v.some(x => !x.match.includes(t))) mis.push(n + t + v.length); }
@@ -106,7 +106,7 @@ let fouten = 0; const ok = (n, c, x = '') => { if (!c) fouten++; console.log((c 
   const e1 = p.locator('article').first(); await e1.locator('summary').click(); await e1.getByRole('button', { name: 'Traject verwijderen' }).click(); ok('volle opslag wordt gemeld', await p.getByText('nog niet opgeslagen').first().isVisible());
   await p.evaluate(() => { Storage.prototype.setItem = Storage.prototype._s; }); await knop(p, 'Opnieuw proberen').click(); ok('opnieuw proberen lukt', await p.getByText('Alles is opgeslagen').isVisible());
   // kennisbank
-  await p.getByRole('link', { name: 'Kennisbank' }).click(); await p.fill('#zoek', 'gc-verslag'); ok('zoeken vindt leersteun', await p.getByText('1 van 13 kaders').isVisible()); await p.fill('#zoek', ''); await p.screenshot({ path: uit + '/10-kennis.png' });
+  await p.getByRole('link', { name: 'Kennisbank' }).click(); await p.fill('#zoek', 'gc-verslag'); ok('zoeken vindt leersteun', await p.getByText(/^1 van \d+ kaders$/).isVisible()); await p.fill('#zoek', ''); await p.screenshot({ path: uit + '/10-kennis.png' });
   ok('geen scriptfouten', !p.fout.length, p.fout.join());
   // geen opslag
   const g = await nieuw({}, () => Object.defineProperty(window, 'localStorage', { get() { throw new Error('dicht'); } })); ok('zonder opslag: waarschuwing', await g.getByText('laat niet toe om gegevens te bewaren').isVisible() && !g.fout.length, g.fout.join());

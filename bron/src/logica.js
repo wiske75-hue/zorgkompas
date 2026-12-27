@@ -23,11 +23,12 @@ function past(i, tag, herkend) {
 /* Hooguit 4 voorstellen, en enkel wat bij een gekozen observatie past: nooit opvulling.
    Eerst krijgt elke observatie haar beste voorstel, daarna wordt aangevuld op punten. Het type telt licht mee.
    x.beeld = wat bij de beeldvorming ingevuld is: weegt minder dan wat je herkent, meer dan het type.
-   x = { type, bt, ass, ontw, beeld }: wat te moeilijk is voor de ontwikkelingsleeftijd valt weg, tenzij er niets anders is. */
+   Past een aanpak minder bij het leerjaar, dan zakt ze, maar ze valt niet weg.
+   x = { type, bt, ass, ontw, lj, beeld }: wat te moeilijk is voor de ontwikkelingsleeftijd valt weg, tenzij er niets anders is. */
 function zoekVoorstellen(niveau, tags, uitgesloten = [], aantal = 4, x = {}, herkend = {}) {
   const beeld = x.beeld && schoonBeeld(x.beeld, niveau);
   let alle = INTERVENTIES.filter(i => i.n === niveau && !uitgesloten.includes(i.id)).map((i, volgorde) => {
-    const per = Object.fromEntries(tags.map(t => [t, past(i, t, herkend)]).filter(([, p]) => p > 0).map(([t, p]) => [t, Math.max(0.1, p + beeldPunten(i.id, beeld))])), match = tags.filter(t => per[t]);
+    const per = Object.fromEntries(tags.map(t => [t, past(i, t, herkend)]).filter(([, p]) => p > 0).map(([t, p]) => [t, Math.max(0.1, (p + beeldPunten(i.id, beeld)) * (buitenBereik(LJAANPAK, i.id, x) ? 0.6 : 1))])), match = tags.filter(t => per[t]);
     return { i, volgorde, per, match, hoog: teHoog(i.id, x), tekens: match.flatMap(t => tekens(t, herkend, niveau).filter(h => h.ids.includes(i.id))),
       punten: match.reduce((s, t) => s + per[t], 0) + (match.length && heeftVoorrang(i.id, x) ? 0.4 : 0) };
   }).filter(v => v.match.length).sort((a, b) => b.punten - a.punten || a.volgorde - b.volgorde);

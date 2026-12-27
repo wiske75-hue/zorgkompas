@@ -66,6 +66,9 @@ const KaderKnop = ({ id, naarKader }) => html`<button type="button" className=${
 /* Ernstig signaal: gaat voor op elke aanpak */
 const Ernstig = () => html`<div role="alert" className="my-6 rounded-kaart bg-foutzacht text-fout px-4 py-4"><p className="font-bold text-lg">Dit gaat eerst</p><p className="max-w-[70ch]">Je beschrijft een ernstig signaal. Laat het kind niet alleen en bespreek dit vandaag nog met de zorgcoördinator of directie en het CLB. Bel 112 bij direct gevaar.</p></div>`;
 /* Concreet voorstel, met vragen, theorie en mogelijkheden */
+/* Per observatie een inzicht uit een kader, met een link naar de uitleg */
+const Bril = ({ tags, naarKader }) => html`<section className=${K.kaart + ' p-4 sm:p-6 mb-6'} aria-labelledby="bril-kop"><h2 id="bril-kop" className=${K.h2}>Met een andere bril</h2>
+  <ul className=${'mt-4 grid gap-6 ' + (tags.length > 1 ? 'md:grid-cols-2' : '')}>${tags.map(t => html`<li key=${t}><h3 className="font-bold">${TAG[t].naam}</h3><p className="mt-1 max-w-[70ch]">${BRIL[t].zie}</p><${KaderKnop} id=${BRIL[t].k} naarKader=${naarKader}/></li>`)}</ul></section>`;
 function Voorstel({ plan: { s, stappen }, tags, eerste, naarKader }) {
   const kop = (n, t) => html`<h3 className="font-bold flex items-center gap-2 mb-2"><${Ico} n=${n} m=${18} c="text-hoofd"/>${t}</h3>`;
   return html`<section className=${K.kaart + ' p-4 sm:p-6 mb-6'} aria-labelledby="voorstel-kop"><h2 id="voorstel-kop" className=${K.h2}>Uitgewerkt voorstel${s ? ': ' + klein(s.naam) : ''}</h2>

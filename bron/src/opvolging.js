@@ -31,8 +31,8 @@ function maakDossiers(trajecten, observaties) {
     }).sort((a, b) => b.gezien - a.gezien || b.laatst.localeCompare(a.laatst));
     const alles = [...d.observaties.map(o => [o.datum, o]), ...d.trajecten.map(t => [t.reflecties.reduce((m, r) => r.datum > m ? r.datum : m, t.start), t])].sort((a, b) => b[0].localeCompare(a[0]));
     const nieuwste = alles[0][1];
-    // autisme en leeftijden: de laatste keer dat ze ingevuld waren
-    const recent = Object.fromEntries(['ass', 'lft', 'ontw'].map(v => [v, alles.map(a => a[1][v]).find(w => w !== undefined && w !== '') ?? '']));
+    // autisme, leeftijden en leerjaar: de laatste keer dat ze ingevuld waren
+    const recent = Object.fromEntries(['ass', 'lft', 'ontw', 'lj'].map(v => [v, alles.map(a => a[1][v]).find(w => w !== undefined && w !== '') ?? '']));
     recent.beeld = alles.map(a => a[1].beeld).find(Boolean) || null; recent.sit = alles.map(a => a[1].sit).find(Boolean) || '';
     return { ...d, naam: nieuwste.naam, type: nieuwste.type, bt: nieuwste.bt || '', ...recent, rol: nieuwste.rol, laatst: alles[0][0], datums, terug };
   }).sort((a, b) => b.laatst.localeCompare(a.laatst) || a.naam.localeCompare(b.naam));

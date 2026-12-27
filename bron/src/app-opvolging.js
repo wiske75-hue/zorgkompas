@@ -130,7 +130,7 @@ function DossierPagina({ d, dossiers, zet, noteer, kaart, setDossier, verwijderO
   return html`<div><${Band}><button type="button" className=${K.stil + ' mb-3 -ml-2'} onClick=${() => setDossier(null)}><${Ico} n="arrow-left"/>Terug naar het overzicht</button>
     <p className="flex flex-wrap items-center gap-x-3"><strong>${NIVEAUS[d.niveau].naam}</strong>${typeContext(d) && html`<span>${zin(typeContext(d)).slice(0, -1)}</span>`}<span>${telling(d)}</span></p>
     <h1 ref=${kop} tabIndex="-1" className=${K.h1 + ' outline-none break-words mt-2'}>${d.naam}</h1>
-    <div className="knoppen flex flex-wrap gap-2 mt-6"><button type="button" className=${K.hoofd} onClick=${() => noteer({ naam: d.naam, niveau: d.niveau, type: d.type, bt: d.bt, ass: d.ass, lft: d.lft, ontw: d.ontw, vast: true })}><${Ico} n="plus"/>Observatie toevoegen</button>
+    <div className="knoppen flex flex-wrap gap-2 mt-6"><button type="button" className=${K.hoofd} onClick=${() => noteer({ naam: d.naam, niveau: d.niveau, type: d.type, bt: d.bt, ass: d.ass, lft: d.lft, ontw: d.ontw, lj: d.lj, vast: true })}><${Ico} n="plus"/>Observatie toevoegen</button>
       <button type="button" className=${K.tweede} onClick=${() => zoekAanpak(d)}><${Ico} n="lightbulb"/>Zoek een aanpak</button>
       <button type="button" className=${K.tweede} onClick=${() => exporteerDossier(d)}><${Ico} n="clipboard-copy"/>Exporteer MDO-samenvatting</button></div></${Band}>
     <div className="space-y-10"><${WatKomtTerug} d=${d}/>
@@ -220,19 +220,25 @@ function Bibliotheek({ doel }) {
     <p className="mt-8 text-sm text-zacht max-w-[75ch]">Bij ${BRONNEN.filter(b => b.na === 'crossref').length} bronnen zijn auteurs, titel, jaar en tijdschrift vergeleken met Crossref, het register van wetenschappelijke publicaties. De andere zijn teruggevonden op het web. De korte omschrijvingen zijn eigen samenvattingen. Lees de bron zelf voor je er een beslissing op steunt. Voor sommige artikels is een abonnement nodig.</p></div>`;
 }
 
-const zoekKader = zoekIn(k => [k.naam, k.kern, ...k.praktijk, k.zeg, k.zoek, k.bron].join(' '));
+const zoekKader = zoekIn(k => [k.naam, k.kern, ...k.praktijk, k.zeg, k.vb, k.let, KADERGROEPEN[k.g], k.zoek, k.bron].join(' '));
 function Kaders({ doel, zoek, setZoek, naarBron }) {
-  const woorden = zoekwoorden(zoek), lijst = KADERS.filter(k => zoekKader(k, woorden));
+  const [groep, setGroep] = useState(''), woorden = zoekwoorden(zoek), lijst = KADERS.filter(k => (!groep || k.g === groep) && zoekKader(k, woorden));
+  useEffect(() => { if (doel) setGroep(''); }, [doel]);
   useEffect(() => { if (!doel) return; const el = document.getElementById('kader-' + doel.id); if (el) { el.open = true; el.scrollIntoView({ block: 'start' }); el.querySelector('summary').focus({ preventScroll: true }); } }, [doel]);
   return html`<div>
-    <div className="mb-6 max-w-xl"><label className=${K.label + ' flex items-center gap-2'} htmlFor="zoek"><${Ico} n="search" m=${18}/>Zoek een kader of begrip</label>
-      <input id="zoek" type="search" className=${K.veld} value=${zoek} onChange=${e => setZoek(e.target.value)} placeholder="Bijvoorbeeld: werkgeheugen"/>
-      <p className="text-sm text-zacht mt-2" aria-live="polite">${lijst.length} van ${KADERS.length} kaders</p></div>
-    ${!lijst.length && html`<${Leeg} icoon="search" titel="Geen kader gevonden" knop=${html`<button type="button" className=${K.tweede} onClick=${() => setZoek('')}>Zoekopdracht wissen</button>`}><p>Niets gevonden voor “${zoek}”. Probeer een korter woord.</p></${Leeg}>`}
+    <div className="grid sm:grid-cols-2 gap-4"><div><label className=${K.label + ' flex items-center gap-2'} htmlFor="zoek"><${Ico} n="search" m=${18}/>Zoek een kader of begrip</label>
+      <input id="zoek" type="search" className=${K.veld} value=${zoek} onChange=${e => setZoek(e.target.value)} placeholder="Bijvoorbeeld: werkgeheugen"/></div>
+      <div><label className=${K.label} htmlFor="kadergroep">Thema</label><select id="kadergroep" className=${K.veld} value=${groep} onChange=${e => setGroep(e.target.value)}><option value="">Alle thema’s</option>${Object.entries(KADERGROEPEN).map(([id, n]) => html`<option key=${id} value=${id}>${n} (${KADERS.filter(k => k.g === id).length})</option>`)}</select></div></div>
+    <p className="text-sm text-zacht mt-2 mb-6" aria-live="polite">${lijst.length} van ${KADERS.length} kaders</p>
+    ${!lijst.length && html`<${Leeg} icoon="search" titel="Geen kader gevonden" knop=${html`<button type="button" className=${K.tweede} onClick=${() => { setZoek(''); setGroep(''); }}>Toon alle kaders</button>`}><p>Niets gevonden. Probeer een korter woord of een ander thema.</p></${Leeg}>`}
     <div className="grid lg:grid-cols-2 gap-4 items-start">${lijst.map(k => html`<details key=${k.id} id=${'kader-' + k.id} className=${K.kaart + ' voorstel scroll-mt-32'}>
       <summary className="p-4 sm:p-6 cursor-pointer flex gap-4 items-start justify-between rounded-kaart"><span><span className="kop text-lg block">${k.naam}</span><span className="block mt-1">${k.kern}</span></span>
         <span className="pijl shrink-0 mt-1 text-hoofd" aria-hidden="true"><${Ico} n="chevron-down" m=${24}/></span></summary>
       <div className="px-4 pb-6 sm:px-6 space-y-4"><div className="border-t border-lijn pt-4"><h3 className="font-bold mb-2">In de praktijk</h3><ul className="list-disc pl-5 space-y-1.5 marker:text-hoofd">${k.praktijk.map(p => html`<li key=${p}>${p}</li>`)}</ul></div>
-        <p><strong>In gewone taal:</strong> “${k.zeg}”</p><div><p className="text-sm text-zacht">Bronnen:</p><${Bronnen} tekst=${k.bron} naarBron=${naarBron}/></div></div></details>`)}</div></div>`;
+        ${k.vb && html`<div className="rounded-knop bg-hoofdzacht px-4 py-3"><h3 className="font-bold">Voorbeeld</h3><p className="mt-1">${k.vb}</p></div>`}
+        <p><strong>In gewone taal:</strong> “${k.zeg}”</p>
+        ${k.let && html`<p><strong>Let op:</strong> ${k.let}</p>`}
+        ${BRIL_BIJ[k.id] && html`<p className="text-sm text-zacht">Helpt bij: ${BRIL_BIJ[k.id].map(t => klein(TAG[t].naam)).join(', ')}.</p>`}
+        <div><p className="text-sm text-zacht">Bronnen:</p><${Bronnen} tekst=${k.bron} naarBron=${naarBron}/></div></div></details>`)}</div></div>`;
 }
 

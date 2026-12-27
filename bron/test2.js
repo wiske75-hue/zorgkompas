@@ -2,7 +2,7 @@
 const { chromium } = require('playwright'), fs = require('fs'), [,, lib, uit, deel] = process.argv; // deel 1 of 2: enkel die helft, om naast elkaar te draaien
 const B = 'https://zk.test/'; let fouten = 0; const ok = (n, c, x = '') => { if (!c) fouten++; console.log((c ? 'ok   ' : 'FOUT ') + n, c ? '' : x); };
 (async () => {
-  const src = ['iconen.js', 'observaties.js', 'data.js', 'interventies-t2.js', 'interventies2.js', 'materiaal.js', 'gericht.js', 'gericht2.js', 'types.js', 'tips.js', 'doelgroep.js', 'bronnen.js', 'links.js', 'situaties.js', 'beeldvorming.js', 'logica.js', 'opvolging.js'].map(f => fs.readFileSync('src/' + f, 'utf8')).join('\n');
+  const src = ['iconen.js', 'observaties.js', 'data.js', 'interventies-t2.js', 'interventies2.js', 'materiaal.js', 'gericht.js', 'gericht2.js', 'types.js', 'tips.js', 'doelgroep.js', 'leerjaar.js', 'kaders.js', 'bronnen.js', 'links.js', 'situaties.js', 'beeldvorming.js', 'logica.js', 'opvolging.js'].map(f => fs.readFileSync('src/' + f, 'utf8')).join('\n');
   const L = new Function(src + ';return{TAG,DOMEINEN,GROEPEN,INTERVENTIES,KADERS,BRONNEN,SOORTEN,refs,verwijzing,bronLink,maakDossiers,tagsVoorAdvies,herken,NIVEAUS,SITUATIES,GERICHT,INT,MATERIAAL,VANAF,ZICHT,ICONEN,zoekVoorstellen,bepaalAdvies,materiaalVoor,maatwerk,leeftijdTips,typeContext,doelgroep,jaren}')();
   // inhoud
   const oud = 'ef1 ef2 ef3 ef4 ef5 pr1 pr2 pr3 pr4 pr5 le1 le2 le3 le4 le5 re1 re2 re3 re4 re5 so1 so2 so3 so4 so5 mo1 mo2 mo3 mo4 mo5'.split(' ');
