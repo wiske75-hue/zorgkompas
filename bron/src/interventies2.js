@@ -28,7 +28,7 @@ INTERVENTIES.push(
     go: 'Hang hetzelfde schema op in de klas, zodat iedereen het kan gebruiken.', bo: 'Werk met foto’s in volgorde en laat zinnen dicteren.', fijn: 'Laat enkel het middenstuk schrijven en geef begin en einde mee.' },
   { id: 'k-rekenwereld', n: 'kind', t: ['re6', 're7', 're4'], titel: 'Klok, geld en meten in echte situaties', kort: 'Oefenen met echte voorwerpen en een vaste rekentaal.', e: ['kwartier', 'middel'],
     stappen: ['Kies één onderdeel, bijvoorbeeld het hele uur.', 'Oefen met een echte klok, echte munten of een echte meetlat.', 'Gebruik telkens dezelfde drie woorden en hang ze op.', 'Laat het kind elke dag één echte opdracht doen, zoals de speeltijd aankondigen.'],
-    waarom: 'Uitdrukkelijke instructie met concreet materiaal helpt leerlingen met rekenproblemen. Een Nederlandse meta-analyse vond de beste resultaten bij rechtstreekse instructie van basisvaardigheden.', k: ['edi', 'cbt'], bron: 'Kroesbergen & Van Luit (2003)', b: 'redelijk',
+    waarom: 'Uitdrukkelijke instructie met concreet materiaal helpt leerlingen met rekenproblemen. Een Nederlandse meta-analyse vond de beste resultaten bij rechtstreekse instructie van basisvaardigheden.', k: ['klok', 'meten', 'edi'], bron: 'Kroesbergen & Van Luit (2003)', b: 'redelijk',
     go: 'Geef een kaart met de maateenheden mee naar toetsen.', bo: 'Koppel aan het eigen dagschema, de winkel of de keuken.', fijn: 'Blijf langer bij één onderdeel en laat digitale klok en wijzerklok niet samen oefenen.' },
   { id: 'k-rekenrust', n: 'kind', t: ['re8', 'so3', 'em4'], titel: 'Rekenen zonder tijdsdruk', kort: 'Spanning verlagen en zekerheid opbouwen.', e: ['direct', 'hoog'],
     stappen: ['Haal tijdsdruk en openbare scores weg.', 'Start met drie oefeningen die zeker lukken.', 'Laat het kind kiezen welk hulpmiddel het gebruikt.', 'Bespreek hoe het kind iets oploste, ook als het antwoord fout is.'],
@@ -223,6 +223,10 @@ INTERVENTIES.push(
     stappen: ['Span een touw met 0 en 1, of met 0 en 5.', 'Geef kaartjes met breuken en kommagetallen. Kinderen hangen ze op en leggen uit waarom daar.', 'Kies ook valstrikken: 2,9 en 2,12, of 1/3 en 1/4.', 'Laat daarna dezelfde getallen tekenen in een strook en vergelijk.'],
     waarom: 'Een breuk zien als een getal met een eigen plaats hangt sterk samen met latere rekenprestaties. Onderzoek bij kinderen met rekenmoeilijkheden toont dat oefenen op grootte en getallenlijn helpt.', k: ['breuken', 'edi'], bron: 'Siegler e.a. (2013); Fuchs e.a. (2017)', b: 'redelijk',
     go: 'Laat kinderen zelf een valstrikkaart maken.', bo: 'Begin met halve en hele dingen die je echt kan verdelen.', fijn: 'Neem maar drie kaartjes per keer.' },
+  { id: 'c-soortvraagstuk', n: 'klas', t: ['re3', 're7'], titel: 'Vraagstukken herkennen en tekenen', kort: 'Per soort vraagstuk een eigen tekening leren maken.', e: ['kwartier', 'middel'],
+    stappen: ['Neem één soort, zoals “er komt iets bij” of “twee dingen vergelijken”. Speel ze na zonder getallen.', 'Toon hoe je de situatie tekent met stroken of pijlen, en zeg hardop wat je denkt.', 'Laat kinderen zelf tekenen. Zet het onbekende telkens op een andere plaats.', 'Meng na twee weken met een andere soort en vraag eerst: “Welk verhaal is dit?”'],
+    waarom: 'Een overzicht van studies in de lagere school vindt dat kinderen beter vraagstukken oplossen als ze de opbouw leren herkennen en tekenen. Vlaams onderzoek toont dat ook de woorden veel verschil maken.', k: ['vraagstuktaal', 'probleem'], bron: 'Peltier & Vannest (2017); De Corte e.a. (1985)', b: 'redelijk',
+    go: 'Hang de tekeningen op als geheugensteun en laat kinderen zelf een vraagstuk bedenken.', bo: 'Blijf langer bij naspelen en leggen met materiaal.', fijn: 'Hou het bij één soort per week.' },
 );
 for (const i of INTERVENTIES) {
   if (i.e) INSCHATTING[i.id] = i.e;

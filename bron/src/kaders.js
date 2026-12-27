@@ -99,10 +99,10 @@ KADERS.push(
     let: 'Spring niet te snel naar cijfers. Blijf ook niet hangen bij materiaal als het kind het al in zijn hoofd kan.',
     zeg: 'Hoeveel zijn het er, en hoe weet je dat?', bron: 'Gelman & Gallistel (1986); Krajewski & Schneider (2009); Carbonneau e.a. (2013)', zoek: 'tellen telrij resultatief conservatie seriatie getalbeeld splitsen rekenrek csa' },
   { id: 'meten', g: 'rekenen', naam: 'De weg naar meten', kern: 'Eerst vergelijken zonder getallen, dan meten met iets gewoons, en pas daarna met centimeters en liters.',
-    praktijk: ['Vergelijk: wat is langer, zwaarder, voller?', 'Meet met stappen of bekers, en ontdek waarom iedereen dezelfde maat nodig heeft.', 'Maak eigen ijkpunten: een deur is twee meter hoog, een pak melk is een liter.', 'Zet pas om (cm naar m) als het kind de maten zelf gevoeld heeft.', 'Klok: eerst uur en half, dan kwartier, dan minuten. Digitaal en wijzers door elkaar komt later.'],
+    praktijk: ['Vergelijk: wat is langer, zwaarder, voller?', 'Meet met stappen of bekers, en ontdek waarom iedereen dezelfde maat nodig heeft.', 'Laat voelen: met een kleine beker heb je er meer nodig. Kleinere maat, groter getal.', 'Maak eigen ijkpunten: een deur is twee meter hoog, een pak melk is een liter.', 'Zet pas om (cl naar l) als het kind de maten zelf gevoeld heeft. Redeneer eerst: “100 cl is 1 l, dus 25 cl is een kwart liter.”', 'Laat verschillende meettoestellen gebruiken: vouwmeter, lintmeter, weegschaal. Welke past hier?'],
     vb: 'Twee kinderen meten de gang met hun voeten: 40 en 52. “Wie heeft gelijk?” Zo komt de meter vanzelf.',
-    let: 'Kloklezen bestaat uit veel aparte stappen. Kijk eerst welke stap ontbreekt.',
-    zeg: 'Waarmee kunnen we dit eerlijk vergelijken?', bron: 'Barrett e.a. (2012); Burny e.a. (2012)', zoek: 'metend rekenen klok lezen geld lengte inhoud maatbegrip referentiematen herleiden' },
+    let: 'Een rijtje als “km, hm, dam, m” of een omzettabel geeft snel een antwoord, maar geen begrip. Gebruik het als hulp, niet als uitleg.',
+    zeg: 'Waarmee kunnen we dit eerlijk vergelijken?', bron: 'Barrett e.a. (2012)', zoek: 'metend rekenen geld lengte inhoud maatbegrip referentiematen herleiden' },
   { id: 'breuken', g: 'rekenen', naam: 'Breuken, kommagetallen en procenten', kern: 'Een breuk is een stuk van iets én een getal met een eigen plaats op de getallenlijn.',
     praktijk: ['Vraag altijd: een stuk waarvan? Teken het geheel.', 'Gebruik stroken en een getallenlijn, niet enkel taarten.', 'Leg uit waarom 1/4 kleiner is dan 1/3: meer stukken, dus kleinere stukken.', 'Laat 2,9 en 2,12 op een lijn zetten. Veel kinderen denken dat 2,12 groter is, omdat 12 groter is dan 9.', 'Leg 1/2, 0,5 en 50 % naast elkaar.'],
     vb: '“Is een halve pizza evenveel als een halve taart?” Zo ontdekt het kind dat het geheel meetelt.',
@@ -178,6 +178,21 @@ KADERS.push(
     vb: 'Een kind in een rolstoel is scheidsrechter bij elke balsport. Je verandert de spelregels, zodat het mee kan spelen.',
     let: 'Een kader om samen te kijken en te praten. Het zegt niet welke aanpak werkt.',
     zeg: 'Wat in de omgeving maakt dit moeilijk?', bron: 'World Health Organization (2001)', zoek: 'handicap beperking participatie inclusie who sociaal model fysiek visueel rolstoel type 4' },
+  { id: 'klok', g: 'rekenen', naam: 'De klok leren lezen', kern: 'Een wijzerklok en een digitale klok vertellen hetzelfde uur op een heel andere manier. Leer ze eerst apart.',
+    praktijk: ['Maak verschil tussen hoelang iets duurt en hoe laat het is.', 'Wijzerklok: kijk eerst naar de kleine wijzer (welk uur?) en dan naar de grote (hoe ver ervoor of erna?).', 'Verdeel de klok eerst in twee helften, dan in vier kwartieren, en pas daarna in minuten.', 'Digitaal: het uur dat je ziet, is al begonnen. 7:50 is dus “tien voor acht”, een echte valkuil.', 'Na de middag: leg 17:00 naast vijf uur en koppel het aan het dagverloop.', 'Laat kinderen elkaar opdrachten geven met een klok die ze zelf kunnen draaien.'],
+    vb: 'Een kind leest 17:00 als “zeven uur”. Je legt drie foto’s van de dag naast elkaar: ontbijt, middag en vieruurtje. Dan zet het 17:00 bij de juiste foto.',
+    let: 'Een kind kan de klok goed lezen en toch geen gevoel hebben voor hoelang tien minuten duren. Dat oefen je apart.',
+    zeg: 'Welk uur is al begonnen, en welk uur komt eraan?', bron: 'Burny e.a. (2012)', zoek: 'kloklezen analoog digitaal wijzers kwartier tijdstip tijdsduur uur minuten' },
+  { id: 'vraagstuktaal', g: 'rekenen', naam: 'Wat een vraagstuk moeilijk maakt', kern: 'Twee vraagstukken met dezelfde som kunnen sterk verschillen. De opbouw en de woorden maken het moeilijk, niet enkel de getallen.',
+    praktijk: ['Kijk wat onbekend is. “4 knikkers en 3 erbij” is makkelijker dan “hoeveel had hij eerst?”.', 'Vraag bij delen: ken je het aantal groepjes, of hoeveel er in één groepje zitten?', 'Wissel af met te veel, te weinig of net genoeg gegevens. Zo leren kinderen echt lezen.', 'Herschrijf de tekst eenvoudiger en hou de som gelijk. Lukt het nu, dan zat het probleem bij de taal.', 'Ga van naspelen, naar leggen met materiaal, naar een eigen tekening of schema.', 'Laat kinderen het schema zelf maken. Een schema invullen vraagt veel minder denkwerk.'],
+    vb: '“Sander verliest 5 koekjes. Nu heeft hij er nog 8. Hoeveel had hij er eerst?” Wie enkel “verliest” leest, trekt af. Wie het naspeelt, telt op.',
+    let: 'Soorten vraagstukken leren herkennen helpt, maar enkel als kinderen ook begrijpen waarom een schema past. Een lijstje met trucwoorden is geen begrip.',
+    zeg: 'Wat weet je al, en wat ontbreekt er?', bron: 'De Corte e.a. (1985); Peltier & Vannest (2017)', zoek: 'vraagstuk sleutelwoord signaalwoord schematiseren verdelingsdeling verhoudingsdeling soorten problemen mathematiseren dramatiseren' },
+  { id: 'feedback', g: 'leren', naam: 'Feedback die vooruit helpt', kern: 'Goede feedback beantwoordt drie vragen: waar ga ik naartoe, hoe doe ik het nu en wat is mijn volgende stap?',
+    praktijk: ['Toon vooraf hoe goed werk eruitziet, met een voorbeeld.', 'Zeg iets over de taak: “Bij oefening 3 ontbreekt de eenheid.”', 'Zeg iets over de aanpak: “Een tekening kan je hier verder helpen.”', 'Zeg iets over zelf nakijken: “Hoe kan je weten of dit klopt?”', 'Sorteer fouten: niet begrepen, geen aanpak, iets niet gekend, of een rekenfout. Elk vraagt andere hulp.', 'Geef meteen tijd om er iets mee te doen.'],
+    vb: 'Onder een vraagstuk staat geen 4/10, maar: “Je plan klopt. Je hebt één getal verkeerd overgeschreven. Zoek het en reken opnieuw.”',
+    let: 'Feedback werkt gemiddeld goed, maar de verschillen zijn groot. Een punt of “goed zo” alleen vertelt een kind niet wat het moet doen.',
+    zeg: 'Wat is je volgende kleine stap?', bron: 'Hattie & Timperley (2007); Wisniewski e.a. (2020)', zoek: 'feed up feed forward evalueren foutenanalyse toets punten verbeteren zelfregulatie hattie' },
 );
 
 /* Verdieping bij de eerste kaders */
@@ -230,18 +245,18 @@ re2 leerproces > Versnellen heeft pas zin als het inzicht er is. Laat eerst tone
 re5 leerproces > Zoek één vaste denkfout, zoals altijd het kleinste cijfer aftrekken. Meer oefeningen lossen die niet op.
 re3 probleem > Laat het verhaal navertellen zonder getallen. Lukt dat niet, dan is rekenen nog niet aan de beurt.
 re6 meten > Zoek welke stap ontbreekt: vergelijken, een maat voelen of de maat omzetten.
-re7 begrijpend > Woorden als “verschil” betekenen in rekenen iets anders dan op de speelplaats. Leg ze uit met een tekening.
+re7 vraagstuktaal > Schrijf hetzelfde vraagstuk eens eenvoudiger. Lukt het dan wel, dan zit de moeilijkheid bij de woorden en niet bij het rekenen.
 re8 attributie > Luister naar de uitleg achteraf. “Ik kan dat niet” vraagt een ander antwoord dan “ik was te snel”.
 ef3 adhd > Kijk of de aandacht overal wegloopt, of enkel bij bepaalde taken. Geef hulp op het moment zelf, niet achteraf.
 aa1 maskeren > Wegdromen kan ook herstel zijn na een drukke voormiddag. Noteer op welk uur het gebeurt.
 aa2 ef > Weten wat je moet doen en het afwerken zijn twee dingen. Zoek het punt waarop het stokt.
-aa3 leerproces > Snel klaar kan betekenen dat ze enkel het antwoord belangrijk vinden. Laat ook de weg tonen.
+aa3 feedback > Wie enkel een punt krijgt, kijkt niet terug. Toon vooraf hoe goed werk eruitziet en laat één ding zelf verbeteren.
 ef5 adhd > Weten wat mag en op tijd kunnen stoppen zijn twee dingen. Zet een seintje klaar vlak vóór het moeilijke moment.
 aa4 cbt > Tel hoeveel nieuwe dingen er in vijf minuten uitleg zitten. Laat na elk stuk even iets doen.
 ef1 cbt > Drie stappen onthouden terwijl je al bezig bent, is veel. Laat de stappen zichtbaar staan.
 ef2 ef > Uitstel is vaak onduidelijkheid. Vraag “Wat is het eerste dat je hand gaat doen?”
 ef4 ef > Opruimen is plannen. Oefen het op een vast moment met een foto van hoe het moet zijn.
-ef6 meten > Tijd voelen gaat vooraf aan tijd plannen. Laat eerst schatten en vergelijk dan met de klok.
+ef6 klok > Een uur kunnen lezen is nog niet voelen hoelang iets duurt. Laat eerst schatten en vergelijk dan met de klok.
 ef7 autisme > Vasthouden aan één manier geeft houvast. Zeg eerst wat gelijk blijft, en dan pas wat verandert.
 ef8 leerproces > Hulp die altijd blijft, houdt klein. Spreek af welke hulp als eerste weg mag.
 wh1 attributie > Opgeven volgt vaak uit “het ligt aan mij en het verandert niet”. Koppel elk succes aan wat ze deden.

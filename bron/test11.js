@@ -11,7 +11,7 @@ const zonder = [...L.KADERS, ...L.INTERVENTIES].flatMap(k => L.refs(k.bron).filt
 ok(tags.every(t => L.BRIL[t] && L.KADER[L.BRIL[t].k] && /^[A-Z“].*[.?”]$/.test(L.BRIL[t].zie)) && Object.keys(L.BRIL).every(t => L.TAG[t]), 'elke observatie heeft een inzicht uit een bestaand kader', tags.filter(t => !L.BRIL[t] || !L.KADER[L.BRIL[t].k]).join());
 ok(new Set(Object.values(L.BRIL).map(b => b.zie)).size === tags.length, 'geen dubbele inzichten');
 const gebruikt = new Set([...Object.keys(L.BRIL_BIJ), ...L.INTERVENTIES.flatMap(i => i.k)]); ok(!slecht(k => k.id !== 'types' && ! gebruikt.has(k.id)), 'elk kader komt terug in het advies', slecht(k => !gebruikt.has(k.id)));
-const nieuw = 'k-rustgesprek k-herstel k-hersteltijd k-oplosweg c-herstel c-betrokken c-stillezen c-oploswegen s-gezag'.split(' '); ok(nieuw.every(i => L.INT[i]?.stappen.length === 4 && L.INSCHATTING[i]), 'nieuwe aanpakken zijn volledig');
+const nieuw = 'k-rustgesprek k-herstel k-hersteltijd k-oplosweg c-herstel c-betrokken c-stillezen c-oploswegen s-gezag c-getallenlijn c-soortvraagstuk'.split(' '); ok(nieuw.every(i => L.INT[i]?.stappen.length === 4 && L.INSCHATTING[i]), 'nieuwe aanpakken zijn volledig');
 const alles = fs.readFileSync('src/kaders.js', 'utf8') + fs.readFileSync('src/interventies2.js', 'utf8'); ok(!/stageschool|examen|toledo|doorlichting|\bhogeschool\b|@\w+\.\w/i.test(alles), 'niets persoonlijks uit de notities');
 ok(!/—/.test(fs.readFileSync('src/kaders.js', 'utf8')), 'gewone leestekens');
 
