@@ -26,7 +26,7 @@ const ADVIES = {
   vervangen: { naam: 'Vervangen door een alternatief', kleur: 'bg-foutzacht text-fout' },
 };
 const STATUS = { actief: 'Actief', geborgd: 'Geborgd', vervangen: 'Vervangen' };
-const TABS = { observatie: ['Observatie & advies', 'Advies'], trajecten: ['Trajecten & opvolging', 'Opvolging'], kennisbank: ['Kennisbank', 'Kennis'] };
+const TABS = { observatie: ['Observatie & advies', 'Advies'], trajecten: ['Trajecten & opvolging', 'Opvolging'], kennisbank: ['Kennisbank', 'Kennis'], wetenschap: ['Over de wetenschappelijke basis', 'Bronnen'] };
 
 const LEEG = { stap: 1, type: 'gewoon', bt: '', ass: '', lft: '', ontw: '', lj: '', niveau: 'kind', rol: 'leerkracht', tags: [], tekst: '', domein: 'ta', uitTekst: [], formulieren: {}, start: null, obs: null, voorNaam: '', herkend: {}, beeld: LEEGBEELD, sit: '' };
 const LEEGFORM = { uitvoering: '', effectScore: 0, haalbaar: 0, toelichting: '', tekst: '', drempels: [] };
@@ -50,6 +50,7 @@ function netjes(u) { // bewaarde invoer kan van een oudere versie zijn
   if (![1, 2, 3, 4].includes(r.stap) || (r.stap > 2 && !r.tags.length && !r.uitTekst.length)) r.stap = 1;
   if (r.start && !(isObj(r.start) && heeft(INT, r.start.interventie) && isWie(r.start) && isTekst(r.start.doel) && isTekst(r.start.reflectie, 20))) r.start = null;
   if (r.obs && !(isObj(r.obs) && isWie(r.obs) && isObj(r.obs.vaak) && isTekst(r.obs.notitie) && isTekst(r.obs.datum, 20) && magTekst(r.obs.situatie, 40) && heeft(DOMEINEN, r.obs.domein))) r.obs = null;
+  r.klasgrootte = isTekst(u?.klasgrootte, 2) && /^\d*$/.test(u.klasgrootte) ? u.klasgrootte : '';
   r.formulieren = isObj(r.formulieren) ? Object.fromEntries(Object.entries(r.formulieren).filter(([k, f]) => isId(k) && isObj(f) && isOordeel(f) && (!f.uitvoering || heeft(UITVOERING, f.uitvoering)))) : {};
   return r;
 }
@@ -63,7 +64,7 @@ const meervoud = (n, een, meer) => `${n} ${n === 1 ? een : meer}`;
 
 /* ---------- Kleine onderdelen ---------- */
 const NIVICOON = { kind: 'user', klas: 'users', school: 'school' };
-const TABICOON = { observatie: 'clipboard-list', trajecten: 'route', kennisbank: 'library' };
+const TABICOON = { observatie: 'clipboard-list', trajecten: 'route', kennisbank: 'blocks', wetenschap: 'graduation-cap' };
 const ADVICOON = { behouden: 'shield-check', aanpassen: 'sliders-horizontal', vervangen: 'repeat' };
 function Ico({ n, m = 20, c = '' }) {
   return html`<svg viewBox="0 0 24 24" width=${m} height=${m} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className=${'shrink-0 ' + (n === 'arrow-right' ? 'schuif-r ' : n === 'arrow-left' ? 'schuif-l ' : '') + c}>
@@ -155,13 +156,19 @@ function Stappen({ i }) {
   return html`<ol className="space-y-2">${i.stappen.map((s, n) => html`<li key=${n} className="flex gap-3">
     <span className="shrink-0 w-7 h-7 rounded-full bg-hoofdzacht text-hoofd font-bold text-sm grid place-items-center">${n + 1}</span><span className="pt-0.5">${s}</span></li>`)}</ol>`;
 }
+/* Bronnen staan samen op één pagina. Hier enkel de weg ernaartoe. */
 function Bronnen({ tekst, naarBron }) {
-  return html`<span className="flex flex-wrap gap-x-3">${refs(tekst).map(({ tekst, bron }) => bron && naarBron ? html`<button type="button" key=${tekst} className=${K.stil + ' text-sm text-left -ml-2'} onClick=${() => naarBron(bron.id)}><${Ico} n="library" m=${16}/>${tekst}</button>` : html`<span key=${tekst} className="text-sm text-zacht py-2">${tekst}</span>`)}</span>`;
+  const ids = [...new Set(refs(tekst).map(r => r.bron?.id).filter(Boolean))];
+  return ids.length > 0 && html`<button type="button" className=${K.stil + ' text-sm text-left -ml-2'} onClick=${() => naarBron(ids)}><${Ico} n="library" m=${16}/>${ids.length === 1 ? 'Bekijk de bron' : `Bekijk de ${ids.length} bronnen`}</button>`;
 }
+const WAAROM = 'Waarom werkt dit? (Theoretisch kader)';
+/* Uitklapmenu: standaard dicht. kaart = los blok, anders binnen een kaart */
+const Uitklap = ({ titel, icoon, kaart, uitleg, children }) => html`<details className=${'voorstel uitklap ' + (kaart ? K.kaart : 'rounded-knop border border-lijn')}>
+  <summary className=${'cursor-pointer flex items-center gap-3 min-h-11 ' + (kaart ? 'p-4 sm:px-6 rounded-kaart' : 'px-4 py-3 rounded-knop')}><${Ico} n=${icoon} c="text-hoofd shrink-0"/><span className="flex-1"><span className="font-bold block">${titel}</span>${uitleg && html`<span className="block text-sm text-zacht">${uitleg}</span>`}</span><span className="pijl shrink-0 text-hoofd" aria-hidden="true"><${Ico} n="chevron-down" m=${24}/></span></summary>
+  <div className=${kaart ? 'px-4 pb-6 pt-2 sm:px-6 space-y-6' : 'px-4 pb-4 pt-1'}>${children}</div></details>`;
 function Onderbouwing({ i, naarKader, naarBron }) {
-  return html`<div><p>${i.waarom}</p>
-    <p className="text-sm text-zacht mt-3"><strong>${BEWIJS[i.b]}.</strong> Bronnen:</p><${Bronnen} tekst=${i.bron} naarBron=${naarBron}/>
-    <p className="text-sm text-zacht mt-2">Kaders:</p><div className="flex flex-wrap gap-x-3">${i.k.map(k => html`<button type="button" key=${k} className=${K.stil + ' text-sm text-left -ml-2'} onClick=${() => naarKader(k)}>${KADER[k].naam}</button>`)}</div></div>`;
+  return html`<${Uitklap} titel=${WAAROM} icoon="graduation-cap"><p>${i.waarom}</p><p className="mt-3 text-sm"><strong>${BEWIJS[i.b]}.</strong></p>
+    <p className="text-sm text-zacht mt-3">Kaders:</p><div className="flex flex-wrap gap-x-3">${i.k.map(k => html`<button type="button" key=${k} className=${K.stil + ' text-sm text-left -ml-2'} onClick=${() => naarKader(k)}>${KADER[k].naam}</button>`)}</div><${Bronnen} tekst=${i.bron} naarBron=${naarBron}/></${Uitklap}>`;
 }
 
 /* ---------- Tab 1 ---------- */
@@ -224,7 +231,7 @@ function Stap1({ ui, zet }) {
 }
 
 function Stap2({ ui, zet, noteer, naarSituaties }) {
-  const [fout, setFout] = useState('');
+  const [fout, setFout] = useState(''), vanzelf = useRef(() => {});
   const herkend = useMemo(() => herken(ui.tekst).filter(t => !ui.tags.includes(t)).slice(0, 4), [ui.tekst, ui.tags]);
   const lijkt = useMemo(() => ui.tekst.trim() ? vindSituaties(ui.niveau, [...new Set([...ui.tags, ...herken(ui.tekst)])], ui.tekst, { ...ui, ...doelgroepVelden(ui) }, [], true).filter(s => s.id !== ui.sit && s.re.test(ui.tekst)).slice(0, 2) : [], [ui.tekst, ui.tags, ui.sit]);
   const genereer = e => {
@@ -245,6 +252,8 @@ function Stap2({ ui, zet, noteer, naarSituaties }) {
       <p id="obs-hulp" className="text-zacht text-sm mb-2">Wat gebeurt er precies? De rest vragen we in de volgende stap. Gebruik geen volledige namen.</p>
       <textarea id="observatie" maxLength="4000" aria-describedby="obs-hulp" rows="5" className=${K.veld} value=${ui.tekst} onChange=${e => { setFout(''); zet({ tekst: e.target.value }); }}
         placeholder="Bijvoorbeeld: na de speeltijd duurt het lang voor M. begint. M. vraagt telkens opnieuw wat de opdracht is."/>
+      <${Inspreken} veld="observatie" hulp waarde=${ui.tekst} zet=${tekst => { setFout(''); zet({ tekst }); }} max=${4000} na=${t => vanzelf.current(t)}/>
+      <${VulAan} tekst=${ui.tekst} oud=${ui} zet=${zet} bereken=${t => vulWizard(ui, t)} vanzelf=${vanzelf}/>
       ${ERNST.test(ui.tekst) && html`<${Ernstig}/>`}
       ${herkend.length > 0 && html`<div className="mt-4"><p className="text-sm text-zacht mb-2">Misschien past dit bij je tekst. Tik om toe te voegen.</p>
         <div className="flex flex-wrap gap-2">${herkend.map(t => html`<button type="button" key=${t} className="min-h-11 px-4 py-2 rounded-tag border border-dashed border-hoofd text-hoofd text-left inline-flex items-center gap-2 hover:bg-hoofdzacht" onClick=${() => zet({ tags: [...ui.tags, t] })}><${Ico} n="plus" m=${18}/>${TAG[t].naam}</button>`)}</div></div>`}
@@ -275,14 +284,14 @@ function OpMaat({ tags, x, zet }) {
   const tips = maatwerk(tags, x), g = doelgroep(x), extra = leeftijdTips(x);
   if (!tips.length) return null;
   const mist = g.t2 && (!x.ass || g.ontw === null);
-  return html`<section className="rounded-kaart bg-balk text-white p-4 sm:p-6 mb-6" aria-labelledby="maat-kop"><h2 id="maat-kop" className="kop text-xl sm:text-2xl">Op maat van ${maatNaam(x)}</h2>
+  return html`<section className="rounded-kaart bg-balk text-white p-4 sm:p-6" aria-labelledby="maat-kop"><h2 id="maat-kop" className="kop text-xl sm:text-2xl">Op maat van ${maatNaam(x)}</h2>
     <div className=${'mt-6 grid gap-6 ' + (tips.length > 1 ? 'md:grid-cols-2' : '')}>${tips.map(t => html`<div key=${t.kop} className="flex gap-4"><${Tegel} n=${t.icoon} kl="bg-white/15 text-white"/><div><h3 className="font-bold text-lg">${t.kop}</h3><p className="mt-1 max-w-[70ch]">${t.tekst}</p>${t.ass && html`<p className="mt-2 max-w-[70ch]"><strong>Bij autisme:</strong> ${t.ass}</p>`}</div></div>`)}</div>
     ${extra.length > 0 && html`<dl className="mt-6 pt-4 border-t border-white/30 grid md:grid-cols-2 gap-6">${extra.map(([k, v]) => html`<div key=${k}><dt className="font-bold">${k}</dt><dd>${v}</dd></div>`)}</dl>`}
     ${mist && html`<button type="button" className="balkknop mt-6 -ml-2 inline-flex items-center gap-2 min-h-11 px-2 rounded-knop font-bold underline underline-offset-4 text-left hover:bg-white/15" onClick=${() => zet({ stap: 1 })}><${Ico} n="pencil-line" m=${18}/>${!x.ass ? 'Duid autisme of leeftijd aan voor fijner advies' : 'Vul de ontwikkelingsleeftijd in voor fijner advies'}</button>`}</section>`;
 }
 /* Per observatie: wat herken je, en wat doe je dan eerst? */
 function Gericht({ niveau, tags, herkend, kies }) {
-  return html`<section className=${K.kaart + ' p-4 sm:px-6 sm:py-6'} aria-labelledby="gericht-kop">
+  return html`<section aria-labelledby="gericht-kop">
     <h2 id="gericht-kop" className=${K.h2}>Wat herken je precies?</h2><p className="mt-1 text-zacht">Duid aan wat klopt. Het advies past zich aan.</p>
     <div className="divide-y divide-lijn">${tags.map(t => { const gekozen = tekens(t, herkend, niveau); return html`<div key=${t} className="py-4 last:pb-0" role="group" aria-label=${TAG[t].naam}>
       <h3 className="font-bold flex items-center gap-2"><${Ico} n=${DOMEINEN[TAG[t].domein].icoon} m=${18} c="text-hoofd shrink-0"/>${TAG[t].naam}</h3>
@@ -295,23 +304,22 @@ function Gericht({ niveau, tags, herkend, kies }) {
 }
 function Materiaal({ tags, x }) {
   const lijst = materiaalVoor(tags, x);
-  return html`<section aria-labelledby="mat-kop" className=${K.kaart + ' p-4 sm:p-6'}><h2 id="mat-kop" className=${K.h2}>Materiaal dat kan helpen</h2>
+  return html`<section aria-labelledby="mat-kop"><h2 id="mat-kop" className=${K.h2}>Materiaal dat kan helpen</h2>
     <ul className="mt-4 space-y-6">${lijst.map(m => html`<li key=${m.id} className="flex gap-4"><${Tegel} n=${m.icoon} m=${26} maat="w-14 h-14" kl=${KLEURGROEP[groepVan(TAG[m.tag].domein)]}/>
       <div><h3 className="font-bold">${m.naam}</h3><p>${zin(m.hoe)}</p><p className="mt-1 text-sm text-zacht">${m.maak}</p></div></li>`)}</ul></section>`;
 }
 function Stap3({ ui, zet, naarKader, naarBron, tags }) {
   const herkend = ui.herkend || {}, bt = btVan(ui), beeld = schoonBeeld(ui.beeld, ui.niveau), x = { ...ui, ...doelgroepVelden(ui), bt, beeld };
-  const lijst = useMemo(() => zoekVoorstellen(ui.niveau, tags, [], 4, x, herkend), [ui.niveau, tags.join(), bt, ui.ass, ui.ontw, ui.type, ui.lj, herkend, ui.beeld]);
+  const lijst = useMemo(() => rangschik(zoekVoorstellen(ui.niveau, tags, [], 99, x, herkend), tags), [ui.niveau, tags.join(), bt, ui.ass, ui.ontw, ui.type, ui.lj, herkend, ui.beeld]);
+  const [alles, setAlles] = useState(false), [tijd, setTijd] = useState(''), toon = alles ? lijst.filter(v => pastInTijd(v.i.id, tijd)) : lijst.slice(0, 3), rest = lijst.length - 3, klaar = beeldStand(beeld).klaar;
   const ernstig = [ui.tekst, beeld.stem].some(t => ERNST.test(t)) || tags.some(t => tekens(t, herkend, ui.niveau).some(h => !h.ids.length));
   const plan = uitwerking({ niveau: ui.niveau, tags, x, herkend, tekst: ui.tekst, beeld, eerste: lijst[0].i.id });
   return html`<div>
-    <${BeeldKaart} ...${{ beeld, niveau: ui.niveau, zet }}/>
-    ${ernstig ? html`<${Ernstig}/>` : html`<${Voorstel} ...${{ plan, tags, eerste: lijst[0].i, naarKader }}/>`}
-    ${!ernstig && html`<${Bril} ...${{ tags, naarKader }}/>`}
-    <${OpMaat} ...${{ tags, x, zet }}/>
-    <div className="grid lg:grid-cols-[1.25fr_1fr] gap-6 items-start"><${Gericht} ...${{ niveau: ui.niveau, tags, herkend, kies: herkend => zet({ herkend }) }}/><div className="space-y-6"><${Materiaal} ...${{ tags, x }}/><${KantEnKlaar} ...${{ tags, x }}/></div></div>
-    <h2 className=${K.h2 + ' mt-10'} aria-live="polite">${meervoud(lijst.length, 'passende interventie', 'passende interventies')}</h2><p className="mt-1 mb-4 text-zacht">${lijst.length > 1 ? 'Het best passende staat bovenaan.' : 'Enkel wat bij je observatie past.'}</p>
-    <div className="space-y-4">${lijst.map(({ i, match, hoog, tekens: tk }, n) => html`
+    ${ernstig ? html`<${Ernstig}/>` : html`<${Voorstel} ...${{ plan, tags }}/>`}
+    <h2 id="aanpak-kop" tabIndex="-1" className=${K.h2 + ' mt-8 scroll-mt-32 outline-none'}>${alles ? `Alle ${lijst.length} passende aanpakken` : lijst.length > 1 ? `De ${Math.min(3, lijst.length)} best passende aanpakken` : 'De best passende aanpak'}</h2><p className="mt-1 mb-4 text-zacht max-w-[65ch]">Gekozen op hoe goed ze passen, hoe sterk ze onderbouwd zijn en hoe snel ze klaar zijn.</p>
+    ${alles && html`<div className="max-w-xs mb-4"><${TijdKeuze} id="adviestijd" waarde=${tijd} kies=${setTijd}/><p className="mt-2 text-sm text-zacht" role="status">${toon.length} van ${lijst.length} getoond</p></div>`}
+    ${!toon.length && html`<${Leeg} icoon="clock" titel="Niets binnen deze tijd" knop=${html`<button type="button" className=${K.tweede} onClick=${() => setTijd('')}>Alle voorbereidingstijden</button>`}><p>Bij deze observatie vraagt elke passende aanpak meer voorbereiding.</p></${Leeg}>`}
+    <div className="space-y-4">${toon.map(({ i, match, hoog, tekens: tk }, n) => html`
       <details key=${i.id} name="voorstel" open=${n === 0} className=${K.kaart + ' voorstel'}>
         <summary className="p-4 sm:px-6 sm:py-6 cursor-pointer flex gap-4 items-start justify-between rounded-kaart">
           <span className="hidden sm:block"><${Tegel} n=${DOMEINEN[TAG[match[0]].domein].icoon} kl=${KLEURGROEP[groepVan(TAG[match[0]].domein)]}/></span>
@@ -327,9 +335,16 @@ function Stap3({ ui, zet, naarKader, naarBron, tags }) {
               ${ljNoot(i.id, x) && html`<p className="mt-4 rounded-knop bg-letopzacht text-letop px-4 py-3">${ljNoot(i.id, x)}</p>`}
               ${!opMaat(i.id, x) && html`<p className="mt-4"><strong>${ui.type === 'gewoon' ? 'In het gewoon onderwijs:' : 'In het buitengewoon onderwijs:'}</strong> ${i[ui.type === 'gewoon' ? 'go' : 'bo']}</p>`}
               ${opMaat(i.id, x) && html`<p className="mt-4 rounded-knop bg-hoofdzacht px-4 py-3"><strong>Voor ${typeNaam(x)}:</strong> ${opMaat(i.id, x)}</p>`}</section>
-            <section><h3 className="font-bold text-lg mb-3 flex items-center gap-2"><${Ico} n="graduation-cap" c="text-hoofd"/>Waarom dit werkt</h3><${Onderbouwing} i=${i} naarKader=${naarKader} naarBron=${naarBron}/></section></div>
+            <section><${Onderbouwing} i=${i} naarKader=${naarKader} naarBron=${naarBron}/></section></div>
           <button type="button" className=${K.hoofd + ' mt-6'} onClick=${() => zet({ start: { interventie: i.id, niveau: ui.niveau, type: ui.type, bt, ...doelgroepVelden(ui), rol: ui.rol, tags, herkend: Object.fromEntries(tags.map(t => [t, tekens(t, herkend, ui.niveau).map(h => h.zie)]).filter(([, l]) => l.length)), notitie: ui.tekst.trim(), naam: ui.voorNaam, doel: beeld.doel.trim().slice(0, 300), beeld, sit: ernstig ? '' : plan.s?.id || '', reflectie: plusDagen(28) } })}><${Ico} n="play"/>Start interventie & plan reflectie</button>
         </div></details>`)}</div>
+    ${rest > 0 && html`<button type="button" aria-expanded=${alles} className=${K.tweede + ' mt-4 w-full sm:w-auto'} onClick=${() => { if (alles) { const e = document.getElementById('aanpak-kop'); e.scrollIntoView({ block: 'start' }); e.focus({ preventScroll: true }); } setTijd(''); setAlles(!alles); }}><${Ico} n=${alles ? 'minus' : 'plus'}/>${alles ? 'Toon enkel de beste 3' : `Toon alle ${lijst.length} suggesties`}</button>`}
+    ${!klaar && html`<div className="mt-8"><${BeeldKaart} ...${{ beeld, niveau: ui.niveau, zet }}/></div>`}
+    <div className=${'space-y-4 ' + (klaar ? 'mt-8' : '')}>
+      ${!ernstig && html`<${Uitklap} kaart titel=${WAAROM} icoon="graduation-cap"><${Theorie} ...${{ plan, tags, eerste: lijst[0].i, naarKader }}/></${Uitklap}>`}
+      <${Uitklap} kaart titel="Maak het advies gerichter" icoon="target" uitleg="Duid aan wat je precies herkent. De aanpakken passen zich aan."><${Gericht} ...${{ niveau: ui.niveau, tags, herkend, kies: herkend => zet({ herkend }) }}/></${Uitklap}>
+      ${(klaar || maatwerk(tags, x).length > 0) && html`<${Uitklap} kaart titel=${klaar ? 'Jouw beeld en tips op maat' : 'Tips op maat'} icoon="search">${klaar && html`<${BeeldKaart} ...${{ beeld, niveau: ui.niveau, zet }}/>`}<${OpMaat} ...${{ tags, x, zet }}/></${Uitklap}>`}
+      <${Uitklap} kaart titel="Materiaal en links" icoon="blocks"><${Materiaal} ...${{ tags, x }}/><${KantEnKlaar} ...${{ tags, x }}/></${Uitklap}></div>
     <p className="mt-4 text-sm text-zacht max-w-[75ch]">Voorbereidingstijd, haalbaarheid en de leeftijd waarop materiaal past, zijn inschattingen. Kijk altijd wat het kind zelf begrijpt.</p>
     <div className="flex flex-wrap gap-2 mt-6"><button type="button" className=${K.tweede} onClick=${() => zet({ stap: 3 })}><${Ico} n="arrow-left"/>Vorige stap</button>
     <button type="button" className=${K.tweede} onClick=${() => zet(behoud(ui))}><${Ico} n="plus"/>Nieuwe hulpvraag</button></div></div>`;
@@ -353,7 +368,7 @@ function StartVenster({ s, zet, klaar, dossiers }) {
         <input id="start-naam" list="namen" className=${K.veld} value=${s.naam} maxLength="80" autoComplete="off" onChange=${e => w({ naam: e.target.value })} placeholder=${s.niveau === 'kind' ? 'M., derde leerjaar' : s.niveau === 'klas' ? 'Bijvoorbeeld: klas 3B' : 'Bijvoorbeeld: tweede en derde graad'}/>
         ${s.niveau === 'kind' && html`<p className="text-sm text-zacht mt-1">Gebruik een initiaal, geen volledige naam.</p>`}<${Bekend} naam=${s.naam} niveau=${s.niveau} dossiers=${dossiers}/></div>
       <div><label className=${K.label} htmlFor="start-doel">Wat wil je zien veranderen</label>
-        <textarea id="start-doel" rows="2" className=${K.veld} value=${s.doel} maxLength="300" onChange=${e => w({ doel: e.target.value })} placeholder="Bijvoorbeeld: begint binnen twee minuten aan de taak, vier dagen op vijf."/></div>
+        <textarea id="start-doel" rows="2" className=${K.veld} value=${s.doel} maxLength="300" onChange=${e => w({ doel: e.target.value })} placeholder="Bijvoorbeeld: begint binnen twee minuten aan de taak, vier dagen op vijf."/><${Inspreken} veld="start-doel" waarde=${s.doel} zet=${doel => w({ doel })} max=${300}/></div>
       <div><label className=${K.label} htmlFor="start-datum">Datum van de reflectie</label>
         <input id="start-datum" type="date" min=${vandaag()} className=${K.veld} value=${s.reflectie} onChange=${e => w({ reflectie: e.target.value })}/>
         <div className="flex flex-wrap gap-2 mt-2">${[2, 4, 6].map(n => html`<button type="button" key=${n} className=${K.tweede + ' text-sm'} aria-pressed=${s.reflectie === plusDagen(n * 7)} onClick=${() => w({ reflectie: plusDagen(n * 7) })}>Over ${n} weken</button>`)}</div></div>
@@ -376,8 +391,8 @@ function Trajecten({ lijst, dossiers, ui, zet, reflecteer, setReflecteer, toonMd
   const getoond = lijst.filter(t => t.status === filter).sort((a, b) => a.reflectie.localeCompare(b.reflectie));
   return html`<div><${Band}>
     <h1 className=${K.h1}>Trajecten & opvolging</h1>
-    <${Weergave} nu=${weergave} kies=${setWeergave} opties=${[['trajecten', 'route', `Interventies (${lijst.length})`], ['dossiers', 'folder-open', `Per kind, klas of school (${dossiers.length})`]]}/></${Band}>
-    ${weergave === 'dossiers' ? html`<${Dossiers} ...${{ dossiers, setDossier, noteer }}/>` : html`
+    <${Weergave} nu=${weergave} kies=${setWeergave} opties=${[['trajecten', 'route', `Interventies (${lijst.length})`], ['dossiers', 'folder-open', `Per kind, klas of school (${dossiers.length})`], ['klas', 'users', 'Mijn klas']]}/></${Band}>
+    ${weergave === 'klas' ? html`<${MijnKlas} ...${{ dossiers, ui, zet, noteer }} klasAanpak=${acties.klasAanpak} setDossier=${s => setDossier(s, 'klas')}/>` : weergave === 'dossiers' ? html`<${Dossiers} ...${{ dossiers, setDossier, noteer }}/>` : html`
     ${lijst.length > 0 && html`<div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-6 mb-6"><div className="flex flex-wrap gap-2" role="group" aria-label="Filter op status">${Object.entries(STATUS).map(([id, naam]) => html`
       <button type="button" key=${id} aria-pressed=${filter === id} onClick=${() => { setFilter(id); setAantal(12); }} className=${'min-h-11 px-4 rounded-tag border ' + (filter === id ? 'bg-hoofdzacht border-hoofd font-bold' : 'border-lijn hover:bg-hoofdzacht')}>${naam} (${lijst.filter(t => t.status === id).length})</button>`)}</div>
       <button type="button" className=${K.tweede} onClick=${() => toonMdo(getoond.length ? getoond.map(t => t.id) : lijst.map(t => t.id))}><${Ico} n="file-text"/>Overzicht voor MDO</button></div>`}
@@ -457,7 +472,7 @@ function Reflectie({ t, ui, zet, bewaar, zetStart, resultaat, setReflecteer, naa
         <dl className="space-y-4">${a.tips.map(x => html`<div key=${x.titel}><dt className="font-bold">${x.titel}</dt><dd>${x.tekst}</dd></div>`)}</dl></section>`}
       ${alt && html`<section className=${K.kaart + ' p-4 sm:p-6 mt-6'}><h2 className=${K.h2}>Alternatief: ${alt.titel}</h2><p className="mt-1">${alt.kort}</p><div className="mb-6"><${Badges} id=${alt.id} niveau=${alt.n}/></div>
         ${opMaat(alt.id, t) && html`<p className="mb-6 rounded-knop bg-hoofdzacht px-4 py-3"><strong>Voor ${typeNaam(t)}:</strong> ${opMaat(alt.id, t)}</p>`}
-        <div className="grid md:grid-cols-2 gap-8"><div><h3 className="font-bold mb-3">Wat te doen</h3><${Stappen} i=${alt}/></div><div><h3 className="font-bold mb-3">Waarom dit werkt</h3><${Onderbouwing} i=${alt} naarKader=${naarKader} naarBron=${naarBron}/></div></div></section>`}
+        <div className="grid md:grid-cols-2 gap-8"><div><h3 className="font-bold mb-3">Wat te doen</h3><${Stappen} i=${alt}/></div><div><${Onderbouwing} i=${alt} naarKader=${naarKader} naarBron=${naarBron}/></div></div></section>`}
       <div className="mt-6"><label className=${K.label} htmlFor="volgende">Volgende reflectie</label>
         <input id="volgende" type="date" min=${vandaag()} className=${K.veld + ' !w-auto'} value=${t.reflectie} onChange=${e => isDatum(e.target.value) && bewaar({ ...t, reflectie: e.target.value })}/></div>
       <div className="flex flex-wrap gap-2 mt-6">
@@ -476,9 +491,9 @@ function Reflectie({ t, ui, zet, bewaar, zetStart, resultaat, setReflecteer, naa
           <${Schaal} naam="effect" legende=${`Effect op ${wie}`} waarde=${f.effectScore} kies=${effectScore => w({ effectScore })} kleuren=${KLEUR_EFFECT}/>
           <${Schaal} naam="haalbaar" legende="Haalbaarheid voor het team" waarde=${f.haalbaar} kies=${haalbaar => w({ haalbaar })} kleuren=${KLEUR_EFFECT}/></div>
         <div><label className=${K.label} htmlFor="toelichting">Waaraan zie je het effect? <span className="font-normal text-zacht">Mag leeg blijven.</span></label>
-          <textarea id="toelichting" maxLength="2000" rows="1" className=${K.veld} value=${f.toelichting} onChange=${e => w({ toelichting: e.target.value })}/></div></section>
+          <textarea id="toelichting" maxLength="2000" rows="1" className=${K.veld} value=${f.toelichting} onChange=${e => w({ toelichting: e.target.value })}/><${Inspreken} veld="toelichting" waarde=${f.toelichting} zet=${toelichting => w({ toelichting })} max=${2000}/></div></section>
       <section className=${K.kaart + ' p-4 sm:p-6'}><label className=${K.label} htmlFor="drempels">Welke drempels of successen zag je in de praktijk? <span className="font-normal text-zacht">Mag leeg blijven.</span></label>
-        <textarea id="drempels" maxLength="2000" rows="2" className=${K.veld} value=${f.tekst} onChange=${e => w({ tekst: e.target.value })} placeholder="Bijvoorbeeld: op dagen met een vervanger viel het weg."/>
+        <textarea id="drempels" maxLength="2000" rows="2" className=${K.veld} value=${f.tekst} onChange=${e => w({ tekst: e.target.value })} placeholder="Bijvoorbeeld: op dagen met een vervanger viel het weg."/><${Inspreken} veld="drempels" waarde=${f.tekst} zet=${tekst => w({ tekst })} max=${2000}/>
         <p className="mt-4 mb-2" id="drempel-label">Was dit een drempel? <span className="text-zacht">Kies er hooguit twee.</span></p>
         <div className="flex flex-wrap gap-2" role="group" aria-labelledby="drempel-label">${Object.entries(DREMPELS).map(([id, d]) => { const aan = f.drempels.includes(id); return html`
           <button type="button" key=${id} aria-pressed=${aan} disabled=${!aan && f.drempels.length >= 2} onClick=${() => w({ drempels: wissel(f.drempels, id) })}
@@ -594,7 +609,7 @@ function App({ begin, vergrendel }) {
   const dossiers = useMemo(() => maakDossiers(lijst, waarnemingen), [lijst, waarnemingen]);
   // een ander niveau kiezen betekent ook: niet meer voor dezelfde naam
   const zet = x => setUi(u => ({ ...u, ...(x.niveau && x.niveau !== u.niveau && !('voorNaam' in x) ? { voorNaam: '' } : {}), ...x }));
-  const setDossier = s => { setDossierRuw(s); if (s) setWeergave('dossiers'); scrollTo(0, 0); };
+  const setDossier = (s, van) => { setDossierRuw(s); if (s && !van) setWeergave('dossiers'); scrollTo(0, 0); };
 
   useEffect(() => { Opslag.zetUi(ui); window.claude?.hot?.snapshot?.(() => Opslag.beveiligd() ? {} : { ui }); }, [ui]);
   // tweede tik van een dubbele tik telt niet als het scherm intussen veranderd is
@@ -634,7 +649,7 @@ function App({ begin, vergrendel }) {
     naBewaren(b ? [a, b] : [a], `${INT[s.interventie].titel} gestart`, () => { a.terug(); b && b.terug(); });
   };
   const naarKader = id => { setZoek(''); setKennis('kaders'); setDoel({ id }); ga('kennisbank'); };
-  const naarBron = id => { setKennis('bronnen'); setDoel({ bron: id }); ga('kennisbank'); };
+  const naarBron = ids => { setDoel({ bron: ids }); ga('wetenschap'); };
   const naarSituaties = () => { setKennis('situaties'); setDoel(null); ga('kennisbank'); };
   const gebruik = s => { // vertrek van een herkenbare situatie; wat al ingevuld was, kan terug
     const oud = ui, niveau = s.niv.includes(ui.niveau) ? ui.niveau : s.niv[0];
@@ -661,6 +676,9 @@ function App({ begin, vergrendel }) {
       sit: d.sit, beeld: { ...schoonBeeld(d.beeld, d.niveau), ...(obs?.situatie ? { waar: [obs.situatie] } : {}) } });
     ga('observatie');
   };
+  const klasAanpak = (tags, { type, bt, lj, ass }) => {
+    zet({ ...LEEG, formulieren: ui.formulieren, niveau: 'klas', type, bt, lj, ass, rol: ui.rol, tags, domein: TAG[tags[0]].domein, stap: 3 }); ga('observatie');
+  };
   const exporteerDossier = async d => {
     try { await navigator.clipboard.writeText(dossierTekst(d)); meld('MDO-samenvatting gekopieerd. Plak ze in het leerlingvolgsysteem.'); }
     catch { setMdo({ dossier: d.sleutel }); meld('Kopiëren is hier geblokkeerd. Selecteer de tekst in dit overzicht. ' + SELECTEER); }
@@ -676,10 +694,10 @@ function App({ begin, vergrendel }) {
   return html`<div className="min-h-full">
     <header className="balk sticky top-0 z-10 bg-grond border-b border-lijn"><div className="mx-auto max-w-6xl px-4 sm:px-6 flex flex-wrap items-center gap-x-8 sm:min-h-[4.5rem]">
       <div className="flex items-center gap-3 h-14"><${Merk}/><span className="kop leading-tight"><span className="text-lg sm:text-xl">ZorgKompas</span> <span className="block text-sm font-normal">Lager Onderwijs</span></span></div>
-      ${Opslag.beveiligd() && html`<button type="button" className="ml-auto md:order-last md:-ml-4 min-h-11 px-3 rounded-tag inline-flex items-center gap-2 hover:bg-hoofdzacht" onClick=${sluitAf}><${Ico} n="lock" m=${18}/><span className="max-[400px]:sr-only">Vergrendel</span></button>`}<nav aria-label="Hoofdnavigatie" className="w-full md:w-auto md:ml-auto"><ul className="grid grid-cols-[1fr_auto_1fr] md:flex gap-1 pb-2 md:pb-0">${Object.entries(TABS).map(([id, [lang, kort]]) => html`<li key=${id}>
-        <a href=${'#' + id} aria-current=${tab === id ? 'page' : undefined} onClick=${e => { e.preventDefault(); if (id === 'trajecten') { setReflecteer(null); setDossier(null); } id === 'kennisbank' && setDoel(null); ga(id); }}
-          className=${'flex items-center justify-center gap-2 min-h-11 px-2 sm:px-4 rounded-tag text-center ' + (tab === id ? 'bg-hoofdzacht text-hoofd font-bold' : 'text-zacht hover:bg-hoofdzacht')}>
-          <${Ico} n=${TABICOON[id]} m=${18} c="hidden sm:block"/><span className="hidden sm:inline">${lang}</span><span className="sm:hidden">${kort}</span>${id === 'trajecten' && aanDeBeurt > 0 && html`<span className="rounded-full bg-letopvol text-black text-sm font-bold min-w-6 h-6 px-1.5 grid place-items-center" aria-label=${meervoud(aanDeBeurt, 'reflectie', 'reflecties') + ' aan de beurt'}>${aanDeBeurt}</span>`}</a></li>`)}</ul></nav></div></header>
+      ${Opslag.beveiligd() && html`<button type="button" className="ml-auto md:order-last md:-ml-4 min-h-11 px-3 rounded-tag inline-flex items-center gap-2 hover:bg-hoofdzacht" onClick=${sluitAf}><${Ico} n="lock" m=${18}/><span className="max-[400px]:sr-only">Vergrendel</span></button>`}<nav aria-label="Hoofdnavigatie" className="w-full md:w-auto md:ml-auto"><ul className="flex justify-between md:justify-start gap-1 pb-2 md:pb-0">${Object.entries(TABS).map(([id, [lang, kort]]) => html`<li key=${id} className="flex-auto md:flex-none">
+        <a href=${'#' + id} aria-label=${(id === 'wetenschap' ? 'Bronnen: over de wetenschappelijke basis' : lang) + (id === 'trajecten' && aanDeBeurt > 0 ? ', ' + meervoud(aanDeBeurt, 'reflectie', 'reflecties') + ' aan de beurt' : '')} aria-current=${tab === id ? 'page' : undefined} onClick=${e => { e.preventDefault(); if (id === 'trajecten') { setReflecteer(null); setDossier(null); } setDoel(null); ga(id); }}
+          className=${'flex items-center justify-center gap-2 min-h-11 px-1 min-[380px]:px-2 xl:px-3 max-[379px]:text-sm rounded-tag text-center leading-tight ' + (tab === id ? 'bg-hoofdzacht text-hoofd font-bold' : 'text-zacht hover:bg-hoofdzacht')}>
+          <${Ico} n=${TABICOON[id]} m=${18} c="hidden sm:block"/><span className=${id === 'wetenschap' ? 'hidden xl:inline' : 'hidden lg:inline'}>${lang}</span><span className=${id === 'wetenschap' ? 'xl:hidden' : 'lg:hidden'}>${kort}</span>${id === 'trajecten' && aanDeBeurt > 0 && html`<span className="rounded-full bg-letopvol text-black text-sm font-bold min-w-6 h-6 px-1.5 grid place-items-center" aria-label=${meervoud(aanDeBeurt, 'reflectie', 'reflecties') + ' aan de beurt'}>${aanDeBeurt}</span>`}</a></li>`)}</ul></nav></div><${NieuweVersie}/></header>
     <main className="mx-auto max-w-6xl px-4 sm:px-6 py-8 sm:py-10">
       ${offline && html`<p role="status" className="mb-6 rounded-knop bg-hoofdzacht px-4 py-3">Je bent offline. ZorgKompas werkt gewoon verder, enkel links naar andere websites openen niet.</p>`}
       ${status === 'geen' && html`<p role="alert" className="mb-6 rounded-knop bg-letopzacht text-letop font-bold px-4 py-3">Deze browser laat niet toe om gegevens te bewaren. Wat je invult, verdwijnt als je de pagina sluit.</p>`}
@@ -687,10 +705,11 @@ function App({ begin, vergrendel }) {
       ${Opslag.onleesbaar() > 0 && html`<p role="alert" className="mb-6 rounded-knop bg-letopzacht text-letop px-4 py-3">${meervoud(Opslag.onleesbaar(), 'traject kan', 'trajecten kunnen')} niet gelezen worden. Er is niets overschreven. Zet een back-up terug als je er een hebt.</p>`}
       ${tab === 'trajecten' && status !== 'geen' && Slot.kan() && !Opslag.beveiligd() && [lijst, waarnemingen].some(l => l.some(x => !x.voorbeeld)) && html`<div className="mb-6 rounded-knop bg-letopzacht text-letop px-4 py-3 flex flex-wrap items-center gap-3"><strong className="flex-1 basis-60">Je notities zijn nog niet beveiligd met een wachtwoord.</strong><button type="button" className=${K.tweede} onClick=${() => setSlotVenster('nieuw')}><${Ico} n="lock" m=${18}/>Wachtwoord instellen</button></div>`}
       ${tab === 'observatie' && html`<${Observatie} ...${{ ui, zet, naarKader, naarBron, naarSituaties, noteer }}/>`}
-      ${tab === 'trajecten' && html`<${Trajecten} ...${{ lijst, dossiers, ui, zet, reflecteer, setReflecteer, bewaar, verwijder, naarKader, naarBron, exporteer, weergave, setWeergave, dossier, setDossier, noteer, verwijderObs, verwijderDossier, hernoem, zoekAanpak, exporteerDossier }} toonDossier=${d => setMdo({ dossier: d.sleutel })} toonMdo=${setMdo} backup=${html`<div><${Beveiliging} open=${setSlotVenster} meld=${meld}/><${Backup} meld=${meld}/></div>`} naarNieuw=${() => { zet({ ...LEEG, formulieren: ui.formulieren }); ga('observatie'); }}/>`}
+      ${tab === 'trajecten' && html`<${Trajecten} ...${{ lijst, dossiers, ui, zet, reflecteer, setReflecteer, bewaar, verwijder, naarKader, naarBron, exporteer, weergave, setWeergave, dossier, setDossier, noteer, verwijderObs, verwijderDossier, hernoem, zoekAanpak, klasAanpak, exporteerDossier }} toonDossier=${d => setMdo({ dossier: d.sleutel })} toonMdo=${setMdo} backup=${html`<div><${Beveiliging} open=${setSlotVenster} meld=${meld}/><${Backup} meld=${meld}/></div>`} naarNieuw=${() => { zet({ ...LEEG, formulieren: ui.formulieren }); ga('observatie'); }}/>`}
       ${tab === 'kennisbank' && html`<${Kennisbank} ...${{ doel, zoek, setZoek, kennis, setKennis, naarBron, naarKader, gebruik }}/>`}
+      ${tab === 'wetenschap' && html`<${Wetenschap} doel=${doel}/>`}
     </main>
-    <footer className="mx-auto max-w-6xl px-4 sm:px-6 pb-28 text-sm text-zacht"><${Installeren}/><p className="border-t border-lijn pt-4 max-w-[80ch]">De voorstellen komen uit een vaste, ingebouwde kennisbank. Ze ondersteunen je overleg en vervangen geen diagnostiek of advies van het CLB.</p></footer>
+    <footer className="mx-auto max-w-6xl px-4 sm:px-6 pb-28 text-sm text-zacht"><${Installeren}/><${OfflineKlaar}/><${SpraakUit}/><p className="border-t border-lijn pt-4 max-w-[80ch]">De voorstellen komen uit een vaste, ingebouwde kennisbank. Ze ondersteunen je overleg en vervangen geen diagnostiek of advies van het CLB.</p></footer>
     ${ui.start && html`<${StartVenster} s=${ui.start} zet=${zet} klaar=${start} dossiers=${dossiers}/>`}
     ${ui.obs && html`<${ObsVenster} o=${ui.obs} zet=${zet} klaar=${bewaarObs} dossiers=${dossiers}/>`}
     <datalist id="namen">${dossiers.filter(d => d.niveau === (ui.start || ui.obs || ui).niveau).map(d => html`<option key=${d.sleutel} value=${d.naam}/>`)}</datalist>

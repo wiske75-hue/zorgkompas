@@ -9,7 +9,7 @@ function Vakje({ id, legende, hulp, kern, opties, waarde, kies, stel = [], child
       className=${chip(aan(k)) + (!aan(k) && stel.includes(k) ? ' !border-dashed !border-hoofd text-hoofd' : '')}>${aan(k) && html`<${Ico} n="check" m=${18}/>`}${naam}</button>`)}</div>
     ${stel.some(k => !aan(k)) && html`<p className="text-sm text-hoofd mt-2">Stippellijn: past bij wat je al invulde. Tik aan als het klopt.</p>`}${children}</div>`;
 }
-const Vrij = ({ id, naam, hulp, waarde, zet, voorbeeld, max = 300 }) => html`<div><label className=${K.label} htmlFor=${id}>${naam}</label>${hulp && html`<p className="text-sm text-zacht mb-1">${hulp}</p>`}<textarea id=${id} rows="2" maxLength=${max} className=${K.veld} value=${waarde} onChange=${e => zet(e.target.value)} placeholder=${voorbeeld}/></div>`;
+const Vrij = ({ id, naam, hulp, waarde, zet, voorbeeld, max = 300 }) => html`<div><label className=${K.label} htmlFor=${id}>${naam}</label>${hulp && html`<p className="text-sm text-zacht mb-1">${hulp}</p>`}<textarea id=${id} rows="2" maxLength=${max} className=${K.veld} value=${waarde} onChange=${e => zet(e.target.value)} placeholder=${voorbeeld}/><${Inspreken} veld=${id} waarde=${waarde} zet=${zet} max=${max}/></div>`;
 
 function StapBeeld({ ui, zet, tags }) {
   const b = schoonBeeld(ui.beeld, ui.niveau), n = ui.niveau, stand = beeldStand(b), [vraag, setVraag] = useState(false), melding = useRef();
@@ -52,7 +52,7 @@ function BeeldKaart({ beeld: b, niveau, zet }) {
   const blok = (kop, icoon, regels) => regels.length > 0 && html`<div><h3 className="font-bold flex items-center gap-2 mb-1"><${Ico} n=${icoon} m=${18} c="text-hoofd"/>${kop}</h3>${regels.map((r, n) => html`<p key=${n} className="mt-1 break-words">${r}</p>`)}</div>`;
   const plan = l => html`<ul className="mt-3 space-y-3">${l.map(([k, v]) => html`<li key=${k + v}><span className="block text-sm text-zacht">${k}</span>${v}</li>`)}</ul>`;
   const extra = [...rest, ...t.anders, ...t.steun.map(([k, v]) => ['Jouw vraag: ' + klein(k), v])];
-  return html`<section className=${K.kaart + ' p-4 sm:p-6 mb-6'} aria-labelledby="beeld-kop"><h2 id="beeld-kop" className=${K.h2}>Jouw beeld</h2>
+  return html`<section aria-labelledby="beeld-kop"><h2 id="beeld-kop" className=${K.h2}>Jouw beeld</h2>
     <div className="mt-4 grid md:grid-cols-3 gap-6">${blok('Wat je ziet', 'search', t.zien)}${blok('Wat er wellicht achter zit', 'brain', [...t.dus, ...t.nodig])}${blok('Waar je op bouwt', 'sparkles', t.sterk)}</div>
     ${eerst.length > 0 && html`<div className="mt-6 pt-4 border-t border-lijn"><h3 className="font-bold">Daarom begin je hier</h3>${plan(eerst)}</div>`}
     ${extra.length > 0 && html`<details className="mt-4"><summary className="min-h-11 flex items-center cursor-pointer text-hoofd font-bold underline underline-offset-4">Meer uit jouw beeld (${extra.length})</summary>${plan(extra)}</details>`}
@@ -66,24 +66,25 @@ const KaderKnop = ({ id, naarKader }) => html`<button type="button" className=${
 /* Ernstig signaal: gaat voor op elke aanpak */
 const Ernstig = () => html`<div role="alert" className="my-6 rounded-kaart bg-foutzacht text-fout px-4 py-4"><p className="font-bold text-lg">Dit gaat eerst</p><p className="max-w-[70ch]">Je beschrijft een ernstig signaal. Laat het kind niet alleen en bespreek dit vandaag nog met de zorgcoördinator of directie en het CLB. Bel 112 bij direct gevaar.</p></div>`;
 /* Concreet voorstel, met vragen, theorie en mogelijkheden */
-/* Per observatie een inzicht uit een kader, met een link naar de uitleg */
-const Bril = ({ tags, naarKader }) => html`<section className=${K.kaart + ' p-4 sm:p-6 mb-6'} aria-labelledby="bril-kop"><h2 id="bril-kop" className=${K.h2}>Met een andere bril</h2>
-  <ul className=${'mt-4 grid gap-6 ' + (tags.length > 1 ? 'md:grid-cols-2' : '')}>${tags.map(t => html`<li key=${t}><h3 className="font-bold">${TAG[t].naam}</h3><p className="mt-1 max-w-[70ch]">${BRIL[t].zie}</p><${KaderKnop} id=${BRIL[t].k} naarKader=${naarKader}/></li>`)}</ul></section>`;
-function Voorstel({ plan: { s, stappen }, tags, eerste, naarKader }) {
-  const kop = (n, t) => html`<h3 className="font-bold flex items-center gap-2 mb-2"><${Ico} n=${n} m=${18} c="text-hoofd"/>${t}</h3>`;
+const Bril = ({ tags, naarKader }) => html`<section aria-labelledby="bril-kop"><h3 id="bril-kop" className="font-bold text-lg">Met een andere bril</h3>
+  <ul className=${'mt-3 grid gap-6 ' + (tags.length > 1 ? 'md:grid-cols-2' : '')}>${tags.map(t => html`<li key=${t}><h4 className="font-bold">${TAG[t].naam}</h4><p className="mt-1 max-w-[70ch]">${BRIL[t].zie}</p><${KaderKnop} id=${BRIL[t].k} naarKader=${naarKader}/></li>`)}</ul></section>`;
+/* Alles wat uitlegt waarom, samen in het uitklapmenu */
+const Theorie = ({ plan: { s }, tags, eerste, naarKader }) => html`<section><h3 className="font-bold text-lg">Nuttige theorie</h3><p className="mt-1 max-w-[70ch]">${s ? s.theorie : eerste.waarom}</p><${KaderKnop} id=${s ? s.kader : eerste.k[0]} naarKader=${naarKader}/></section><${Bril} ...${{ tags, naarKader }}/>`;
+/* Praktisch eerst: wat doe je, van klaarzetten tot na twee weken */
+function Voorstel({ plan: { s, stappen }, tags }) {
   return html`<section className=${K.kaart + ' p-4 sm:p-6 mb-6'} aria-labelledby="voorstel-kop"><h2 id="voorstel-kop" className=${K.h2}>Uitgewerkt voorstel${s ? ': ' + klein(s.naam) : ''}</h2>
-    ${s && html`<p className="mt-2 text-lg max-w-[70ch]">${s.advies}</p>`}<div className="mt-6"><${Fasen} stappen=${stappen}/></div>
-    <div className=${'mt-8 pt-6 border-t border-lijn grid gap-8 ' + (s ? 'md:grid-cols-3' : 'md:grid-cols-2')}><div>${kop('message-circle', 'Vragen om bij stil te staan')}<${Puntjes} l=${s ? s.vragen : vragenBij(tags)}/></div>
-      <div>${kop('graduation-cap', 'Nuttige theorie')}<p>${s ? s.theorie : eerste.waarom}</p><${KaderKnop} id=${s ? s.kader : eerste.k[0]} naarKader=${naarKader}/></div>
-      ${s && html`<div>${kop('hand', 'Praktische mogelijkheden')}<${Puntjes} l=${s.mogelijk}/></div>`}</div></section>`;
+    <div className="mt-4"><${Fasen} stappen=${stappen}/></div>
+    <div className="mt-6 space-y-3">${s && html`<${Uitklap} titel="Meer over deze situatie" icoon="hand"><p className="max-w-[70ch]">${s.advies}</p><h3 className="font-bold mt-4 mb-2">Praktische mogelijkheden</h3><${Puntjes} l=${s.mogelijk}/></${Uitklap}>`}
+      <${Uitklap} titel="Vragen om bij stil te staan" icoon="message-circle"><${Puntjes} l=${s ? s.vragen : vragenBij(tags)}/></${Uitklap}></div></section>`;
 }
 
 const LinkLijst = ({ links }) => html`<ul className="space-y-4">${links.map(l => html`<li key=${l.url}><a href=${l.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-start gap-2 min-h-11 py-2 text-hoofd font-bold underline underline-offset-4 break-words"><${Ico} n="external-link" m=${18} c="mt-0.5"/><span>${l.naam}<span className="sr-only"> (opent een nieuw tabblad)</span></span></a>
-  <p>${l.wat}</p><p className="text-sm text-zacht">${[l.site !== l.naam && l.site, l.voor, l.kijk].filter(Boolean).join('. ')}</p></li>`)}</ul>`;
-const LINKNOOT = 'We vonden deze pagina’s via een zoekopdracht, maar konden ze niet zelf openen. Kijk inhoud, niveau en voorwaarden na. Soms moet je je aanmelden.';
+  <p>${l.wat}</p><p className="text-sm text-zacht">${[l.site !== l.naam && l.site, l.voor, l.kijk].filter(Boolean).join('. ')}</p>
+  <p className="mt-2 text-sm">Werkt de link niet? Zoek naar “${zoekTitel(l)}”.</p><div className="flex flex-wrap gap-x-4">${[['Zoek dit op Google', zoekGoogle(l)], ['Zoek op KlasCement', zoekKlasCement(l)]].map(([n, u]) => html`<a key=${n} href=${u} target="_blank" rel="noopener noreferrer" className=${K.stil + ' text-sm -ml-2'}><${Ico} n="search" m=${16}/>${n}<span className="sr-only">: ${l.naam} (opent een nieuw tabblad)</span></a>`)}</div></li>`)}</ul>`;
+const LINKNOOT = 'Niet elke pagina konden we vooraf zelf openen. Kijk inhoud, niveau en voorwaarden na. Soms moet je je aanmelden.';
 function KantEnKlaar({ tags, x }) {
   const links = linksVoor(tags, x), zoek = [...new Map(tags.map(t => [ZOEKTERM[t], t])).values()].slice(0, 3);
-  return html`<section className=${K.kaart + ' p-4 sm:px-6 sm:py-6'} aria-labelledby="link-kop"><h2 id="link-kop" className=${K.h2}>Kant-en-klaar van anderen</h2>
+  return html`<section aria-labelledby="link-kop"><h2 id="link-kop" className=${K.h2}>Kant-en-klaar van anderen</h2>
     ${links.length > 0 && html`<div className="mt-3"><${LinkLijst} links=${links}/></div>`}
     <h3 className="font-bold mt-6">Zoek verder op KlasCement</h3><div className="flex flex-wrap gap-x-4">${zoek.map(t => html`<a key=${t} href=${zoekLink(t, x)} target="_blank" rel="noopener noreferrer" className=${K.stil + ' -ml-2'}><${Ico} n="search" m=${18}/>${ZOEKTERM[t]}</a>`)}</div>
     <p className="mt-3 text-sm text-zacht">${LINKNOOT}</p></section>`;

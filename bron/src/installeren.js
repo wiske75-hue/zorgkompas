@@ -4,7 +4,7 @@ if (window.ZELFSTANDIG) {
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); vraagInstallatie = e; dispatchEvent(new Event('zk-installeer')); });
   addEventListener('appinstalled', () => { vraagInstallatie = null; dispatchEvent(new Event('zk-installeer')); });
   navigator.storage?.persist?.().catch(() => {}); // vraag de browser om de gegevens niet zelf op te ruimen
-  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+  Versie.start();
 }
 function Installeren() {
   const [, teken] = useState(0), alsApp = matchMedia('(display-mode: standalone)').matches || navigator.standalone;

@@ -1,4 +1,5 @@
 // Controles voor het wachtwoord. Gebruik: node test5.js <map voor schermafbeeldingen>
+require('./test-open');
 const { chromium } = require('playwright'), fs = require('fs'), http = require('http'), uit = process.argv[2];
 let fouten = 0; const ok = (n, c, x = '') => { if (!c) fouten++; console.log((c ? 'ok   ' : 'FOUT ') + n, c ? '' : x); };
 const W = 'paarse fiets op zolder', W2 = 'groene stoel in de tuin', GEHEIM = 'Zebrakind';

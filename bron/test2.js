@@ -1,8 +1,9 @@
 // Controles voor observaties, opvolging per kind en bronnen. Gebruik: node test2.js <map met pakketten> <map voor schermafbeeldingen>
+require('./test-open');
 const { chromium } = require('playwright'), fs = require('fs'), [,, lib, uit, deel] = process.argv; // deel 1 of 2: enkel die helft, om naast elkaar te draaien
 const B = 'https://zk.test/'; let fouten = 0; const ok = (n, c, x = '') => { if (!c) fouten++; console.log((c ? 'ok   ' : 'FOUT ') + n, c ? '' : x); };
 (async () => {
-  const src = ['iconen.js', 'observaties.js', 'data.js', 'interventies-t2.js', 'interventies2.js', 'materiaal.js', 'gericht.js', 'gericht2.js', 'types.js', 'tips.js', 'doelgroep.js', 'leerjaar.js', 'kaders.js', 'bronnen.js', 'links.js', 'situaties.js', 'beeldvorming.js', 'logica.js', 'opvolging.js'].map(f => fs.readFileSync('src/' + f, 'utf8')).join('\n');
+  const src = ['iconen.js', 'observaties.js', 'data.js', 'interventies-t2.js', 'interventies2.js', 'materiaal.js', 'gericht.js', 'gericht2.js', 'types.js', 'tips.js', 'doelgroep.js', 'leerjaar.js', 'kaders.js', 'bronnen.js', 'links.js', 'situaties.js', 'beeldvorming.js', 'logica.js', 'opvolging.js', 'zoeken.js', 'klas.js', 'spraak.js'].map(f => fs.readFileSync('src/' + f, 'utf8')).join('\n');
   const L = new Function(src + ';return{TAG,DOMEINEN,GROEPEN,INTERVENTIES,KADERS,BRONNEN,SOORTEN,refs,verwijzing,bronLink,maakDossiers,tagsVoorAdvies,herken,NIVEAUS,SITUATIES,GERICHT,INT,MATERIAAL,VANAF,ZICHT,ICONEN,zoekVoorstellen,bepaalAdvies,materiaalVoor,maatwerk,leeftijdTips,typeContext,doelgroep,jaren}')();
   // inhoud
   const oud = 'ef1 ef2 ef3 ef4 ef5 pr1 pr2 pr3 pr4 pr5 le1 le2 le3 le4 le5 re1 re2 re3 re4 re5 so1 so2 so3 so4 so5 mo1 mo2 mo3 mo4 mo5'.split(' ');
@@ -83,7 +84,7 @@ const B = 'https://zk.test/'; let fouten = 0; const ok = (n, c, x = '') => { if 
     await knop(p, 'Naam aanpassen').click(); await p.fill('#nieuwe-naam', 'R., vijfde leerjaar'); await knop(p, 'Naam bewaren').click(); await p.getByRole('heading', { level: 1, name: 'R., vijfde leerjaar' }).waitFor(); ok(N('naam aangepast, alles mee'), await p.getByText('2 observaties', { exact: true }).isVisible());
     // aanpak zoeken vanuit het kind
     await knop(p, 'Zoek een aanpak').click(); await verder(p); await p.getByText('Voor R., vijfde leerjaar').waitFor(); ok(N('advies vertrekt van de observaties'), await p.getByText(/Past bij:.*weglopen/).first().isVisible());
-    const eerst = await p.locator('details.voorstel').first().innerText(); await p.getByLabel('Loopt weg als het te veel wordt').check(); const nu = await p.locator('details.voorstel').first().innerText();
+    const eerst = await p.locator('details[name=voorstel]').first().innerText(); await p.getByLabel('Loopt weg als het te veel wordt').check(); const nu = await p.locator('details[name=voorstel]').first().innerText();
     ok(N('keuze past het advies aan'), eerst !== nu && /Je herkent: loopt weg als het te veel wordt/.test(nu) && await p.getByText('Spreek één vaste plek en een pasje af').first().isVisible(), nu); await foto('10-gericht');
     await knop(p, /Start interventie & plan/).first().click(); ok(N('naam staat al ingevuld'), await p.inputValue('#start-naam') === 'R., vijfde leerjaar' && await p.getByText('Komt bij wat al bewaard is').isVisible());
     await p.fill('#start-doel', 'Blijft in de klas.'); await knop(p, 'Start interventie', { exact: true }).click(); await p.locator('article', { hasText: 'R., vijfde' }).getByRole('button', { name: 'Alle observaties bekijken' }).click(); await p.getByText('2 observaties en 1 interventie').waitFor(); ok(N('interventie hoort bij hetzelfde kind'), true);
@@ -97,11 +98,11 @@ const B = 'https://zk.test/'; let fouten = 0; const ok = (n, c, x = '') => { if 
     await knop(p, 'Overzicht voor MDO').last().click(); ok(N('MDO-overzicht per kind'), /Wat komt terug[\s\S]*Observaties/.test(await p.locator('#mdo-blad').innerText())); await p.screenshot({ path: n + '7-mdo.png' }); await knop(p, 'Sluiten').click();
     await knop(p, 'Alles van dit kind verwijderen').click(); await p.getByText('Alles van N., tweede leerjaar verwijderd').waitFor(); ok(N('alles van een kind weg'), !(await knop(p, /N\., tweede leerjaar/).count())); await knop(p, 'Ongedaan maken').click(); await knop(p, /N\., tweede leerjaar/).click(); ok(N('en in één keer terug'), await p.getByText('3 observaties en 1 interventie').isVisible());
     // bronnen
-    await p.goto(B + '#kennisbank'); await p.reload(); await p.waitForSelector('h1'); await knop(p, /^Bronnen/).click(); const tot = L.BRONNEN.length; await p.getByText(`${tot} van ${tot} bronnen`).waitFor(); await foto('8-bronnen');
+    await p.goto(B + '#wetenschap'); await p.reload(); await p.waitForSelector('h1'); const tot = L.BRONNEN.length; await p.getByText(`${tot} van ${tot} bronnen`).waitFor(); await foto('8-bronnen');
     await p.selectOption('#bronsoort', 'boek'); const nb = L.BRONNEN.filter(x => x.soort === 'boek').length; ok(N('filter op soort klopt'), await p.getByText(`${nb} van ${tot} bronnen`).isVisible());
     await p.selectOption('#bronthema', 're'); await p.fill('#bronzoek', 'zzz'); ok(N('lege zoekopdracht heeft een uitweg'), await p.getByText('Geen bron gevonden').isVisible()); await knop(p, 'Toon alle bronnen').click(); await knop(p, /Toon meer/).click(); ok(N('toon meer'), await p.locator('[id^=bron-]').count() === 36);
     await knop(p, 'Kopieer verwijzing').first().click(); await p.getByText('Verwijzing gekopieerd').waitFor();
-    await knop(p, /^Kaders/).click(); await p.locator('#kader-ef summary').click(); await p.locator('#kader-ef').getByRole('button', { name: 'Diamond (2013)' }).click(); ok(N('van kader naar bron'), await p.getByText(`1 van ${tot} bronnen`).isVisible() && await p.getByText('Executive functions', { exact: true }).isVisible()); await foto('9-bron');
+    await p.getByRole('link', { name: 'Kennisbank' }).click(); await knop(p, /^Kaders/).click(); await p.locator('#kader-ef summary').click(); await p.locator('#kader-ef').getByRole('button', { name: /^Bekijk de/ }).click(); ok(N('van kader naar bron'), await p.getByText(`1 van ${tot} bronnen`).isVisible() && await p.getByText('Executive functions', { exact: true }).isVisible()); await foto('9-bron');
     ok(N('geen zijwaarts schuiven'), Math.max(...br2) <= 0, br2.join()); ok(N('geen scriptfouten'), !p.fout.length, p.fout.join());
   };
   const los = async () => {
@@ -119,7 +120,7 @@ const B = 'https://zk.test/'; let fouten = 0; const ok = (n, c, x = '') => { if 
   // klas en school krijgen een eigen eerste stap; ernstige signalen gaan voor
   const niveaus = async () => { const p = await nieuw({ viewport: { width: 768, height: 1024 } }); await p.locator('.keuze-niveau').nth(1).click(); await knop(p, 'Naar observaties').click(); await kies(p, 'De les storen'); await door(p);
     const vast = p.getByRole('group').getByText(L.GERICHT.so5.klas), h = L.GERICHT.so5.herkenKlas[1]; ok('klas: vaste stap zolang niets aangeduid is', await vast.isVisible() && await p.getByRole('checkbox').count() === L.GERICHT.so5.herkenKlas.length);
-    await p.getByLabel(h.zie).check(); ok('klas: keuzevakje toont eigen stap en past het advies aan', await p.getByText(h.doe).first().isVisible() && !(await vast.count()) && (await p.locator('details.voorstel').first().innerText()).includes(L.INT[h.ids[0]].titel)); await p.screenshot({ path: uit + '/o768-klas.png', fullPage: true });
+    await p.getByLabel(h.zie).check(); ok('klas: keuzevakje toont eigen stap en past het advies aan', await p.getByText(h.doe).first().isVisible() && !(await vast.count()) && (await p.locator('details[name=voorstel]').first().innerText()).includes(L.INT[h.ids[0]].titel)); await p.screenshot({ path: uit + '/o768-klas.png', fullPage: true });
     const q = await nieuw(); await knop(q, 'Naar observaties').click(); await kies(q, 'Somber of teruggetrokken lijken'); await kies(q, 'De les storen'); await door(q); await q.getByLabel(/^Zegt dat het er niet meer wil zijn/).check();
     ok('ernstig signaal krijgt meteen een eigen melding', await q.getByText('Dit gaat voor op een interventie').isVisible() && await q.getByText(/verwittig vandaag nog/).isVisible()); await q.screenshot({ path: uit + '/o1180-ernstig.png', fullPage: true });
     await q.reload(); await q.waitForSelector('h1'); ok('keuze blijft na herladen', await q.getByLabel(/^Zegt dat het er niet meer wil zijn/).isChecked()); ok('past en geen fouten', await breedte(p) <= 0 && !p.fout.length && !q.fout.length); };

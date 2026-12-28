@@ -1,4 +1,5 @@
 // Controles in een echte browser. Gebruik: node test.js <map met react/react-dom/htm pakketten> <map voor schermafbeeldingen>
+require('./test-open');
 const { chromium } = require('playwright'), fs = require('fs'), [,, lib, uit] = process.argv;
 const B = 'https://zk.test/';
 let fouten = 0; const ok = (n, c, x = '') => { if (!c) fouten++; console.log((c ? 'ok   ' : 'FOUT ') + n, c ? '' : x); };
@@ -22,7 +23,7 @@ let fouten = 0; const ok = (n, c, x = '') => { if (!c) fouten++; console.log((c 
 
   const p = await nieuw();
   // kennis: inhoud klopt
-  const src = ['observaties.js', 'data.js', 'interventies-t2.js', 'interventies2.js', 'materiaal.js', 'gericht.js', 'gericht2.js', 'types.js', 'tips.js', 'doelgroep.js', 'leerjaar.js', 'kaders.js', 'bronnen.js', 'links.js', 'situaties.js', 'beeldvorming.js', 'logica.js', 'opvolging.js'].map(f => fs.readFileSync('src/' + f, 'utf8')).join('\n');
+  const src = ['observaties.js', 'data.js', 'interventies-t2.js', 'interventies2.js', 'materiaal.js', 'gericht.js', 'gericht2.js', 'types.js', 'tips.js', 'doelgroep.js', 'leerjaar.js', 'kaders.js', 'bronnen.js', 'links.js', 'situaties.js', 'beeldvorming.js', 'logica.js', 'opvolging.js', 'zoeken.js', 'klas.js', 'spraak.js'].map(f => fs.readFileSync('src/' + f, 'utf8')).join('\n');
   const L = new Function(src + ';return{INSCHATTING,VOORBEREIDING,HAALBAARHEID,BUTYPES,OMZETTEN,omzetting,INTERVENTIES,INT,TAG,KADER,NIVEAUS,DOMEINEN,DREMPELS,KADERS,zoekVoorstellen,bepaalAdvies,herken,herkenDrempels}')();
   let mis = [];
   for (const n in L.NIVEAUS) for (const t in L.TAG) { const v = L.zoekVoorstellen(n, [t]); if (v.length < 1 || v.length > 4 || v.some(x => !x.match.includes(t))) mis.push(n + t + v.length); }
@@ -65,7 +66,7 @@ let fouten = 0; const ok = (n, c, x = '') => { if (!c) fouten++; console.log((c 
   await kiesTag(p, 'Moeilijk op gang komen'); await p.screenshot({ path: uit + '/2-observaties.png', fullPage: true });
   await p.reload(); await p.waitForSelector('#observatie'); ok('invoer blijft na herladen', (await p.inputValue('#observatie')).startsWith('M. vergeet'));
   await door(p); await p.screenshot({ path: uit + '/3-advies.png', fullPage: true });
-  ok('4 voorstellen getoond', await p.locator('details.voorstel').count() === 4); await p.locator('details.voorstel summary').nth(1).click(); ok('één voorstel tegelijk open', await p.locator('details.voorstel[open]').count() === 1); await p.locator('details.voorstel summary').nth(0).click();
+  ok('3 voorstellen getoond', await p.locator('details[name=voorstel]').count() === 3); await p.locator('details[name=voorstel] > summary').nth(1).click(); ok('één voorstel tegelijk open', await p.locator('details[name=voorstel][open]').count() === 1); await p.locator('details[name=voorstel] > summary').nth(0).click();
   await knop(p, /Start interventie & plan/).first().click(); await p.screenshot({ path: uit + '/4-start.png' });
   await p.keyboard.press('Escape'); ok('Escape sluit venster', !(await p.locator('dialog').count())); ok('focus terug op knop', await p.evaluate(() => /Start interventie/.test(document.activeElement.textContent)));
   await knop(p, /Start interventie & plan/).first().click();

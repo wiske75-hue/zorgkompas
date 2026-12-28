@@ -401,11 +401,11 @@ const KADERS = [
 const KADER = Object.fromEntries(KADERS.map(k => [k.id, k]));
 
 /* Inschatting per interventie: [voorbereiding, haalbaarheid]. Richtcijfers, geen onderzoeksresultaten. */
-const VOORBEREIDING = { direct: 'Direct klaar', kwartier: '15 min', uur: '1 uur', team: 'Met het team' };
+const VOORBEREIDING = { direct: 'Minder dan 5 minuten', kwartier: 'Ongeveer 15 minuten', uur: 'Ongeveer 1 uur', team: 'Met het team' };
 const HAALBAARHEID = { hoog: 'Hoog', middel: 'Middel', laag: 'Laag' };
 const INSCHATTING = {
   'k-stappenkaart': ['kwartier', 'hoog'], 'k-alsdan': ['direct', 'hoog'], 'k-zelfcontrole': ['kwartier', 'middel'], 'k-dagschema': ['uur', 'middel'],
-  'k-rustplek': ['kwartier', 'hoog'], 'k-beweegpauze': ['direct', 'hoog'], 'k-thermometer': ['kwartier', 'middel'], 'k-herhaaldlezen': ['kwartier', 'middel'],
+  'k-rustplek': ['kwartier', 'hoog'], 'k-beweegpauze': ['kwartier', 'hoog'], 'k-thermometer': ['kwartier', 'middel'], 'k-herhaaldlezen': ['kwartier', 'middel'],
   'k-klankteken': ['kwartier', 'middel'], 'k-voorleessoftware': ['uur', 'middel'], 'k-csa': ['kwartier', 'middel'], 'k-automatiseren': ['kwartier', 'hoog'],
   'k-vraagstuk': ['uur', 'middel'], 'k-cico': ['uur', 'middel'], 'k-faalangst': ['direct', 'hoog'], 'k-maatje': ['kwartier', 'middel'],
   'k-handschrift': ['direct', 'middel'], 'k-taakgericht': ['kwartier', 'middel'], 'k-minderschrijven': ['uur', 'middel'],

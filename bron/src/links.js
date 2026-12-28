@@ -54,11 +54,11 @@ e:1655533/klasmanagement---geheime-leerling|Geheime leerling|Eén onbekende leer
 k:132031/faalangstkoffer-info-concrete-tips-en-uitgewerkte-activiteiten/|Faalangstkoffer|Uitleg, tips en activiteiten, zoals een trotsdoos en een talentenboom.||so3 em4 re8 wh1|trots
 k:100901/de-kracht-van-het-woordje-nog-werkblaadje-rond-groeimindset/|De kracht van het woordje “nog”|Werkblad voor wie denkt dat het toch niet lukt.|Derde tot vijfde leerjaar|so3 em4 wh1 re8|trots
 e:1673501/de-leerkuil-pakket|De leerkuil|Pakket over omgaan met moeilijke opdrachten.||wh1 so3|trots
-K:artikels/186621/ontprikkelen-in-de-klas-tips/|Ontprikkelen in de klas|Artikel met hulpmiddelen bij overprikkeling.|Voor leerkrachten|pr3 pr1 pr5 pr6|rusthoek koptelefoon
-K:artikels/149069/hulpmiddelen-bij-het-signaleren-van-prikkels-en-prikkelbalans/|Prikkels opmerken|Artikel over signalen van te veel of te weinig prikkels.|Voor leerkrachten|pr3 pr7 pr8 pr9 pr2|bijhoud friemel
-K:artikels/198013/ass-en-overprikkeling-in-de-kleuterklas-help-in-3-stappen/|Autisme en overprikkeling: drie stappen|Artikel over vaste rustmomenten, een prikkelarme plek en een duidelijke taak op vrije momenten.|Kleuterklas, ook bruikbaar bij type 2|pr3 pr1 pr5 pr8|rusthoek koptelefoon
+K:publicatie/186621/ontprikkelen-in-de-klas-tips/|Ontprikkelen in de klas|Artikel met hulpmiddelen bij overprikkeling.|Voor leerkrachten|pr3 pr1 pr5 pr6|rusthoek koptelefoon
+K:publicatie/149069/hulpmiddelen-bij-het-signaleren-van-prikkels-en-prikkelbalans/|Prikkels opmerken|Artikel over signalen van te veel of te weinig prikkels.|Voor leerkrachten|pr3 pr7 pr8 pr9 pr2|bijhoud friemel
+K:publicatie/198013/ass-en-overprikkeling-in-de-kleuterklas-help-in-3-stappen/|Autisme en overprikkeling: drie stappen|Artikel over vaste rustmomenten, een prikkelarme plek en een duidelijke taak op vrije momenten.|Kleuterklas, ook bruikbaar bij type 2|pr3 pr1 pr5 pr8|rusthoek koptelefoon
 K:websites/144811/sensonate-info-en-tips-rond-prikkels-en-prikkelverwerking/|Sensonate|Website met uitleg en tips over prikkelverwerking.|Voor leerkrachten|pr6 pr9 pr8 pr7|friemel kauw
-K:artikels/218519/minder-stress-op-de-speelplaats-voelen-we-tot-in-de-les-artikel-en-video/|Minder stress op de speelplaats|Artikel en video over verveling, drukte en conflicten.|Voor het team|so1 pr3|speelkaart
+K:publicatie/218519/minder-stress-op-de-speelplaats-voelen-we-tot-in-de-les-artikel-en-video/|Minder stress op de speelplaats|Artikel en video over verveling, drukte en conflicten.|Voor het team|so1 pr3|speelkaart
 k:83458/bewegingstussendoortjes/|Bewegingstussendoortjes|Korte beweegmomenten tussen de lessen.||pr2 mo4 aa4 mo7|beweegkaart
 k:88700/dip-dobbel-doe-bewegingstussendoortjes/|Dip? Dobbel. Doe!|Spel met tachtig beweegkaarten.||pr2 aa4 mo4|beweegkaart dobbel
 k:135903/bewegingstussendoortjes-thema-dieren/|Bewegen als dieren|Kinderen doen dierenbewegingen na.|Rond vijf jaar|pr2 mo8 mo5|beweegkaart
@@ -123,4 +123,8 @@ function linksVoor(tags, x, aantal = 4) {
   for (let n = 0; n < aantal; n++) for (const l of per) if (l[n] && uit.length < aantal && !uit.some(u => u.url === l[n].url)) uit.push(l[n]);
   return uit;
 }
+/* Vangnet als een pagina verdwenen is. De zoekterm is de oorspronkelijke titel uit het adres, want onze naam is soms herschreven. */
+const zoekTitel = l => { const u = new URL(l.url), stuk = u.pathname.split('/').filter(Boolean).pop() || ''; return u.searchParams.get('q') || (l.site === l.naam || /arasaac/.test(u.host) ? l.naam : decodeURIComponent(stuk).replace(/-+/g, ' ').trim()); };
+const zoekGoogle = l => `https://www.google.com/search?q=${encodeURIComponent(zoekTitel(l) + (l.site === l.naam ? '' : ' ' + l.site))}`;
+const zoekKlasCement = l => `https://www.klascement.net/lesmateriaal/?q=${encodeURIComponent(zoekTitel(l))}`;
 const linkRegel = l => `${l.naam} (${l.site}): ${l.url}`;

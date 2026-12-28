@@ -2,7 +2,12 @@
  "name": "ZorgKompas Lager Onderwijs",
  "short_name": "ZorgKompas",
  "lang": "nl-BE",
- "id": "./",
+ "dir": "ltr",
+ "description": "Van observatie naar onderbouwde aanpak in het lager onderwijs. Werkt ook zonder internet.",
+ "categories": [
+  "education"
+ ],
+ "id": "/zorgkompas/",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

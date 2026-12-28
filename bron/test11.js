@@ -1,7 +1,8 @@
 // Controles voor de kaders uit de lerarenopleiding. Gebruik: node test11.js <map voor schermafbeeldingen>
+require('./test-open');
 const { chromium } = require('playwright'), fs = require('fs'), http = require('http'), vm = require('vm'), uit = process.argv[2];
 let mis = 0; const ok = (c, n, x = '') => { if (!c) mis++; console.log((c ? 'ok   ' : 'FOUT ') + n, c ? '' : x); };
-const namen = fs.readFileSync('maak.sh', 'utf8').match(/const js=\[(.*?)\]/)[1].match(/[\w-]+\.js/g).filter(f => !/^(app|installeren|start|slot|opslag|iconen)/.test(f));
+const namen = fs.readFileSync('maak.sh', 'utf8').match(/const js=\[(.*?)\]/)[1].match(/[\w-]+\.js/g).filter(f => !/^(app|installeren|start|slot|opslag|versie|iconen)/.test(f));
 const L = vm.runInNewContext(namen.map(f => fs.readFileSync('src/' + f, 'utf8')).join('\n') + ';({TAG,INT,INTERVENTIES,INSCHATTING,KADERS,KADER,KADERGROEPEN,BRIL,BRIL_BIJ,refs,BRONNEN,VANAF})');
 const tags = Object.keys(L.TAG), slecht = f => L.KADERS.filter(f).map(k => k.id).join();
 ok(!slecht(k => !k.naam || !k.kern || !k.zeg || !k.let || !k.zoek || !L.KADERGROEPEN[k.g] || k.praktijk.length < 3), 'elk kader is volledig, met thema en eerlijke kanttekening', slecht(k => !k.let || !k.g || k.praktijk.length < 3));

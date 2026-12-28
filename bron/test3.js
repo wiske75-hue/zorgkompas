@@ -1,8 +1,9 @@
 // Controles voor beeldvorming, situaties en links. Gebruik: node test3.js <map met pakketten> <map voor schermafbeeldingen>
+require('./test-open');
 const { chromium } = require('playwright'), fs = require('fs'), [,, lib, uit] = process.argv;
 const B = 'https://zk.test/'; let fouten = 0; const ok = (n, c, x = '') => { if (!c) fouten++; console.log((c ? 'ok   ' : 'FOUT ') + n, c ? '' : x); };
 (async () => {
-  const src = 'iconen observaties data interventies-t2 interventies2 materiaal gericht gericht2 types tips doelgroep leerjaar kaders bronnen links situaties beeldvorming logica opvolging'.split(' ').map(f => fs.readFileSync(`src/${f}.js`, 'utf8')).join('\n');
+  const src = 'iconen observaties data interventies-t2 interventies2 materiaal gericht gericht2 types tips doelgroep leerjaar kaders bronnen links situaties beeldvorming logica opvolging zoeken klas spraak'.split(' ').map(f => fs.readFileSync(`src/${f}.js`, 'utf8')).join('\n');
   const L = new Function(src + ';return{TAG,INT,ICONEN,KADER,MATERIAAL,NIVEAUS,BUTYPES,SITUATIES,LINKS,ZOEKTERM,zoekLink,linksVoor,SITUATIE,SITUATIES_LIJST,vindSituaties,VOORAF,ERNA,BETEKENIS,OORZAAK,LUKT,PROBEER,NODIG,LEEGBEELD,schoonBeeld,beeldStand,beeldPunten,beeldTekst,beeldRegels,vermoeden,uitwerking,zoekVoorstellen,vragenBij,herken}')();
   const T = Object.keys(L.TAG), b = x => ({ ...L.LEEGBEELD, ...x });
   let mis = L.LINKS.filter(l => !/^https:\/\/(www\.klascement\.net|eduki\.com|www\.pictoselector\.eu|sclera\.be|aulaabierta\.arasaac\.org)\//.test(l.url) || /\s/.test(l.url) || !l.wat || l.t.some(t => !L.TAG[t]) || l.m.some(m => !L.MATERIAAL[m])).map(l => l.naam);

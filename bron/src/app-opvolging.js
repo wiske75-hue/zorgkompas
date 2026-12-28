@@ -1,17 +1,17 @@
 /* ---------- Observaties kiezen: groep, domein, observatie ---------- */
-const zoekTag = zoekIn(t => TAG[t].naam + ' ' + DOMEINEN[TAG[t].domein].naam);
+/* Zeg erbij waarom iets gevonden is: verbeterde tikfout, verwante woorden of een gedeeltelijke treffer */
+const ZoekUitleg = ({ r }) => html`${r.verbeterd.length > 0 && html`<span className="block">Bedoelde je ${r.verbeterd.map(([, g]) => '“' + g + '”').join(' en ')}? Daar hebben we op gezocht.</span>`}${r.deels && html`<span className="block">Niets past bij al je woorden samen. Dit komt het dichtst in de buurt.</span>`}${r.ook.length > 0 && html`<span className="block">Ook gezocht op: ${r.ook.slice(0, 6).join(', ')}.</span>`}`;
 function TagKiezer({ tags, kies, domein, zetDomein }) {
   const [zoek, setZoek] = useState('');
-  const groep = groepVan(domein), woorden = zoekwoorden(zoek), alle = Object.keys(TAG);
-  const gevonden = woorden.length ? alle.filter(t => zoekTag(t, woorden)) : null;
+  const groep = groepVan(domein), alle = Object.keys(TAG), r = useMemo(() => zoek.trim() ? zoekObservaties(zoek) : null, [zoek]), gevonden = r?.lijst;
   const tel = ds => tags.filter(t => ds.includes(TAG[t].domein)).length;
   const bol = n => n > 0 && html`<span className="rounded-full bg-hoofd text-ophoofd text-sm font-bold min-w-6 h-6 px-1.5 grid place-items-center" aria-label=${n + ' gekozen'}>${n}</span>`;
   const knop = id => { const aan = tags.includes(id); return html`<button type="button" key=${id} aria-pressed=${aan} onClick=${() => kies(id)}
     className=${'min-h-11 px-4 py-2 rounded-tag border text-left inline-flex items-center gap-2 ' + (aan ? 'bg-hoofd border-hoofd text-ophoofd font-bold' : 'border-rand bg-kaart hover:bg-hoofdzacht')}>${aan && html`<${Ico} n="check" m=${18}/>`}${TAG[id].naam}</button>`; };
   return html`<div>
     <label className=${K.label + ' flex items-center gap-2'} htmlFor="tagzoek"><${Ico} n="search" m=${18}/>Zoek een observatie</label>
-    <input id="tagzoek" type="search" className=${K.veld + ' max-w-md'} value=${zoek} onChange=${e => setZoek(e.target.value)} onKeyDown=${e => e.key === 'Enter' && e.preventDefault()} placeholder="Bijvoorbeeld: huistaken"/>
-    ${gevonden ? html`<div className="mt-4"><p className="text-sm text-zacht mb-2" aria-live="polite">${gevonden.length} van ${alle.length} observaties</p>
+    <input id="tagzoek" type="search" className=${K.veld + ' max-w-md'} value=${zoek} onChange=${e => setZoek(e.target.value)} onKeyDown=${e => e.key === 'Enter' && e.preventDefault()} placeholder="Bijvoorbeeld: boos of huistaken"/>
+    ${gevonden ? html`<div className="mt-4"><div className="text-sm text-zacht mb-2" role="status">${gevonden.length} van ${alle.length} observaties<${ZoekUitleg} r=${r}/></div>${ERNST.test(zoek) && html`<${Ernstig}/>`}
       <div className="flex flex-wrap gap-2">${gevonden.slice(0, 14).map(knop)}</div>${!gevonden.length && html`<p>Niets gevonden. Probeer een korter woord of beschrijf het in je eigen tekst.</p>`}${gevonden.length > 14 && html`<p className="text-sm text-zacht mt-2">Typ verder om de lijst korter te maken.</p>`}</div>`
     : html`<div>
       <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-3 mt-6" role="group" aria-label="Onderwerp">${Object.entries(GROEPEN).map(([id, g]) => html`<button type="button" key=${id} aria-pressed=${groep === id} onClick=${() => zetDomein(g.d[0])}
@@ -38,7 +38,7 @@ function Vaakheid({ tag, waarde, zet, weg }) {
 }
 
 function ObsVenster({ o, zet, klaar, dossiers }) {
-  const bezig = useRef(false), [fout, setFout] = useState('');
+  const bezig = useRef(false), vanzelf = useRef(() => {}), [fout, setFout] = useState('');
   const w = x => { setFout(''); zet({ obs: { ...o, ...x } }); };
   const d = dossiers.find(x => x.sleutel === sleutelVan(o));
   const eerder = (d?.terug || []).map(r => r.tag).filter(t => !o.tags.includes(t)).slice(0, 6);
@@ -64,7 +64,8 @@ function ObsVenster({ o, zet, klaar, dossiers }) {
         <div className="flex flex-wrap gap-2">${eerder.map(t => html`<button type="button" key=${t} onClick=${() => kies(t)} className="min-h-11 px-4 py-2 rounded-tag border border-dashed border-hoofd text-hoofd text-left inline-flex items-center gap-2 hover:bg-hoofdzacht"><${Ico} n="plus" m=${18}/>${TAG[t].naam}</button>`)}</div></div>`}
       ${o.tags.length > 0 && html`<div><p className="font-bold mb-3">Hoe vaak zie je dit?</p>${o.tags.map(t => html`<${Vaakheid} key=${t} tag=${t} waarde=${o.vaak[t]} zet=${n => w({ vaak: { ...o.vaak, [t]: n } })} weg=${() => kies(t)}/>`)}</div>`}
       <div>${kiezer ? html`<${TagKiezer} tags=${o.tags} kies=${kies} domein=${o.domein} zetDomein=${domein => w({ domein })}/>` : html`<button type="button" className=${K.tweede} onClick=${() => setKiezer(true)}><${Ico} n="plus"/>Andere observatie kiezen</button>`}</div>
-      <div><label className=${K.label} htmlFor="obs-notitie">Wat zag je precies?</label><textarea id="obs-notitie" maxLength="4000" rows="3" className=${K.veld} value=${o.notitie} onChange=${e => w({ notitie: e.target.value })} placeholder="Wat gebeurde er, wat ging eraan vooraf, wat hielp?"/></div>
+      <div><label className=${K.label} htmlFor="obs-notitie">Wat zag je precies?</label><textarea id="obs-notitie" maxLength="4000" rows="3" className=${K.veld} value=${o.notitie} onChange=${e => w({ notitie: e.target.value })} placeholder="Wat gebeurde er, wat ging eraan vooraf, wat hielp?"/>
+        <${Inspreken} veld="obs-notitie" hulp waarde=${o.notitie} zet=${notitie => w({ notitie })} max=${4000} na=${t => vanzelf.current(t)}/><${VulAan} tekst=${o.notitie} oud=${o} zet=${w} bereken=${t => vulObservatie(o, t)} vanzelf=${vanzelf}/></div>
       <div role="alert">${fout && html`<p className="rounded-knop bg-foutzacht text-fout font-bold px-4 py-3">${fout}</p>`}</div>
       <button className=${K.hoofd}><${Ico} n="check"/>Observatie bewaren</button></form></${Venster}>`;
 }
@@ -171,9 +172,40 @@ function dossierTekst(d) {
 
 /* ---------- Tab 3 ---------- */
 function Kennisbank({ kennis, setKennis, ...x }) {
-  return html`<div><${Band}><h1 className=${K.h1}>Kennisbank & literatuur</h1><p className="mt-2 text-lg max-w-[60ch]">${kennis === 'kaders' ? 'De kaders achter de voorstellen, zodat iedereen op het overleg hetzelfde bedoelt.' : kennis === 'situaties' ? 'Herkenbare situaties, uitgewerkt van de eerste dag tot na twee weken.' : kennis === 'materiaal' ? 'Didactisch materiaal om zelf te maken, met links naar wat al bestaat.' : 'Onderzoek, boeken, tijdschriften en richtlijnen om op verder te bouwen.'}</p>
-    <${Weergave} naast nu=${kennis} kies=${setKennis} opties=${[['kaders', 'graduation-cap', `Kaders (${KADERS.length})`], ['situaties', 'message-circle', `Situaties (${SITUATIES_LIJST.length})`], ['materiaal', 'blocks', `Materiaal (${Object.keys(MATERIAAL).length})`], ['bronnen', 'library', `Bronnen (${BRONNEN.length})`]]}/></${Band}>
-    ${kennis === 'situaties' ? html`<${Situaties} ...${x}/>` : kennis === 'materiaal' ? html`<${Materiaalkast}/>` : kennis === 'kaders' ? html`<${Kaders} ...${x}/>` : html`<${Bibliotheek} ...${x}/>`}</div>`;
+  return html`<div><${Band}><h1 className=${K.h1}>Kennisbank</h1><p className="mt-2 text-lg max-w-[60ch]">${kennis === 'kaders' ? 'De kaders achter de voorstellen, zodat iedereen op het overleg hetzelfde bedoelt.' : kennis === 'aanpakken' ? 'Alle aanpakken bij elkaar. Weinig tijd? Kies hoeveel voorbereiding je aankan.' : kennis === 'situaties' ? 'Herkenbare situaties, uitgewerkt van de eerste dag tot na twee weken.' : 'Didactisch materiaal om zelf te maken, met links naar wat al bestaat.'}</p>
+    <${Weergave} naast nu=${kennis} kies=${setKennis} opties=${[['aanpakken', 'list-checks', `Aanpakken (${INTERVENTIES.length})`], ['kaders', 'graduation-cap', `Kaders (${KADERS.length})`], ['situaties', 'message-circle', `Situaties (${SITUATIES_LIJST.length})`], ['materiaal', 'blocks', `Materiaal (${Object.keys(MATERIAAL).length})`]]}/></${Band}>
+    ${kennis === 'aanpakken' ? html`<${Aanpakken} ...${x}/>` : kennis === 'situaties' ? html`<${Situaties} ...${x}/>` : kennis === 'materiaal' ? html`<${Materiaalkast}/>` : html`<${Kaders} ...${x}/>`}</div>`;
+}
+/* ---------- Hoofdmenu: over de wetenschappelijke basis ---------- */
+function Wetenschap({ doel }) {
+  const tel = Object.keys(BEWIJS).map(b => [b, INTERVENTIES.filter(i => i.b === b).length]);
+  const uitleg = { sterk: 'Meerdere goede studies of een overzicht van studies wijzen dezelfde kant op.', redelijk: 'Er is onderzoek dat dit steunt, maar minder of met kleinere groepen.', beperkt: 'Vooral praktijkkennis. Kijk extra goed of het bij jou werkt.' };
+  return html`<div><${Band}><h1 className=${K.h1}>Over de wetenschappelijke basis</h1><p className="mt-2 text-lg max-w-[60ch]">Alle ${BRONNEN.length} bronnen achter ZorgKompas, samen op één plek.</p></${Band}>
+    <div className="mb-8"><${Uitklap} kaart titel="Hoe sterk is een aanpak onderbouwd?" icoon="graduation-cap"><dl className="space-y-3">${tel.map(([b, n]) => html`<div key=${b}><dt className="font-bold">${BEWIJS[b]}: ${n} aanpakken</dt><dd>${uitleg[b]}</dd></div>`)}</dl><p className="text-sm text-zacht">Dit is een inschatting op basis van de bronnen hieronder. Wat bij gemiddeld veel kinderen helpt, werkt niet bij elk kind.</p></${Uitklap}></div>
+    <${Bibliotheek} doel=${doel}/></div>`;
+}
+
+const TijdKeuze = ({ id, waarde, kies }) => html`<div><label className=${K.label} htmlFor=${id}>Voorbereidingstijd</label><select id=${id} className=${K.veld} value=${waarde} onChange=${e => kies(e.target.value)}><option value="">Maakt niet uit</option>${Object.entries(TIJDFILTER).map(([v, n]) => html`<option key=${v} value=${v}>${n}</option>`)}</select></div>`;
+function Aanpakken({ naarKader, naarBron }) {
+  const [zoek, setZoek] = useState(''), [niv, setNiv] = useState(''), [thema, setThema] = useState(''), [tijd, setTijd] = useState(''), [aantal, setAantal] = useState(12);
+  const r = useMemo(() => zoekAanpakken(zoek), [zoek]);
+  const mag = (i, t = tijd) => (!niv || i.n === niv) && (!thema || PASTBIJ[i.id].some(x => TAG[x].domein === thema)) && pastInTijd(i.id, t);
+  const l = r.lijst.filter(i => mag(i)), zonderTijd = tijd && !l.length ? r.lijst.filter(i => mag(i, '')).length : 0;
+  const kies = f => v => { f(v); setAantal(12); }, wis = () => { setZoek(''); setNiv(''); setThema(''); setTijd(''); setAantal(12); };
+  return html`<div><div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"><div><label className=${K.label + ' flex items-center gap-2'} htmlFor="aanpakzoek"><${Ico} n="search" m=${18}/>Zoek een aanpak</label><input id="aanpakzoek" type="search" className=${K.veld} value=${zoek} onChange=${e => kies(setZoek)(e.target.value)} placeholder="Bijvoorbeeld: boos"/></div>
+      <${TijdKeuze} id="aanpaktijd" waarde=${tijd} kies=${kies(setTijd)}/>
+      <div><label className=${K.label} htmlFor="aanpakniveau">Niveau</label><select id="aanpakniveau" className=${K.veld} value=${niv} onChange=${e => kies(setNiv)(e.target.value)}><option value="">Alle niveaus</option>${Object.entries(NIVEAUS).map(([id, n]) => html`<option key=${id} value=${id}>${n.naam}</option>`)}</select></div>
+      <${ThemaKeuze} id="aanpakthema" waarde=${thema} kies=${kies(setThema)}/></div>
+    <div className="text-sm text-zacht mt-3 mb-4" role="status">${l.length} van ${INTERVENTIES.length} aanpakken${l.length > 0 && html`<${ZoekUitleg} r=${r}/>`}</div>
+    ${ERNST.test(zoek) && html`<${Ernstig}/>`}
+    ${!l.length && html`<${Leeg} icoon="search" titel="Geen aanpak gevonden" knop=${html`${zonderTijd > 0 && html`<button type="button" className=${K.tweede} onClick=${() => kies(setTijd)('')}>Toon ook wat meer tijd vraagt (${zonderTijd})</button>`}<button type="button" className=${zonderTijd ? K.stil : K.tweede} onClick=${wis}>Toon alle aanpakken</button>`}><p>${zonderTijd ? 'Er past wel iets, maar niet binnen deze voorbereidingstijd.' : 'Probeer een ander woord of een ruimere filter.'}</p></${Leeg}>`}
+    <div className="space-y-4">${l.slice(0, aantal).map(i => html`<details key=${i.id} name="aanpak" className=${K.kaart + ' voorstel'}>
+      <summary className="p-4 sm:p-6 cursor-pointer flex gap-4 items-start justify-between rounded-kaart"><span className="hidden sm:block"><${Tegel} n=${DOMEINEN[TAG[PASTBIJ[i.id][0]].domein].icoon} kl=${KLEURGROEP[groepVan(TAG[PASTBIJ[i.id][0]].domein)]}/></span><span className="flex-1"><span className="kop text-lg block">${i.titel}</span><span className="block mt-1">${i.kort}</span><span className="block mt-2"><${Chip} niveau=${i.n}/></span><${Badges} id=${i.id} niveau=${i.n}/></span>
+        <span className="pijl shrink-0 mt-1 text-hoofd" aria-hidden="true"><${Ico} n="chevron-down" m=${24}/></span></summary>
+      <div className="px-4 pb-6 sm:px-6"><div className="grid md:grid-cols-2 gap-8 pt-4 border-t border-lijn"><section><h3 className="font-bold text-lg mb-3">Wat te doen</h3><${Stappen} i=${i}/><p className="mt-4"><strong>Past bij:</strong> ${PASTBIJ[i.id].map(t => klein(TAG[t].naam)).join(', ')}.</p></section>
+        <section><${Onderbouwing} i=${i} naarKader=${naarKader} naarBron=${naarBron}/></section></div></div></details>`)}</div>
+    <${Meer} aantal=${aantal} van=${l.length} zet=${setAantal}/>
+    <p className="mt-6 text-sm text-zacht max-w-[75ch]">De voorbereidingstijd is een inschatting voor de eerste keer. De aanpak zelf kan langer duren of terugkomen. Een advies op maat krijg je bij Observatie & advies.</p></div>`;
 }
 
 const MAT_BIJ = {}; // materiaal -> observaties waar het bij helpt
@@ -193,10 +225,10 @@ function Materiaalkast() {
 const zoekBron = zoekIn(b => [b.aut, b.jaar, b.titel, b.tijd, b.kern, SOORTEN[b.soort], ...(b.d || []).map(d => DOMEINEN[d].naam)].join(' '));
 function Bibliotheek({ doel }) {
   const [zoek, setZoek] = useState(''), [soort, setSoort] = useState(''), [thema, setThema] = useState(''), [aantal, setAantal] = useState(12), [klaar, setKlaar] = useState('');
-  const een = doel?.bron && BRONNEN.find(b => b.id === doel.bron), [enkel, setEnkel] = useState(true);
+  const een = doel?.bron && BRONNEN.filter(b => doel.bron.includes(b.id)), [enkel, setEnkel] = useState(true);
   useEffect(() => { setEnkel(true); if (doel?.bron) { setZoek(''); setSoort(''); setThema(''); } }, [doel]);
   const woorden = zoekwoorden(zoek);
-  const lijst = een && enkel ? [een] : BRONNEN.filter(b => (!soort || b.soort === soort) && (!thema || (b.d || []).includes(thema)) &&
+  const lijst = een && enkel ? een : BRONNEN.filter(b => (!soort || b.soort === soort) && (!thema || (b.d || []).includes(thema)) &&
     zoekBron(b, woorden));
   const wis = () => { setZoek(''); setSoort(''); setThema(''); setEnkel(false); setAantal(12); };
   const filter = f => e => { f(e.target.value); setEnkel(false); setAantal(12); };
@@ -239,6 +271,6 @@ function Kaders({ doel, zoek, setZoek, naarBron }) {
         <p><strong>In gewone taal:</strong> “${k.zeg}”</p>
         ${k.let && html`<p><strong>Let op:</strong> ${k.let}</p>`}
         ${BRIL_BIJ[k.id] && html`<p className="text-sm text-zacht">Helpt bij: ${BRIL_BIJ[k.id].map(t => klein(TAG[t].naam)).join(', ')}.</p>`}
-        <div><p className="text-sm text-zacht">Bronnen:</p><${Bronnen} tekst=${k.bron} naarBron=${naarBron}/></div></div></details>`)}</div></div>`;
+        <${Bronnen} tekst=${k.bron} naarBron=${naarBron}/></div></details>`)}</div></div>`;
 }
 
