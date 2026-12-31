@@ -2,7 +2,7 @@
 require('./test-open');
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), vm = require('vm'), uit = process.argv[2]; fs.mkdirSync(uit, { recursive: true });
 let mis = 0; const ok = (g, n) => { console.log(g ? 'ok  ' : 'FOUT', n); if (!g) mis++; };
-const namen = fs.readFileSync('maak.sh', 'utf8').match(/const js=\[(.*?)\]/)[1].match(/[\w-]+\.js/g).filter(f => !/^(app|installeren|start|slot|opslag|versie|iconen)/.test(f));
+const namen = fs.readFileSync('maak.sh', 'utf8').match(/const js=\[(.*?)\]/)[1].match(/[\w-]+\.js/g).filter(f => !/^(app|toestel|installeren|start|slot|opslag|versie|iconen)/.test(f));
 const L = vm.runInNewContext(namen.map(f => fs.readFileSync('src/' + f, 'utf8')).join('\n') + ';({zoekObservaties,zoekAanpakken,TAG,INT,INTERVENTIES,INSCHATTING,pastInTijd,PASTBIJ,SYNONIEMEN})');
 const obs = q => L.zoekObservaties(q), heeft = (q, naam) => obs(q).lijst.some(t => L.TAG[t].naam === naam), eerst = (q, naam) => L.TAG[obs(q).lijst[0]]?.naam === naam;
 for (const q of ['boos', 'boze', 'kwaad', 'agressie', 'frustratie', 'agresie', 'frustatie', 'Agressief']) ok(heeft(q, 'Snel boos of overstuur zijn') && heeft(q, 'Slaan, schoppen of dreigen') && L.zoekAanpakken(q).lijst.length > 5, `“${q}” vindt boos en agressie`);

@@ -2,7 +2,7 @@
 require('./test-open');
 const { chromium } = require('playwright'), fs = require('fs'), http = require('http'), vm = require('vm'), uit = process.argv[2];
 let mis = 0; const ok = (c, n, x = '') => { if (!c) mis++; console.log((c ? 'ok   ' : 'FOUT ') + n, c ? '' : x); };
-const namen = fs.readFileSync('maak.sh', 'utf8').match(/const js=\[(.*?)\]/)[1].match(/[\w-]+\.js/g).filter(f => !/^(app|installeren|start|slot|opslag|versie|iconen)/.test(f));
+const namen = fs.readFileSync('maak.sh', 'utf8').match(/const js=\[(.*?)\]/)[1].match(/[\w-]+\.js/g).filter(f => !/^(app|toestel|installeren|start|slot|opslag|versie|iconen)/.test(f));
 const L = vm.runInNewContext(namen.map(f => fs.readFileSync('src/' + f, 'utf8')).join('\n') + ';({TAG,INT,MATERIAAL,LJTIPS,LJAANPAK,LJMATERIAAL,LEERJAREN,LJGROEP,ljTip,ljTips,maatNaam,maatwerk,zoekVoorstellen,materiaalVoor,doelgroep,doelgroepVelden,buitenBereik,LINKS,linkJaren,linkPast,linksVoor,ljNoot})', { console, Intl });
 const tags = Object.keys(L.TAG), g = lj => ({ type: 'gewoon', lj });
 ok(tags.every(t => L.LJTIPS[t]?.length === 3 && L.LJTIPS[t].every(z => /^[A-Z].*[.?”]$/.test(z))) && Object.keys(L.LJTIPS).every(t => L.TAG[t]), 'elke observatie heeft een tip voor elke graad', tags.filter(t => L.LJTIPS[t]?.length !== 3 || !L.LJTIPS[t].every(z => /^[A-Z].*[.?”]$/.test(z))));

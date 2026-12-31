@@ -1,12 +1,12 @@
 // Bewaart de app op het toestel, zodat ze zonder internet werkt. Gemaakt door maak-los.js.
-const CACHE = 'zorgkompas-6962c4e6bd', DELEN = ['./', 'manifest.webmanifest', 'icoon-192.png', 'icoon-512.png', 'icoon-180.png', 'letters/nunito-latin-wght.woff2'];
+const CACHE = 'zorgkompas-79c746839d', DELEN = ['./', 'manifest.webmanifest', 'icoon-192.png', 'icoon-512.png', 'icoon-180.png', 'letters/nunito-latin-wght.woff2'];
 // Alles of niets: lukt één deel niet, dan blijft de vorige versie werken en proberen we het later opnieuw.
 // no-cache: enkel ophalen wat veranderd is, dus niet alles dubbel bij het eerste bezoek
 addEventListener('install', e => e.waitUntil((async () => {
   try {
     const delen = await Promise.all(DELEN.map(async d => { const a = await fetch(new Request(d, { cache: 'no-cache' })); if (!a.ok) throw Error(d + ' ' + a.status); return [d, a]; }));
     // vlak na een publicatie kan de server nog even de oude pagina geven: die nooit als nieuwe versie bewaren
-    if (!(await delen[0][1].clone().text()).includes('<meta name="versie" content="6962c4e6bd">')) throw Error('pagina is nog niet bijgewerkt');
+    if (!(await delen[0][1].clone().text()).includes('<meta name="versie" content="79c746839d">')) throw Error('pagina is nog niet bijgewerkt');
     const c = await caches.open(CACHE); await Promise.all(delen.map(([d, a]) => c.put(d, a)));
   } catch (f) { await caches.delete(CACHE); throw f; }
   await skipWaiting();

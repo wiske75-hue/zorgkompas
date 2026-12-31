@@ -14,7 +14,7 @@ const Spraak = (() => {
     return laden;
   }
   const FOUT = { 'not-allowed': 'De microfoon mag niet gebruikt worden. Sta ze toe in de instellingen van je browser voor deze site.', 'audio-capture': 'We vinden geen microfoon op dit toestel.', network: 'Inspreken heeft internet nodig op dit toestel. Typen kan altijd.', 'language-not-supported': 'Deze browser herkent geen Nederlands. Gebruik de microfoon op je toetsenbord.' };
-  FOUT['service-not-allowed'] = FOUT['not-allowed'];
+  FOUT['service-not-allowed'] = 'Inspreken werkt hier niet. Gebruik de microfoon op je toetsenbord.' + (IOS ? ' Zie je die niet? Zet Dicteren aan bij Instellingen, Algemeen, Toetsenbord.' : '');
   /* zegt(tekst) = een afgewerkt stuk, tussen(tekst) = wat nu gezegd wordt, klaar(fout) = gestopt */
   function start({ lokaal, taal, zegt, tussen, klaar }) {
     nu?.stop(); let wil = true, stil = 0, gemeld = false, fout = '', h = null;
@@ -22,10 +22,11 @@ const Spraak = (() => {
     const weg = () => { if (document.hidden) ik.stop(); };
     const maak = () => {
       h = new Herkenner(); h.lang = taal || 'nl-BE'; h.continuous = !LOS; h.interimResults = true; if (lokaal) h.processLocally = true;
-      let gehoord = false; const klaarTot = new Set();
-      h.onresult = e => { let voorlopig = ''; for (let i = e.resultIndex; i < e.results.length; i++) { const r = e.results[i], t = r[0].transcript.trim(); if (!r.isFinal) voorlopig += ' ' + t; else if (t && !klaarTot.has(i)) { klaarTot.add(i); gehoord = true; zegt(t); } } tussen(voorlopig.trim()); };
+      let gehoord = false, rest = ''; const klaarTot = new Set();
+      h.onresult = e => { let voorlopig = ''; for (let i = e.resultIndex; i < e.results.length; i++) { const r = e.results[i], t = r[0].transcript.trim(); if (!r.isFinal) voorlopig += ' ' + t; else if (t && !klaarTot.has(i)) { klaarTot.add(i); gehoord = true; zegt(t); } } rest = voorlopig.trim(); tussen(rest); };
       h.onerror = e => { if (e.error !== 'no-speech' && e.error !== 'aborted') { fout = FOUT[e.error] || 'Inspreken lukte niet. Probeer opnieuw of typ je tekst.'; wil = false; } };
-      h.onend = () => { tussen(''); stil = gehoord ? 0 : stil + 1; if (!wil || stil > 1) return einde(fout); try { maak(); } catch { einde('Inspreken lukte niet. Probeer opnieuw of typ je tekst.'); } };
+      h.onend = () => { if (rest && !gemeld) { gehoord = true; zegt(rest); } rest = ''; tussen(''); // Safari rondt het laatste stuk niet altijd af
+        stil = gehoord ? 0 : stil + 1; if (!wil || stil > 1) return einde(fout); try { maak(); } catch { einde('Inspreken lukte niet. Probeer opnieuw of typ je tekst.'); } };
       h.start();
     };
     // stop: het laatste stuk komt nog binnen; geeft de browser geen teken, dan ronden we zelf af. weg: meteen niets meer.

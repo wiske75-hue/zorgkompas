@@ -225,7 +225,7 @@ function Stap1({ ui, zet }) {
       ${t2 && html`<div className="rounded-kaart bg-hoofdzacht p-4 space-y-6"><${Keuze} naam="ass" legende="Diagnose autisme" opties=${{ met: 'Met', zonder: 'Zonder', '': 'Onbekend' }} waarde=${ui.ass} kies=${ass => zet({ ass })}/>
         <fieldset><legend className="font-bold">${gem ? 'Gemiddelde van de groep' : 'Leeftijd van het kind'} <span className="font-normal text-zacht">Mag leeg blijven.</span></legend><div className="grid min-[420px]:grid-cols-2 gap-4 mt-2">${leeftijd('lft', 'Leeftijd', 'Bijvoorbeeld: 9')}${leeftijd('ontw', 'Ontwikkelingsleeftijd', 'Bijvoorbeeld: 3,5')}</div></fieldset></div>`}
       </div><div className="space-y-6"><div><label className=${K.label} htmlFor="rol">Jouw rol</label>
-        <select id="rol" className=${K.veld} value=${ui.rol} onChange=${e => zet({ rol: e.target.value })}>${Object.entries(ROLLEN).map(([id, r]) => html`<option key=${id} value=${id}>${r.naam}</option>`)}</select></div>
+        <select id="rol" className=${K.veld} value=${ui.rol} onChange=${e => { const rol = e.target.value, d = ROLLEN[rol].domein; zet({ rol, ...(d && !ui.tags.length ? { domein: d } : {}) }); }}>${Object.entries(ROLLEN).map(([id, r]) => html`<option key=${id} value=${id}>${r.naam}</option>`)}</select></div>
       <button className=${K.hoofd + ' w-full sm:w-auto'}>Naar observaties<${Ico} n="arrow-right"/></button></div>
     </form></div>`;
 }
@@ -392,6 +392,7 @@ function Trajecten({ lijst, dossiers, ui, zet, reflecteer, setReflecteer, toonMd
   return html`<div><${Band}>
     <h1 className=${K.h1}>Trajecten & opvolging</h1>
     <${Weergave} nu=${weergave} kies=${setWeergave} opties=${[['trajecten', 'route', `Interventies (${lijst.length})`], ['dossiers', 'folder-open', `Per kind, klas of school (${dossiers.length})`], ['klas', 'users', 'Mijn klas']]}/></${Band}>
+    <${IosBewaar} aantal=${lijst.filter(t => !t.voorbeeld).length + dossiers.flatMap(x => x.observaties).filter(x => !x.voorbeeld).length}/>
     ${weergave === 'klas' ? html`<${MijnKlas} ...${{ dossiers, ui, zet, noteer }} klasAanpak=${acties.klasAanpak} setDossier=${s => setDossier(s, 'klas')}/>` : weergave === 'dossiers' ? html`<${Dossiers} ...${{ dossiers, setDossier, noteer }}/>` : html`
     ${lijst.length > 0 && html`<div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-6 mb-6"><div className="flex flex-wrap gap-2" role="group" aria-label="Filter op status">${Object.entries(STATUS).map(([id, naam]) => html`
       <button type="button" key=${id} aria-pressed=${filter === id} onClick=${() => { setFilter(id); setAantal(12); }} className=${'min-h-11 px-4 rounded-tag border ' + (filter === id ? 'bg-hoofdzacht border-hoofd font-bold' : 'border-lijn hover:bg-hoofdzacht')}>${naam} (${lijst.filter(t => t.status === id).length})</button>`)}</div>
@@ -553,7 +554,7 @@ function Mdo({ bladen, tekst, sluit, meld }) {
   return html`<${Venster} titel="Overzicht voor MDO" sluit=${sluit} breed>
     <div className="flex flex-wrap gap-2 mb-3"><button type="button" className=${K.hoofd} onClick=${kopieer}><${Ico} n="clipboard-copy"/>Kopieer overzicht</button>
       ${inArtifact ? dl && html`<${DoeKnop} doe=${printversie} icoon="printer">Printversie opslaan</${DoeKnop}>`
-        : html`<button type="button" className=${K.tweede} onClick=${() => print()}><${Ico} n="printer"/>Afdrukken</button>`}</div>
+        : html`<button type="button" className=${K.tweede} onClick=${() => print()}><${Ico} n="printer"/>Afdrukken</button>${IOS && navigator.share && html`<button type="button" className=${K.tweede} onClick=${() => deel({ text: tekst }).catch(() => {})}><${Ico} n="upload"/>Delen</button>`}`}</div>
     <p className="text-sm text-zacht mb-6">${inArtifact ? (dl ? 'Open de opgeslagen printversie in je browser om ze af te drukken.' : 'Plak de tekst in Word of een mail om af te drukken.') : ''} Kijk na of er geen volledige namen in staan.</p>
     <div ref=${blad} id="mdo-blad" className="mdo border border-lijn rounded-knop p-4 sm:p-6">${bladen.map(t => html`<section key=${t.id}><h2>${t.naam}</h2><dl>${t.velden.map(([k, v]) => html`<div key=${k}><dt>${k}</dt>
       <dd>${Array.isArray(v) ? html`<ul>${v.map((r, n) => html`<li key=${n}>${r}</li>`)}</ul>` : v}</dd></div>`)}</dl></section>`)}</div></${Venster}>`;
@@ -562,7 +563,8 @@ function Mdo({ bladen, tekst, sluit, meld }) {
 /* ---------- Back-up ---------- */
 async function geefBestand(naam, data, dl) {
   if (dl) return dl.save({ filename: naam, data });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' })); a.download = naam; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  if (IOS && await deel({ files: [new File([data], naam, { type: 'application/json' })] })) return;
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' })); a.download = naam; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
 }
 const backupNaam = () => `zorgkompas-backup-${vandaag()}.json`;
 function Backup({ meld }) {

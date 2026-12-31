@@ -5,7 +5,7 @@ const r = f => fs.readFileSync(f, 'utf8'), b64 = f => fs.readFileSync(f).toStrin
 // website: letters als aparte bestanden, zodat de app niet op 80 kB letters wacht. Los bestand: alles erin.
 const LETTERS = [['Nunito', '200 1000', 'nunito-latin-wght.woff2']];
 const letters = site => LETTERS.map(([n, w, f]) => `@font-face{font-family:'${n}';font-weight:${w};font-display:swap;src:url(${site ? 'letters/' + f : 'data:font/woff2;base64,' + b64('los/' + f)}) format('woff2')}`).join('\n');
-const pers = (tekst, soort) => execFileSync('npx', ['--yes', 'esbuild@0.25.10', '--minify', '--charset=utf8', '--target=es2022', '--legal-comments=inline', '--loader=' + soort], { input: tekst, encoding: 'utf8', maxBuffer: 1e8 }).trim();
+const pers = (tekst, soort) => execFileSync('npx', ['--yes', 'esbuild@0.25.10', '--minify', '--charset=utf8', '--target=es2022,safari15.4', '--legal-comments=inline', '--loader=' + soort], { input: tekst, encoding: 'utf8', maxBuffer: 1e8 }).trim();
 const libs = { 'react@': 'react.production.min.js', 'react-dom@': 'react-dom.production.min.js', 'htm@': 'htm.umd.js' };
 fs.mkdirSync('site', { recursive: true }); for (const n of [180, 192, 512]) fs.copyFileSync(`los/icoon-${n}.png`, `site/icoon-${n}.png`);
 fs.mkdirSync('site/letters', { recursive: true }); for (const [, , f] of LETTERS) fs.copyFileSync('los/' + f, 'site/letters/' + f);

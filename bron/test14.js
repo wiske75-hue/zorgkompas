@@ -1,7 +1,7 @@
 /* Mijn klas, inspreken, top 3 en bronnenpagina: node test14.js <map voor schermafbeeldingen> (gebruikt src/ en site/) */
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), vm = require('vm'), uit = process.argv[2]; fs.mkdirSync(uit, { recursive: true });
 let mis = 0; const ok = (g, n) => { console.log(g ? 'ok  ' : 'FOUT', n); if (!g) mis++; };
-const namen = fs.readFileSync('maak.sh', 'utf8').match(/const js=\[(.*?)\]/)[1].match(/[\w-]+\.js/g).filter(f => !/^(app|installeren|start|slot|opslag|versie|iconen)/.test(f));
+const namen = fs.readFileSync('maak.sh', 'utf8').match(/const js=\[(.*?)\]/)[1].match(/[\w-]+\.js/g).filter(f => !/^(app|toestel|installeren|start|slot|opslag|versie|iconen)/.test(f));
 const L = vm.runInNewContext(namen.map(f => fs.readFileSync('src/' + f, 'utf8')).join('\n') + ';({klasBeeld,maakDossiers,plusDagen,uitTekst,vulWizard,vulObservatie,LEEGBEELD,rangschik,zoekVoorstellen,TAG,INTERVENTIES,BRONNEN,NIVEAUS})');
 // klas
 let nr = 0; const o = (naam, tags, dagen = 1, x = {}) => ({ id: 'o' + nr++, soort: 'observatie', niveau: 'kind', type: 'gewoon', rol: 'leerkracht', naam, tags, vaak: {}, notitie: '', situatie: '', lj: '3', datum: L.plusDagen(-dagen), ...x });

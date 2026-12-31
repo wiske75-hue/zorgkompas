@@ -1,6 +1,6 @@
 # ZorgKompas Lager Onderwijs
 
-Een app voor leerkrachten, zorgcoördinatoren, leerondersteuners en paramedici in het Vlaamse gewoon en buitengewoon lager onderwijs. Je beschrijft wat je ziet, vult reflectievakjes in en krijgt een uitgewerkt voorstel met materiaal en bronnen.
+Een app voor leerkrachten, zorgcoördinatoren, leerondersteuners, ergotherapeuten en andere paramedici in het Vlaamse gewoon en buitengewoon lager onderwijs. Je beschrijft wat je ziet, vult reflectievakjes in en krijgt een uitgewerkt voorstel met materiaal en bronnen.
 
 De voorstellen ondersteunen je overleg. Ze vervangen geen diagnostiek of advies van het CLB.
 

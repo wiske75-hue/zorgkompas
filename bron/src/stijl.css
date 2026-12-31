@@ -63,3 +63,9 @@ textarea{resize:vertical}input::placeholder,textarea::placeholder{color:var(--za
 .mdo section+section{margin-top:2rem;padding-top:1.5rem;border-top:2px solid var(--lijn)}.mdo h2{font-weight:700;font-size:1.25rem}.mdo dt{font-weight:700;margin-top:.75rem}.mdo dd{white-space:pre-line;overflow-wrap:anywhere}.mdo ul{list-style:disc;padding-left:1.25rem}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}.k-hoofd,.k-tweede,.k-lift,svg{transform:none!important}.draai{animation:klop 1.6s ease-in-out infinite}}
 @media print{:root{color-scheme:light!important}body:has(#mdo-blad)>#app>div>*:not(dialog){display:none}.venster{position:static;max-height:none;width:auto;max-width:none;box-shadow:none;overflow:visible}.venster>div>*:not(#mdo-blad){display:none}#mdo-blad{border:0}.mdo section+section{break-before:page;border:0}}
+
+/* iPhone en iPad. De eerste regel bestaat enkel daar. */
+@supports(-webkit-touch-callout:none){html:has(dialog[open]){overflow:hidden}input[type=date]{-webkit-appearance:none;appearance:none}input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.6em}}
+.venster{overscroll-behavior:contain}
+button,a,summary,label,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}

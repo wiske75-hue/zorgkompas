@@ -1,7 +1,7 @@
 // Overzicht van alle links naar materiaal. Gebruik: node links-overzicht.js [--test]
 // Maakt linkcontrole.html. Met --test wordt elk adres ook opgevraagd (3 tegelijk, rustig aan).
 const fs = require('fs'), vm = require('vm'), { execFile } = require('child_process');
-const namen = fs.readFileSync('maak.sh', 'utf8').match(/const js=\[(.*?)\]/)[1].match(/[\w-]+\.js/g).filter(f => !/^(app|installeren|start|slot|opslag|versie|iconen)/.test(f));
+const namen = fs.readFileSync('maak.sh', 'utf8').match(/const js=\[(.*?)\]/)[1].match(/[\w-]+\.js/g).filter(f => !/^(app|toestel|installeren|start|slot|opslag|versie|iconen)/.test(f));
 const L = vm.runInNewContext(namen.map(f => fs.readFileSync('src/' + f, 'utf8')).join('\n') + ';({LINKS,TAG,MATERIAAL,zoekTitel,zoekGoogle,zoekKlasCement})', { URL });
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const vraag = url => new Promise(klaar => execFile('curl', ['-sL', '-m', '20', '-o', '/dev/null', '-w', '%{http_code} %{url_effective}', url], (f, uit) => { const [code, eind] = String(uit).split(' '); klaar({ code: +code || 0, eind }); }));
